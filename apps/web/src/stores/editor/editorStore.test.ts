@@ -7,7 +7,11 @@ describe('editorStore', () => {
 
     expect(store.getState().filterState).toEqual(defaultFilterState);
     expect(store.getState().texts).toEqual([]);
+    expect(store.getState().shapes).toEqual([]);
     expect(store.getState().photoLayers).toEqual([]);
+    expect(store.getState().drawData).toEqual([]);
+    expect(store.getState().cropRect).toBeNull();
+    expect(store.getState().selectedIndex).toBeNull();
     expect(store.getState().selectedLayerId).toBeNull();
   });
 
@@ -71,5 +75,66 @@ describe('editorStore', () => {
 
     expect(store.getState().texts[0].id).toBe(addedLayerId);
     expect(store.getState().selectedLayerId).toBe(addedLayerId);
+  });
+
+  it('updates photo-editor tools for filters, crop, stickers, drawing, frame, and watermark', () => {
+    const store = createEditorStore();
+
+    store.getState().setFilterPreset('vsco');
+    store.getState().updateFilterAdjustment('bright', 118);
+    store.getState().setCropRect({ x: 12, y: 16, width: 240, height: 180 });
+    store.getState().addSticker('🍒');
+    store.getState().addDrawStroke({
+      tool: 'pen',
+      color: '#e91e8c',
+      size: 12,
+      points: [0, 0, 16, 16],
+    });
+    store.getState().setWatermark({
+      text: 'chaelee',
+      position: 'bottom-right',
+      tiled: true,
+    });
+    store.getState().setFrame({ borderWidth: 10, polaroid: true });
+
+    expect(store.getState().filterState).toMatchObject({
+      preset: 'vsco',
+      bright: 118,
+    });
+    expect(store.getState().cropRect).toEqual({
+      x: 12,
+      y: 16,
+      width: 240,
+      height: 180,
+    });
+    expect(store.getState().shapes[0]).toMatchObject({ char: '🍒' });
+    expect(store.getState().drawData[0]).toMatchObject({ tool: 'pen' });
+    expect(store.getState().watermark).toMatchObject({
+      text: 'chaelee',
+      tiled: true,
+    });
+    expect(store.getState().frame).toMatchObject({
+      borderWidth: 10,
+      polaroid: true,
+    });
+  });
+
+  it('tracks selected layer index and batch photo sessions', () => {
+    const store = createEditorStore();
+
+    store.getState().addPhotoLayer({
+      src: 'blob:first',
+      x: 0,
+      y: 0,
+      width: 100,
+      height: 100,
+    });
+    store.getState().setSelectedIndex(0);
+    store.getState().setBatchPhotos(['blob:first', 'blob:second']);
+    store.getState().setActiveBatchIndex(1);
+
+    expect(store.getState().selectedIndex).toBe(0);
+    expect(store.getState().batchPhotos).toEqual(['blob:first', 'blob:second']);
+    expect(store.getState().activeBatchIndex).toBe(1);
   });
 });
