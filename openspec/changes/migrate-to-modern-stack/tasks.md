@@ -69,20 +69,20 @@
 ## 7. 에디터 컴포넌트 — 사진 편집 탭 (photo-editor-core)
 
 - [x] 7.1 `stores/editorStore.ts` (zustand + immer + zundo) — filterState, texts, shapes, photoLayers, drawData, cropRect, selectedIndex
-- [ ] 7.2 `EditorCanvas` — react-konva `Stage` + Layer 구조, 이미지 · 텍스트 · 스티커 · 사진레이어 · 그리기 통합
-- [ ] 7.3 `FilterPanel` — 11종 필터 선택 + 10종 슬라이더 (성능: 16ms 재렌더 목표)
-- [ ] 7.4 `CropPanel` + 오버레이 — 자유/고정 비율, 확정 시 좌표 변환
-- [ ] 7.5 `TextPanel` — 폰트(FontSelector), 크기·회전·색상·정렬·굵게·기울임·그림자·테두리·글로우·배경박스
-- [ ] 7.6 `StickerPanel` — 32종 이모지 팔레트 + 이미지 업로드 스티커
-- [ ] 7.7 `LayerPanel` — 다중 사진 레이어 drag/scale/opacity
-- [ ] 7.8 `DrawPanel` + 그리기 로직 — 펜/모자이크/블러 (Konva 커스텀 Shape 또는 별도 Layer)
-- [ ] 7.9 `WatermarkPanel` — 텍스트/크기/투명도/색상/위치 7종/타일
-- [ ] 7.10 `EyedropperTool` — 픽셀 RGB 추출 → 텍스트 색상 적용
-- [ ] 7.11 `useUndoRedo` 훅 — `Ctrl/Cmd+Z`, `Cmd+Shift+Z` 바인딩, 30단계 제한
-- [ ] 7.12 `SnapGuides` — 드래그 중 8px 스냅 + 가이드선 표시, `requestAnimationFrame` 최적화
-- [ ] 7.13 회전/반전/비율 변환 버튼 구현
-- [ ] 7.14 테두리·폴라로이드 프레임 구현
-- [ ] 7.15 배치 편집 지원 (`batchPhotos` 구조 + 사진 전환 시 상태 저장·복원)
+- [x] 7.2 `EditorCanvas` — react-konva `Stage` + Layer 구조, 이미지 · 텍스트 · 스티커 · 사진레이어 · 그리기 통합
+- [x] 7.3 `FilterPanel` — 11종 필터 선택 + 10종 슬라이더 (성능: 16ms 재렌더 목표)
+- [x] 7.4 `CropPanel` + 오버레이 — 자유/고정 비율, 확정 시 좌표 변환
+- [x] 7.5 `TextPanel` — 폰트(FontSelector), 크기·회전·색상·정렬·굵게·기울임·그림자·테두리·글로우·배경박스
+- [x] 7.6 `StickerPanel` — 32종 이모지 팔레트 + 이미지 업로드 스티커
+- [x] 7.7 `LayerPanel` — 다중 사진 레이어 drag/scale/opacity
+- [x] 7.8 `DrawPanel` + 그리기 로직 — 펜/모자이크/블러 (Konva 커스텀 Shape 또는 별도 Layer)
+- [x] 7.9 `WatermarkPanel` — 텍스트/크기/투명도/색상/위치 7종/타일
+- [x] 7.10 `EyedropperTool` — 픽셀 RGB 추출 → 텍스트 색상 적용
+- [x] 7.11 `useUndoRedo` 훅 — `Ctrl/Cmd+Z`, `Cmd+Shift+Z` 바인딩, 30단계 제한
+- [x] 7.12 `SnapGuides` — 드래그 중 8px 스냅 + 가이드선 표시, `requestAnimationFrame` 최적화
+- [x] 7.13 회전/반전/비율 변환 버튼 구현
+- [x] 7.14 테두리·폴라로이드 프레임 구현
+- [x] 7.15 배치 편집 지원 (`batchPhotos` 구조 + 사진 전환 시 상태 저장·복원)
 
 ## 8. 콜라주 탭 (collage-editor)
 
