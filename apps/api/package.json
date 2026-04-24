@@ -1,0 +1,31 @@
+{
+  "name": "@chaelee/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "lint": "biome check .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "build": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "wrangler d1 migrations apply chaelee-photo --local",
+    "seed:admin": "tsx src/scripts/seedAdmin.ts"
+  },
+  "dependencies": {
+    "@chaelee/shared-types": "workspace:*",
+    "@node-rs/argon2": "^2.0.2",
+    "better-auth": "^1.6.9",
+    "drizzle-orm": "^0.45.2",
+    "hono": "^4.10.6"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251121.0",
+    "drizzle-kit": "^0.31.10",
+    "tsx": "^4.21.0",
+    "typescript": "^5.8.3",
+    "vitest": "^4.0.14",
+    "wrangler": "^4.49.0"
+  }
+}
