@@ -1,0 +1,44 @@
+# opencode 파일 트래킹/스냅샷 제외 대상 (.gitignore 보조)
+# 메모리 폭증 방지용 — 대용량 자동생성 디렉토리를 opencode 레벨에서 차단
+
+# Dependencies (최우선)
+node_modules/
+**/node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.turbo/
+.vercel/
+**/dist/
+**/build/
+**/.next/
+
+# TypeScript 빌드 캐시
+*.tsbuildinfo
+**/*.tsbuildinfo
+
+# 각종 캐시
+.cache/
+.parcel-cache/
+.eslintcache
+.biomecache
+
+# 로그 (대용량 자주)
+logs/
+*.log
+
+# 커버리지/리포트
+coverage/
+.nyc_output/
+
+# lockfile 전체 추적은 불필요 (변경 감지만)
+# pnpm-lock.yaml 은 유지 (작음)
+
+# 바이너리/이미지 애셋 (필요시 주석 해제)
+# public/uploads/
+# **/*.mp4
+# **/*.psd
