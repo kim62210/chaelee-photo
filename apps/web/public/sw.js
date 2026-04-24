@@ -1,9 +1,17 @@
 const CACHE_VERSION = 'chaelee-photo-v1';
+const PRECACHE_MANIFEST = self.__WB_MANIFEST;
 const APP_SHELL = ['/', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(APP_SHELL)),
+    caches
+      .open(CACHE_VERSION)
+      .then((cache) =>
+        cache.addAll([
+          ...APP_SHELL,
+          ...PRECACHE_MANIFEST.map((entry) => entry.url),
+        ]),
+      ),
   );
 });
 
