@@ -1,7 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createPresetStore } from '../stores/presetStore';
-import { createBackgroundRemovalJob } from './bgRemoval';
 import {
+  createBackgroundRemovalJob,
+  preloadBackgroundRemovalModel,
+} from './bgRemoval';
+import {
+  createBatchZip,
   createExportFileName,
   planExport,
   revokeExportUrl,
@@ -49,6 +53,16 @@ describe('platform feature foundations', () => {
     expect(job.publicPath).toBe('/imgly/');
   });
 
+  it('preloads the configured background removal model path', async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValue(new Response(null, { status: 200 }));
+
+    await preloadBackgroundRemovalModel('transformers');
+
+    expect(fetchSpy).toHaveBeenCalledWith('/transformers/', { method: 'HEAD' });
+  });
+
   it('manages presets with limits, offline queue, and legacy migration detection', () => {
     const store = createPresetStore();
 
@@ -86,5 +100,15 @@ describe('platform feature foundations', () => {
 
     revokeExportUrl('blob:export');
     expect(revokeSpy).toHaveBeenCalledWith('blob:export');
+  });
+
+  it('creates batch export zip blobs', async () => {
+    const zip = await createBatchZip([
+      { name: 'first.png', blob: new Blob(['first']) },
+      { name: 'second.png', blob: new Blob(['second']) },
+    ]);
+
+    expect(zip.type).toBe('application/zip');
+    expect(zip.size).toBeGreaterThan(0);
   });
 });

@@ -35,3 +35,16 @@ export function createExportFileName(
 export function revokeExportUrl(url: string) {
   URL.revokeObjectURL(url);
 }
+
+export async function createBatchZip(
+  files: Array<{ name: string; blob: Blob }>,
+) {
+  const { default: JSZip } = await import('jszip');
+  const zip = new JSZip();
+
+  for (const file of files) {
+    zip.file(file.name, file.blob);
+  }
+
+  return zip.generateAsync({ type: 'blob' });
+}
