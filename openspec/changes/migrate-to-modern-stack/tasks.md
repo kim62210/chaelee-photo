@@ -172,8 +172,8 @@
   - `Cross-Origin-Embedder-Policy: require-corp`
   - `Content-Security-Policy` (script-src, style-src, img-src, connect-src, frame-ancestors 'none')
   - `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`
-- [ ] 17.2 백엔드 CORS: 프론트 도메인 allowlist만 허용
-- [ ] 17.3 토큰 저장 전략 확정 + 구현 (XSS/CSRF 방어)
+- [x] 17.2 백엔드 CORS: 프론트 도메인 allowlist만 허용
+- [x] 17.3 토큰 저장 전략 확정 + 구현 (XSS/CSRF 방어)
 - [ ] 17.4 이메일 enumeration 방지 응답 통일 (로그인·재설정)
 - [ ] 17.5 세션 device metadata(UA, IP) 로깅 및 관리자 조회
 
@@ -198,9 +198,9 @@
 
 ## 20. 문서 및 마무리
 
-- [ ] 20.1 README.md — 개발 환경 구축, 실행, 배포 방법
-- [ ] 20.2 `CONTRIBUTING.md` — 브랜치 규칙, 커밋 컨벤션
-- [ ] 20.3 사용자 대상 간단 안내(로그인/초대 코드 설명) 페이지
+- [x] 20.1 README.md — 개발 환경 구축, 실행, 배포 방법
+- [x] 20.2 `CONTRIBUTING.md` — 브랜치 규칙, 커밋 컨벤션
+- [x] 20.3 사용자 대상 간단 안내(로그인/초대 코드 설명) 페이지
 - [ ] 20.4 원본 `채리_포토에디터.html`을 `archive/` 폴더로 이동 (참조용 보존)
 - [ ] 20.5 최종 QA 체크리스트 전체 돌리기 (기능 동등성 확인)
 - [ ] 20.6 지인 5명에게 초대 코드 배포 + 피드백 수집 기간 1주
