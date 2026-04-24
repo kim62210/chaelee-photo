@@ -1,4 +1,5 @@
 import { EditorCanvas } from '../components/editor/EditorCanvas';
+import { EditorPanels } from '../components/editor/EditorPanels';
 import { editorStore } from '../stores/editor/editorStore';
 
 export function EditorHomePage() {
@@ -26,7 +27,10 @@ export function EditorHomePage() {
           텍스트 추가
         </button>
       </div>
-      <EditorCanvas />
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <EditorCanvas />
+        <EditorPanels />
+      </div>
     </section>
   );
 }

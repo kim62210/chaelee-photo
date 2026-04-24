@@ -22,6 +22,6 @@ describe('EditorHomePage', () => {
       screen.getByRole('heading', { name: '사진 편집 워크스페이스' }),
     ).toBeInTheDocument();
     expect(screen.getByTestId('editor-stage')).toBeInTheDocument();
-    expect(screen.getByText('텍스트 추가')).toBeInTheDocument();
+    expect(screen.getAllByText('텍스트 추가')).toHaveLength(2);
   });
 });

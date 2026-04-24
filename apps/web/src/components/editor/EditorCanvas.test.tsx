@@ -38,12 +38,26 @@ describe('EditorCanvas', () => {
     store
       .getState()
       .setSnapGuides([{ orientation: 'vertical', position: 320 }]);
+    store.getState().addSticker('🍒');
+    store.getState().addDrawStroke({
+      tool: 'pen',
+      color: '#e91e8c',
+      size: 8,
+      points: [16, 16, 48, 48],
+    });
+    store.getState().setCropRect({ x: 16, y: 16, width: 320, height: 240 });
+    store.getState().setWatermark({ text: 'chaelee' });
+    store.getState().setFrame({ borderWidth: 10, polaroid: true });
 
     renderCanvas(store);
 
     expect(screen.getByTestId('editor-stage')).toBeInTheDocument();
     expect(screen.getByText('텍스트')).toBeInTheDocument();
+    expect(screen.getByText('🍒')).toBeInTheDocument();
+    expect(screen.getByText('chaelee')).toBeInTheDocument();
     expect(screen.getByTestId('photo-layer')).toBeInTheDocument();
-    expect(screen.getByTestId('snap-guide')).toBeInTheDocument();
+    expect(screen.getAllByTestId('snap-guide').length).toBeGreaterThanOrEqual(
+      2,
+    );
   });
 });
