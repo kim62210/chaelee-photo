@@ -6,6 +6,7 @@ import { LoginPage } from './pages/LoginPage';
 import { PasswordResetConfirmPage } from './pages/PasswordResetConfirmPage';
 import { PasswordResetRequestPage } from './pages/PasswordResetRequestPage';
 import { SignupPage } from './pages/SignupPage';
+import { UserGuidePage } from './pages/UserGuidePage';
 import { ProtectedRoute } from './routes/ProtectedRoute';
 import { authStore } from './stores/authStore';
 
@@ -20,6 +21,7 @@ export function App() {
         <Route path="/" element={<Navigate to="/app/editor" replace />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/signup" element={<SignupPage />} />
+        <Route path="/guide" element={<UserGuidePage />} />
         <Route path="/password/reset" element={<PasswordResetRequestPage />} />
         <Route
           path="/password/confirm"
