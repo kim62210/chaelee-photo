@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #e91e8c;
+  --color-primary-foreground: #fff7fb;
+  --color-surface: #fff8fb;
+  --color-ink: #24131d;
+  --color-muted: #75576a;
+  --font-sans: "Pretendard Variable", "Pretendard", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+}
