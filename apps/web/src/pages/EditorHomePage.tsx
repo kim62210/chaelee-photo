@@ -1,5 +1,6 @@
 import { EditorCanvas } from '../components/editor/EditorCanvas';
 import { EditorPanels } from '../components/editor/EditorPanels';
+import { CreativeModesPanel } from '../features/CreativeModesPanel';
 import { editorStore } from '../stores/editor/editorStore';
 
 export function EditorHomePage() {
@@ -31,6 +32,7 @@ export function EditorHomePage() {
         <EditorCanvas />
         <EditorPanels />
       </div>
+      <CreativeModesPanel />
     </section>
   );
 }
