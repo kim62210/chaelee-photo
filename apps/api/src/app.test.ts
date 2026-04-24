@@ -8,6 +8,24 @@ import { createApiApp } from './app';
 import { createMemoryAuthRepository } from './auth/memoryAuthRepository';
 
 describe('auth routes', () => {
+  it('allows only configured frontend origins through CORS', async () => {
+    const app = createApiApp(createMemoryAuthRepository(), {
+      allowedOrigins: ['https://chaelee-photo.pages.dev'],
+    });
+
+    const allowed = await app.request('/health', {
+      headers: { origin: 'https://chaelee-photo.pages.dev' },
+    });
+    const blocked = await app.request('/health', {
+      headers: { origin: 'https://evil.example.com' },
+    });
+
+    expect(allowed.headers.get('access-control-allow-origin')).toBe(
+      'https://chaelee-photo.pages.dev',
+    );
+    expect(blocked.headers.get('access-control-allow-origin')).toBeNull();
+  });
+
   it('supports signup, login, refresh, and logout through HTTP routes', async () => {
     const repository = createMemoryAuthRepository();
     await repository.createInvite({

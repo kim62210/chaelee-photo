@@ -34,11 +34,35 @@ const authStatusByCode = {
 
 export function createApiApp(
   repository: AuthRepository = createMemoryAuthRepository(),
+  options: { allowedOrigins?: string[] } = {},
 ) {
   const app = new Hono<ApiEnv>();
   const authService = createAuthService(repository);
   const loginRateLimits = new Map<string, RateLimitBucket>();
   const inviteRateLimits = new Map<string, RateLimitBucket>();
+
+  app.use('*', async (context, next) => {
+    const origin = context.req.header('origin');
+    if (origin && options.allowedOrigins?.includes(origin)) {
+      context.header('Access-Control-Allow-Origin', origin);
+      context.header('Vary', 'Origin');
+      context.header('Access-Control-Allow-Credentials', 'true');
+      context.header(
+        'Access-Control-Allow-Headers',
+        'content-type, authorization, x-user-id',
+      );
+      context.header(
+        'Access-Control-Allow-Methods',
+        'GET,POST,PATCH,DELETE,OPTIONS',
+      );
+    }
+
+    if (context.req.method === 'OPTIONS') {
+      return context.body(null, 204);
+    }
+
+    await next();
+  });
 
   app.onError((error, context) => {
     if (error instanceof ApiError) {
