@@ -40,35 +40,35 @@
 
 ## 4. 프론트엔드 인증 흐름
 
-- [ ] 4.1 `src/lib/apiClient.ts` — accessToken 자동 부착, 401 시 refresh 재시도 로직
-- [ ] 4.2 `src/stores/authStore.ts` (Zustand) — user, tokens, status
-- [ ] 4.3 `SignupPage` — 초대 코드·이메일·비밀번호·닉네임 폼 + validation
-- [ ] 4.4 `LoginPage` — 이메일·비밀번호 폼 + 비밀번호 찾기 링크
-- [ ] 4.5 `PasswordResetRequestPage`, `PasswordResetConfirmPage`
-- [ ] 4.6 `ProtectedRoute` 컴포넌트 — 미로그인 시 `/login` 리다이렉트
-- [ ] 4.7 `AppHeader`에 프로필 메뉴 + 로그아웃 버튼
-- [ ] 4.8 React Router v7 라우팅 설정 (`/login`, `/signup`, `/app/*`)
-- [ ] 4.9 토큰을 **메모리 + httpOnly 쿠키 하이브리드** 또는 순수 Bearer + sessionStorage 방식 결정 후 구현
-- [ ] 4.10 인증 상태에 따른 최상위 레이아웃 분기
+- [x] 4.1 `src/lib/apiClient.ts` — accessToken 자동 부착, 401 시 refresh 재시도 로직
+- [x] 4.2 `src/stores/authStore.ts` (Zustand) — user, tokens, status
+- [x] 4.3 `SignupPage` — 초대 코드·이메일·비밀번호·닉네임 폼 + validation
+- [x] 4.4 `LoginPage` — 이메일·비밀번호 폼 + 비밀번호 찾기 링크
+- [x] 4.5 `PasswordResetRequestPage`, `PasswordResetConfirmPage`
+- [x] 4.6 `ProtectedRoute` 컴포넌트 — 미로그인 시 `/login` 리다이렉트
+- [x] 4.7 `AppHeader`에 프로필 메뉴 + 로그아웃 버튼
+- [x] 4.8 React Router v7 라우팅 설정 (`/login`, `/signup`, `/app/*`)
+- [x] 4.9 토큰을 **메모리 + httpOnly 쿠키 하이브리드** 또는 순수 Bearer + sessionStorage 방식 결정 후 구현
+- [x] 4.10 인증 상태에 따른 최상위 레이아웃 분기
 
 ## 5. Core 편집 엔진 (`src/engine/`)
 
-- [ ] 5.1 `filters.ts` — 11종 필터 프리셋 매핑 + 10종 수동 보정 적용 함수 (원본 HTML 로직 포팅)
-- [ ] 5.2 `imageProcessing.ts` — 회전·반전·비율 변환·크롭 함수
-- [ ] 5.3 `textRenderer.ts` — DOM 텍스트 → Canvas 그리기 (그림자·테두리·글로우·배경박스 포함)
-- [ ] 5.4 `canvasRenderer.ts` — export 전용 오프스크린 렌더러 (원본 해상도 스케일 역산)
-- [ ] 5.5 엔진 함수 전부에 Vitest 단위 테스트 (픽셀 비교 포함)
-- [ ] 5.6 `types/editor.ts` — `Layer`, `TextLayer`, `StickerLayer`, `PhotoLayer`, `FilterState`, `CropRect` 타입
+- [x] 5.1 `filters.ts` — 11종 필터 프리셋 매핑 + 10종 수동 보정 적용 함수 (원본 HTML 로직 포팅)
+- [x] 5.2 `imageProcessing.ts` — 회전·반전·비율 변환·크롭 함수
+- [x] 5.3 `textRenderer.ts` — DOM 텍스트 → Canvas 그리기 (그림자·테두리·글로우·배경박스 포함)
+- [x] 5.4 `canvasRenderer.ts` — export 전용 오프스크린 렌더러 (원본 해상도 스케일 역산)
+- [x] 5.5 엔진 함수 전부에 Vitest 단위 테스트 (픽셀 비교 포함)
+- [x] 5.6 `types/editor.ts` — `Layer`, `TextLayer`, `StickerLayer`, `PhotoLayer`, `FilterState`, `CropRect` 타입
 
 ## 6. Konva POC (위험 완화)
 
-- [ ] 6.1 **react-konva POC**: 배경 이미지 + 텍스트 + 이미지 레이어 + 모자이크 커스텀 Shape + 스냅 가이드 데모 구축
+- [x] 6.1 **react-konva POC**: 배경 이미지 + 텍스트 + 이미지 레이어 + 모자이크 커스텀 Shape + 스냅 가이드 데모 구축
 - [ ] 6.2 POC로 드래그 이벤트/좌표 변환/export 왕복 검증
 - [ ] 6.3 결과 평가 후 본 구현 방향 확정 또는 대안(Fabric.js 등) 재선택
 
 ## 7. 에디터 컴포넌트 — 사진 편집 탭 (photo-editor-core)
 
-- [ ] 7.1 `stores/editorStore.ts` (zustand + immer + zundo) — filterState, texts, shapes, photoLayers, drawData, cropRect, selectedIndex
+- [x] 7.1 `stores/editorStore.ts` (zustand + immer + zundo) — filterState, texts, shapes, photoLayers, drawData, cropRect, selectedIndex
 - [ ] 7.2 `EditorCanvas` — react-konva `Stage` + Layer 구조, 이미지 · 텍스트 · 스티커 · 사진레이어 · 그리기 통합
 - [ ] 7.3 `FilterPanel` — 11종 필터 선택 + 10종 슬라이더 (성능: 16ms 재렌더 목표)
 - [ ] 7.4 `CropPanel` + 오버레이 — 자유/고정 비율, 확정 시 좌표 변환
