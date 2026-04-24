@@ -120,19 +120,19 @@
 ## 12. 배경 제거 (background-removal)
 
 - [x] 12.1 `src/lib/bgRemoval.ts` 추상화 레이어 (provider enum: `imgly | transformers`)
-- [ ] 12.2 `@imgly/background-removal` 설치 + WASM 모델 `public/imgly/`로 self-host
-- [ ] 12.3 Vite 설정: `optimizeDeps.exclude`, `publicPath` 지정
+- [x] 12.2 `@imgly/background-removal` 설치 + WASM 모델 `public/imgly/`로 self-host
+- [x] 12.3 Vite 설정: `optimizeDeps.exclude`, `publicPath` 지정
 - [x] 12.4 Cloudflare Pages `_headers` 파일 — COOP/COEP 설정
 - [x] 12.5 `useBackgroundRemoval` 훅 — dynamic import + 진행률 콜백 + 취소(AbortController)
 - [ ] 12.6 `BgRemovePanel` UI — 진행률 모달, 취소 버튼, 실패 시 토스트
-- [ ] 12.7 Idle preload (`requestIdleCallback` + `preload(config)`)
+- [x] 12.7 Idle preload (`requestIdleCallback` + `preload(config)`)
 - [x] 12.8 `self.crossOriginIsolated === false` 감지 시 경고 토스트 1회 표시
-- [ ] 12.9 `transformers.js` + RMBG-1.4 대체 구현 (주석 처리된 옵션으로 준비)
+- [x] 12.9 `transformers.js` + RMBG-1.4 대체 구현 (주석 처리된 옵션으로 준비)
 
 ## 13. 프리셋 관리 (preset-management)
 
 - [x] 13.1 `stores/presetStore.ts` — 로컬 상태 + 서버 동기화 큐
-- [ ] 13.2 프론트: `GET/POST/PATCH/DELETE /api/v1/presets` 호출 함수
+- [x] 13.2 프론트: `GET/POST/PATCH/DELETE /api/v1/presets` 호출 함수
 - [ ] 13.3 백엔드: Preset CRUD 엔드포인트 + 타입별 50개 제한 검증
 - [x] 13.4 레거시 `cherry_filter_presets`/`cherry_text_presets` 감지·마이그레이션 모달
 - [x] 13.5 오프라인 시 IndexedDB 대기 큐 + 온라인 복귀 재시도
@@ -149,7 +149,7 @@
 
 ## 15. PWA (pwa-offline)
 
-- [ ] 15.1 `vite-plugin-pwa` 설치 + `injectManifest` 전략 설정
+- [x] 15.1 `vite-plugin-pwa` 설치 + `injectManifest` 전략 설정
 - [x] 15.2 manifest 작성 (아이콘 192·512, theme/background color, start_url)
 - [x] 15.3 `src/sw.ts` — Workbox routing: HTML NetworkFirst, 폰트/WASM CacheFirst
 - [x] 15.4 업로드 blob URL 요청 제외 규칙
@@ -180,8 +180,8 @@
 ## 18. 성능 측정 및 최적화
 
 - [ ] 18.1 Lighthouse Mobile/Desktop 측정 — 목표 Mobile 80+, Desktop 95+
-- [ ] 18.2 `web-vitals` 라이브러리로 LCP/CLS/INP 수집 (개발 빌드)
-- [ ] 18.3 번들 분석 (`rollup-plugin-visualizer`) → 200KB 이상 청크 점검
+- [x] 18.2 `web-vitals` 라이브러리로 LCP/CLS/INP 수집 (개발 빌드)
+- [x] 18.3 번들 분석 (`rollup-plugin-visualizer`) → 200KB 이상 청크 점검
 - [ ] 18.4 이미지 처리 성능 테스트 (1920×1080, 4000×3000 기준 필터 재렌더 ≤ 16ms 목표)
 - [ ] 18.5 배경 제거 5초 이내(비 WebGPU) 목표 검증
 - [ ] 18.6 필요 시 Web Worker 분리 (필터 연산, 텍스트 측정)
