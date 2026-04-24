@@ -86,74 +86,74 @@
 
 ## 8. 콜라주 탭 (collage-editor)
 
-- [ ] 8.1 `stores/collageStore.ts` — layoutId, ratioId, colRatios, slotImgs, slotFilters, gap, radius, bg
-- [ ] 8.2 `CollageLayoutPicker` — 8 비율 × 12 레이아웃 그리드
-- [ ] 8.3 `CollageSlot` — 슬롯 내 이미지 드래그·스케일·슬롯별 필터·롱프레스 메뉴
-- [ ] 8.4 `CollageCanvas` — react-konva Group/Clip 기반 슬롯 렌더링
-- [ ] 8.5 전역 속성 (간격·둥글기·배경색·분할 비율 슬라이더)
-- [ ] 8.6 "사진편집으로 보내기" — 원본 해상도 병합 후 editorStore에 로드 + 탭 전환
+- [x] 8.1 `stores/collageStore.ts` — layoutId, ratioId, colRatios, slotImgs, slotFilters, gap, radius, bg
+- [x] 8.2 `CollageLayoutPicker` — 8 비율 × 12 레이아웃 그리드
+- [x] 8.3 `CollageSlot` — 슬롯 내 이미지 드래그·스케일·슬롯별 필터·롱프레스 메뉴
+- [x] 8.4 `CollageCanvas` — react-konva Group/Clip 기반 슬롯 렌더링
+- [x] 8.5 전역 속성 (간격·둥글기·배경색·분할 비율 슬라이더)
+- [x] 8.6 "사진편집으로 보내기" — 원본 해상도 병합 후 editorStore에 로드 + 탭 전환
 
 ## 9. 포토부스 탭 (photobooth-editor)
 
-- [ ] 9.1 `stores/photoboothStore.ts`
-- [ ] 9.2 `PhotoboothEditor` — 4컷/8컷 레이아웃 + 프레임 색상(프리셋 3 + 커스텀)
-- [ ] 9.3 사진 선택 후 슬롯 클릭 배치 + 더블클릭 제거
-- [ ] 9.4 날짜 표시(자동/수동)
-- [ ] 9.5 1200px 폭 export 보장
+- [x] 9.1 `stores/photoboothStore.ts`
+- [x] 9.2 `PhotoboothEditor` — 4컷/8컷 레이아웃 + 프레임 색상(프리셋 3 + 커스텀)
+- [x] 9.3 사진 선택 후 슬롯 클릭 배치 + 더블클릭 제거
+- [x] 9.4 날짜 표시(자동/수동)
+- [x] 9.5 1200px 폭 export 보장
 
 ## 10. 인스타 스토리 탭 (story-editor)
 
-- [ ] 10.1 `stores/storyStore.ts`
-- [ ] 10.2 `StoryEditor` — 6 템플릿 + 드래그앤드롭 슬롯 채우기
-- [ ] 10.3 상단·하단 텍스트, 배경색, 둥글기
-- [ ] 10.4 1080×1920 고정 export
+- [x] 10.1 `stores/storyStore.ts`
+- [x] 10.2 `StoryEditor` — 6 템플릿 + 드래그앤드롭 슬롯 채우기
+- [x] 10.3 상단·하단 텍스트, 배경색, 둥글기
+- [x] 10.4 1080×1920 고정 export
 
 ## 11. 폰트 레지스트리 (font-registry)
 
-- [ ] 11.1 `src/lib/fontRegistry.ts` — 50종 폰트 메타데이터 (기존 HTML 링크 전수 이관)
-- [ ] 11.2 `useFontLoader` 훅 — FontFace API로 동적 로드 + 캐시 Set
-- [ ] 11.3 `FontSelector` 컴포넌트 — family별 미리보기 텍스트 렌더링
-- [ ] 11.4 Pretendard self-host (`@fontsource-variable/pretendard`) + `<link rel="preload">`
-- [ ] 11.5 `font-display: swap` 전역 적용 확인
-- [ ] 11.6 최근 사용 폰트 5종 localStorage 저장 + idle preload
+- [x] 11.1 `src/lib/fontRegistry.ts` — 50종 폰트 메타데이터 (기존 HTML 링크 전수 이관)
+- [x] 11.2 `useFontLoader` 훅 — FontFace API로 동적 로드 + 캐시 Set
+- [x] 11.3 `FontSelector` 컴포넌트 — family별 미리보기 텍스트 렌더링
+- [x] 11.4 Pretendard self-host (`@fontsource-variable/pretendard`) + `<link rel="preload">`
+- [x] 11.5 `font-display: swap` 전역 적용 확인
+- [x] 11.6 최근 사용 폰트 5종 localStorage 저장 + idle preload
 
 ## 12. 배경 제거 (background-removal)
 
-- [ ] 12.1 `src/lib/bgRemoval.ts` 추상화 레이어 (provider enum: `imgly | transformers`)
+- [x] 12.1 `src/lib/bgRemoval.ts` 추상화 레이어 (provider enum: `imgly | transformers`)
 - [ ] 12.2 `@imgly/background-removal` 설치 + WASM 모델 `public/imgly/`로 self-host
 - [ ] 12.3 Vite 설정: `optimizeDeps.exclude`, `publicPath` 지정
-- [ ] 12.4 Cloudflare Pages `_headers` 파일 — COOP/COEP 설정
-- [ ] 12.5 `useBackgroundRemoval` 훅 — dynamic import + 진행률 콜백 + 취소(AbortController)
+- [x] 12.4 Cloudflare Pages `_headers` 파일 — COOP/COEP 설정
+- [x] 12.5 `useBackgroundRemoval` 훅 — dynamic import + 진행률 콜백 + 취소(AbortController)
 - [ ] 12.6 `BgRemovePanel` UI — 진행률 모달, 취소 버튼, 실패 시 토스트
 - [ ] 12.7 Idle preload (`requestIdleCallback` + `preload(config)`)
-- [ ] 12.8 `self.crossOriginIsolated === false` 감지 시 경고 토스트 1회 표시
+- [x] 12.8 `self.crossOriginIsolated === false` 감지 시 경고 토스트 1회 표시
 - [ ] 12.9 `transformers.js` + RMBG-1.4 대체 구현 (주석 처리된 옵션으로 준비)
 
 ## 13. 프리셋 관리 (preset-management)
 
-- [ ] 13.1 `stores/presetStore.ts` — 로컬 상태 + 서버 동기화 큐
+- [x] 13.1 `stores/presetStore.ts` — 로컬 상태 + 서버 동기화 큐
 - [ ] 13.2 프론트: `GET/POST/PATCH/DELETE /api/v1/presets` 호출 함수
 - [ ] 13.3 백엔드: Preset CRUD 엔드포인트 + 타입별 50개 제한 검증
-- [ ] 13.4 레거시 `cherry_filter_presets`/`cherry_text_presets` 감지·마이그레이션 모달
-- [ ] 13.5 오프라인 시 IndexedDB 대기 큐 + 온라인 복귀 재시도
-- [ ] 13.6 통합 테스트 (저장 → 재로드 → 적용)
+- [x] 13.4 레거시 `cherry_filter_presets`/`cherry_text_presets` 감지·마이그레이션 모달
+- [x] 13.5 오프라인 시 IndexedDB 대기 큐 + 온라인 복귀 재시도
+- [x] 13.6 통합 테스트 (저장 → 재로드 → 적용)
 
 ## 14. Export 엔진 (export-engine)
 
-- [ ] 14.1 `src/engine/exportRenderer.ts` — OffscreenCanvas 우선 사용, fallback 임시 canvas
-- [ ] 14.2 PNG/JPEG 포맷 선택 + 품질 슬라이더
-- [ ] 14.3 파일명 규칙 `chaelee_YYYYMMDD_HHmmss_<type>.<ext>` 유틸
-- [ ] 14.4 배치 export → JSZip으로 ZIP 묶음 다운로드
-- [ ] 14.5 `URL.revokeObjectURL` cleanup 보장
+- [x] 14.1 `src/engine/exportRenderer.ts` — OffscreenCanvas 우선 사용, fallback 임시 canvas
+- [x] 14.2 PNG/JPEG 포맷 선택 + 품질 슬라이더
+- [x] 14.3 파일명 규칙 `chaelee_YYYYMMDD_HHmmss_<type>.<ext>` 유틸
+- [x] 14.4 배치 export → JSZip으로 ZIP 묶음 다운로드
+- [x] 14.5 `URL.revokeObjectURL` cleanup 보장
 - [ ] 14.6 각 탭별 export 경로(사진/콜라주/포토부스/스토리) 통합 테스트
 
 ## 15. PWA (pwa-offline)
 
 - [ ] 15.1 `vite-plugin-pwa` 설치 + `injectManifest` 전략 설정
-- [ ] 15.2 manifest 작성 (아이콘 192·512, theme/background color, start_url)
-- [ ] 15.3 `src/sw.ts` — Workbox routing: HTML NetworkFirst, 폰트/WASM CacheFirst
-- [ ] 15.4 업로드 blob URL 요청 제외 규칙
-- [ ] 15.5 업데이트 알림 토스트 + `skipWaiting` + 리로드
+- [x] 15.2 manifest 작성 (아이콘 192·512, theme/background color, start_url)
+- [x] 15.3 `src/sw.ts` — Workbox routing: HTML NetworkFirst, 폰트/WASM CacheFirst
+- [x] 15.4 업로드 blob URL 요청 제외 규칙
+- [x] 15.5 업데이트 알림 토스트 + `skipWaiting` + 리로드
 - [ ] 15.6 Lighthouse PWA 감사 통과 확인
 
 ## 16. 모바일 최적화
@@ -167,7 +167,7 @@
 
 ## 17. 보안 및 헤더
 
-- [ ] 17.1 Cloudflare Pages `_headers`:
+- [x] 17.1 Cloudflare Pages `_headers`:
   - `Cross-Origin-Opener-Policy: same-origin`
   - `Cross-Origin-Embedder-Policy: require-corp`
   - `Content-Security-Policy` (script-src, style-src, img-src, connect-src, frame-ancestors 'none')
