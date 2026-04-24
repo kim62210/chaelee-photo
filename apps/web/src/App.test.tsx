@@ -3,11 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { App } from './App';
 
 describe('App', () => {
-  it('renders the current product name', () => {
+  it('renders the login screen by default for anonymous users', () => {
     render(<App />);
 
-    expect(
-      screen.getByRole('heading', { name: '채리 포토에디터' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '로그인' })).toBeInTheDocument();
   });
 });

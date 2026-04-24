@@ -1,18 +1,36 @@
+import { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import { AppShell } from './pages/AppShell';
+import { EditorHomePage } from './pages/EditorHomePage';
+import { LoginPage } from './pages/LoginPage';
+import { PasswordResetConfirmPage } from './pages/PasswordResetConfirmPage';
+import { PasswordResetRequestPage } from './pages/PasswordResetRequestPage';
+import { SignupPage } from './pages/SignupPage';
+import { ProtectedRoute } from './routes/ProtectedRoute';
+import { authStore } from './stores/authStore';
+
 export function App() {
+  useEffect(() => {
+    authStore.hydrate();
+  }, []);
+
   return (
-    <main className="min-h-dvh bg-[var(--color-surface)] text-[var(--color-ink)]">
-      <section className="mx-auto flex min-h-dvh max-w-6xl flex-col items-center justify-center gap-6 px-6 text-center">
-        <p className="rounded-full bg-[var(--color-primary)]/10 px-4 py-2 font-semibold text-[var(--color-primary)] text-sm">
-          Closed beta photo editor
-        </p>
-        <h1 className="font-black text-4xl tracking-tight md:text-6xl">
-          채리 포토에디터
-        </h1>
-        <p className="max-w-2xl text-balance text-lg text-[var(--color-muted)]">
-          기존 단일 HTML 편집기를 React, Vite, Tailwind, Cloudflare 기반
-          모노레포로 이전하는 중입니다.
-        </p>
-      </section>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigate to="/app/editor" replace />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/password/reset" element={<PasswordResetRequestPage />} />
+        <Route
+          path="/password/confirm"
+          element={<PasswordResetConfirmPage />}
+        />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/app" element={<AppShell />}>
+            <Route path="editor" element={<EditorHomePage />} />
+          </Route>
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
