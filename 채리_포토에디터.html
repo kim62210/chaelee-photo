@@ -1,0 +1,2608 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>채리 포토에디터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;700&family=Gaegu:wght@400;700&family=Jua&family=Do+Hyeon&family=Gothic+A1:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=Black+Han+Sans&family=Gowun+Dodum&family=Gowun+Batang&family=Gamja+Flower&family=Hi+Melody&family=Dokdo&family=Single+Day&family=Cute+Font&family=Nanum+Gothic:wght@400;700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Dongle:wght@300;400;700&family=Sunflower:wght@300;500;700&family=Poor+Story&family=Stylish&family=Song+Myung&family=East+Sea+Dokdo&family=Yeon+Sung&family=Gugi&family=Hahmlet:wght@400;700&family=Orbit&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquareRound@master/nanumsquareround.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/moonspam/NanumBarunGothic@master/nanumbarungothicsubset.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_231029@1.1/JalnanGothic.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2210-2@1.0/Cafe24Ssurround.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24SsurroundAir.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-2@1.0/SUITE-Regular.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_11-01@1.0/NBGothic-Bold.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2107@1.1/Pretendard-Regular.css" rel="stylesheet">
+<link href="https://fonts.cafe24.com/css?family=Cafe24Dangdanghae" rel="stylesheet">
+<link href="https://fonts.cafe24.com/css?family=Cafe24ClassicType" rel="stylesheet">
+<link href="https://fonts.cafe24.com/css?family=Cafe24Supermagic" rel="stylesheet">
+<link href="https://fonts.cafe24.com/css?family=Cafe24Ohsquare" rel="stylesheet">
+<link href="https://fonts.cafe24.com/css?family=Cafe24Oneprettynight" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/Binggrae.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.3/Binggrae-Bold.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/EarlyFontDiary.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/RIDIBatang.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/MapoGoldenPier.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/TmonMonsori.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/OmyuPretty.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2206-01@1.0/SBAggroB.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2206-01@1.0/SBAggroM.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2206-01@1.0/SBAggroL.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2104@1.1/ChosunCentennial.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-10@1.0/TmoneyRoundWindExtraBold.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/UhBeeSe_hyun.css" rel="stylesheet">
+<script type="module">
+import imglyRemoveBackground from 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm';
+window.imglyRemoveBackground=imglyRemoveBackground;
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans KR',sans-serif;background:#f5f5f7;color:#333;height:100vh;overflow:hidden}
+.top-bar{display:flex;align-items:center;background:#fff;border-bottom:1px solid #e0e0e0;padding:0 20px;height:50px;gap:8px}
+.top-bar h1{font-size:17px;font-weight:700;color:#e91e8c;margin-right:16px}
+.tab-btn{padding:6px 16px;border:none;background:none;font-size:13px;font-family:'Noto Sans KR';cursor:pointer;border-bottom:3px solid transparent;color:#888;transition:.2s}
+.tab-btn.active{color:#e91e8c;border-bottom-color:#e91e8c;font-weight:700}
+.tab-btn:hover{color:#e91e8c}
+.top-right{margin-left:auto;display:flex;gap:6px;align-items:center}
+.undo-btn{padding:5px 12px;border:1px solid #ddd;border-radius:6px;background:#fff;cursor:pointer;font-size:12px;font-family:'Noto Sans KR'}
+.undo-btn:hover{border-color:#e91e8c;color:#e91e8c}
+.main{display:flex;height:calc(100vh - 50px)}
+.sidebar{width:300px;background:#fff;border-right:1px solid #e0e0e0;overflow-y:auto;padding:16px;flex-shrink:0}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-thumb{background:#ddd;border-radius:3px}
+.sidebar h3{font-size:13px;color:#999;margin:14px 0 8px;letter-spacing:1px}
+.sidebar h3:first-child{margin-top:0}
+.canvas-area{flex:1;display:flex;align-items:center;justify-content:center;background:#e8e8ec;position:relative;overflow:hidden}
+.btn{padding:8px 16px;border:none;border-radius:7px;font-size:14px;font-family:'Noto Sans KR';cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:5px}
+.btn-primary{background:#e91e8c;color:#fff}
+.btn-primary:hover{background:#d11a7d}
+.btn-sm{padding:7px 12px;font-size:13px}
+.btn-secondary{background:#f0f0f0;color:#333}
+.btn-secondary:hover{background:#e0e0e0}
+.btn-full{width:100%;justify-content:center}
+.slider-row{display:flex;align-items:center;gap:6px;margin:5px 0}
+.slider-row label{font-size:14px;color:#666;white-space:nowrap;min-width:44px}
+.slider-row input[type=range]{flex:1;accent-color:#e91e8c;height:6px}
+.slider-row .val{font-size:13px;color:#999;min-width:30px;text-align:right}
+.color-row{display:flex;align-items:center;gap:8px;margin:6px 0}
+.color-row label{font-size:14px;color:#666}
+.color-row input[type=color]{width:34px;height:28px;border:1px solid #ddd;border-radius:4px;cursor:pointer;padding:0}
+.control-group{margin-bottom:10px}
+.control-group label{display:block;font-size:13px;color:#888;margin-bottom:4px}
+.control-group select,.control-group input[type=text],.control-group textarea{width:100%;padding:8px 10px;border:1px solid #ddd;border-radius:6px;font-size:14px;font-family:'Noto Sans KR'}
+.control-group select:focus,.control-group input:focus,.control-group textarea:focus{outline:none;border-color:#e91e8c}
+.style-btn{width:36px;height:36px;border:1px solid #ddd;border-radius:6px;background:#fff;cursor:pointer;font-size:16px;display:inline-flex;align-items:center;justify-content:center;transition:.15s;margin-right:3px}
+.style-btn.active{border-color:#e91e8c;background:#fdf2f8;color:#e91e8c}
+.style-btn:hover{border-color:#e91e8c}
+.text-list-item{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;background:#f7f7f7;border-radius:5px;margin-bottom:4px;font-size:13px;cursor:pointer}
+.text-list-item.active{background:#fdf2f8;border:1px solid #e91e8c}
+.del-btn{width:20px;height:20px;border:none;background:#ff4444;color:#fff;border-radius:50%;cursor:pointer;font-size:10px;display:flex;align-items:center;justify-content:center}
+/* 콜라주 */
+.layout-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.layout-opt{width:100%;aspect-ratio:1;border:2px solid #e0e0e0;border-radius:6px;cursor:pointer;position:relative;transition:.15s;background:#fff}
+.layout-opt:hover,.layout-opt.active{border-color:#e91e8c}
+.layout-opt.active{background:#fdf2f8}
+.layout-cell{background:#e0e0e0;border-radius:2px;position:absolute}
+.ratio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin-bottom:8px}
+.ratio-btn{padding:6px 6px;border:1px solid #ddd;border-radius:5px;background:#fff;cursor:pointer;text-align:center;font-size:13px;font-family:'Noto Sans KR';transition:.15s;line-height:1.3}
+.ratio-btn.active{border-color:#e91e8c;background:#fdf2f8;color:#e91e8c;font-weight:700}
+.ratio-btn:hover{border-color:#e91e8c}
+.ratio-btn small{display:block;font-size:11px;color:#aaa;font-weight:400}
+.collage-workspace{position:relative;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+.collage-slot{position:absolute;overflow:hidden;cursor:pointer;border:2px dashed #ccc;display:flex;align-items:center;justify-content:center;background:#f9f9f9}
+.collage-slot.has-image{border:none}
+.collage-slot img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.collage-slot .placeholder{color:#bbb;font-size:13px;text-align:center;pointer-events:none}
+.collage-slot.drag-over{border-color:#e91e8c;background:#fdf2f8}
+.photo-list{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.photo-thumb{width:48px;height:48px;border-radius:5px;object-fit:cover;cursor:grab;border:2px solid transparent}
+.photo-thumb:hover{border-color:#e91e8c}
+/* 편집 */
+.edit-workspace{position:relative;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.1);overflow:hidden}
+.edit-canvas{display:block}
+.text-item{position:absolute;cursor:move;user-select:none;white-space:pre-wrap;padding:4px 8px}
+.text-item.selected{outline:2px solid #e91e8c;outline-offset:2px}
+.text-item:hover{outline:2px solid rgba(233,30,140,.4);outline-offset:2px}
+.txt-handle{position:absolute;width:12px;height:12px;background:#e91e8c;border:2px solid #fff;border-radius:50%;cursor:nwse-resize;z-index:10;pointer-events:auto}
+.txt-handle.br{right:-6px;bottom:-6px}
+.txt-rotate-handle{position:absolute;top:-28px;left:50%;transform:translateX(-50%);width:18px;height:18px;background:#e91e8c;border:2px solid #fff;border-radius:50%;cursor:grab;z-index:10;pointer-events:auto;font-size:10px;color:#fff;display:flex;align-items:center;justify-content:center}
+.txt-rotate-line{position:absolute;top:-14px;left:50%;width:1px;height:14px;background:#e91e8c;transform:translateX(-50%);pointer-events:none}
+.shape-item{position:absolute;cursor:move;user-select:none}
+.shape-item.selected{outline:2px solid #e91e8c;outline-offset:4px}
+.shape-item:hover{outline:2px solid rgba(233,30,140,.4);outline-offset:4px}
+/* 필터 프리셋 */
+.filter-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0}
+.filter-btn{padding:7px 6px;border:1px solid #ddd;border-radius:5px;background:#fff;cursor:pointer;text-align:center;font-size:13px;font-family:'Noto Sans KR';transition:.15s}
+.filter-btn.active{border-color:#e91e8c;background:#fdf2f8;color:#e91e8c}
+.filter-btn:hover{border-color:#e91e8c}
+/* 사이드바 섹션 토글 */
+.section-header{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:4px 0}
+.section-header h3{margin:0;pointer-events:none}
+.section-header .arrow{font-size:10px;color:#aaa;transition:.2s}
+.section-header .arrow.open{transform:rotate(90deg)}
+.section-body{overflow:hidden;transition:max-height .2s}
+.section-body.collapsed{max-height:0 !important;overflow:hidden;padding:0}
+/* 도형 팔레트 */
+.shape-palette{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.shape-pick{width:36px;height:36px;border:1px solid #ddd;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;background:#fff}
+.shape-pick:hover{border-color:#e91e8c;background:#fdf2f8}
+/* 자르기 오버레이 */
+.crop-overlay{position:absolute;top:0;left:0;width:100%;height:100%;z-index:100;display:none}
+.crop-dim{fill:rgba(0,0,0,.5)}
+.crop-clear{fill:transparent;stroke:#fff;stroke-width:2;stroke-dasharray:6 3;cursor:move}
+.crop-handle{fill:#fff;stroke:#e91e8c;stroke-width:2;cursor:nwse-resize}
+.crop-bar{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:101}
+.tab-content{display:none;width:100%;height:100%}
+.tab-content.active{display:flex}
+.hidden{display:none !important}
+.wm-preview{font-size:11px;color:#aaa;margin-top:4px}
+/* 그리기 캔버스 */
+.draw-canvas{position:absolute;top:0;left:0;z-index:30;cursor:crosshair}
+/* 비네팅 오버레이 */
+.vignette-overlay{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:5}
+/* 테두리 오버레이 */
+.border-overlay{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:4;box-sizing:border-box}
+/* 텍스트 정렬 버튼 */
+.align-btn{width:30px;height:30px;border:1px solid #ddd;border-radius:5px;background:#fff;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;justify-content:center;transition:.15s;margin-right:2px}
+.align-btn.active{border-color:#e91e8c;background:#fdf2f8;color:#e91e8c}
+.align-btn:hover{border-color:#e91e8c}
+/* 프리셋 관련 */
+.preset-list{max-height:120px;overflow-y:auto;margin:4px 0}
+.preset-item{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;background:#f7f7f7;border-radius:4px;margin-bottom:3px;font-size:12px;cursor:pointer}
+.preset-item:hover{background:#fdf2f8}
+/* 인스타 스토리 */
+.story-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:6px 0}
+.story-opt{border:2px solid #e0e0e0;border-radius:8px;cursor:pointer;padding:8px;text-align:center;font-size:12px;transition:.15s;background:#fff}
+.story-opt:hover,.story-opt.active{border-color:#e91e8c;background:#fdf2f8}
+
+/* 포토부스 */
+.photobooth-workspace{position:relative;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+.pb-slot{position:relative;overflow:hidden;cursor:pointer;border:1px dashed #ccc;display:flex;align-items:center;justify-content:center;background:#f9f9f9}
+.pb-slot.has-image{border:none}
+.pb-slot img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pb-slot .placeholder{color:#bbb;font-size:11px;text-align:center;pointer-events:none}
+.pb-slot.drag-over{border-color:#e91e8c;background:#fdf2f8}
+.pb-frame-picker{display:flex;gap:6px;margin:6px 0}
+.pb-frame-btn{padding:6px 14px;border:2px solid #ddd;border-radius:6px;cursor:pointer;font-size:12px;font-family:'Noto Sans KR';transition:.15s;background:#fff}
+.pb-frame-btn.active{border-color:#e91e8c;background:#fdf2f8;font-weight:700}
+.pb-frame-btn:hover{border-color:#e91e8c}
+/* 스포이드 */
+.eyedropper-btn{padding:6px 10px;border:1px solid #ddd;border-radius:6px;background:#fff;cursor:pointer;font-size:14px;transition:.15s;display:inline-flex;align-items:center;gap:4px}
+.eyedropper-btn.active{border-color:#e91e8c;background:#fdf2f8;color:#e91e8c}
+.eyedropper-btn:hover{border-color:#e91e8c}
+.eyedropper-preview{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;color:#666}
+.eyedropper-swatch{width:24px;height:24px;border-radius:4px;border:1px solid #ddd;display:inline-block}
+
+/* ===== 모바일 ===== */
+@media(max-width:768px){
+  body{overflow:auto;height:auto}
+  .top-bar{height:44px;padding:0 10px;gap:4px}
+  .top-bar h1{font-size:14px;margin-right:8px}
+  .tab-btn{padding:4px 10px;font-size:12px}
+  .undo-btn{padding:4px 8px;font-size:11px}
+  .top-right .btn{padding:5px 10px;font-size:12px}
+  .main{flex-direction:column;height:auto;min-height:calc(100vh - 44px)}
+  .tab-content{flex-direction:column !important}
+  .tab-content.active{display:flex}
+  .sidebar{width:100%;height:auto;max-height:45vh;border-right:none;border-top:1px solid #e0e0e0;order:2;padding:10px 14px}
+  .canvas-area{width:100%;height:55vh;min-height:250px;order:1}
+  .layout-grid{grid-template-columns:repeat(6,1fr);gap:4px}
+  .ratio-grid{grid-template-columns:repeat(4,1fr)}
+  .photo-thumb{width:40px;height:40px}
+  .filter-grid{grid-template-columns:repeat(3,1fr)}
+  .shape-palette{gap:3px}
+  .shape-pick{width:32px;height:32px;font-size:16px}
+  .control-group select,.control-group input[type=text],.control-group textarea{padding:8px;font-size:14px}
+  .style-btn{width:36px;height:36px;font-size:16px}
+  .slider-row input[type=range]{height:8px}
+  .collage-slot .placeholder{font-size:10px}
+  .text-item,.shape-item{min-width:30px;min-height:30px}
+}
+</style>
+</head>
+<body>
+
+<!-- 비밀번호 화면 -->
+<div id="lockScreen" style="position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#fdf2f8,#fce7f3,#f5f5f7);display:flex;align-items:center;justify-content:center;z-index:9999;font-family:'Noto Sans KR',sans-serif">
+  <div style="text-align:center;background:#fff;padding:40px 36px;border-radius:20px;box-shadow:0 8px 40px rgba(233,30,140,.12);max-width:340px;width:90%">
+    <div style="font-size:36px;margin-bottom:8px">🌸</div>
+    <h2 style="font-size:20px;font-weight:700;color:#e91e8c;margin-bottom:4px">채리 포토에디터</h2>
+    <p style="font-size:13px;color:#999;margin-bottom:20px">비밀번호를 입력해주세요</p>
+    <input type="password" id="pwInput" placeholder="비밀번호" style="width:100%;padding:12px 16px;border:2px solid #e0e0e0;border-radius:10px;font-size:16px;text-align:center;font-family:'Noto Sans KR';outline:none;transition:.2s" onfocus="this.style.borderColor='#e91e8c'" onblur="this.style.borderColor='#e0e0e0'" onkeydown="if(event.key==='Enter')checkPw()">
+    <div id="pwError" style="color:#ff4444;font-size:12px;margin-top:8px;display:none">비밀번호가 틀렸어요!</div>
+    <button onclick="checkPw()" style="width:100%;padding:12px;background:#e91e8c;color:#fff;border:none;border-radius:10px;font-size:15px;font-family:'Noto Sans KR';font-weight:700;cursor:pointer;margin-top:12px;transition:.2s" onmouseover="this.style.background='#d11a7d'" onmouseout="this.style.background='#e91e8c'">들어가기</button>
+  </div>
+</div>
+<script>
+function checkPw(){
+  const v=document.getElementById('pwInput').value;
+  if(v==='1206'){document.getElementById('lockScreen').style.display='none';sessionStorage.setItem('cherry_auth','1')}
+  else{document.getElementById('pwError').style.display='block';document.getElementById('pwInput').style.borderColor='#ff4444';document.getElementById('pwInput').value='';setTimeout(()=>{document.getElementById('pwError').style.display='none'},2000)}
+}
+if(sessionStorage.getItem('cherry_auth')==='1')document.getElementById('lockScreen').style.display='none';
+</script>
+
+<div class="top-bar">
+  <h1>🌸 채리 포토에디터</h1>
+  <button class="tab-btn active" onclick="switchTab('collage',this)">콜라주</button>
+  <button class="tab-btn" onclick="switchTab('edit',this)">사진 편집</button>
+  <button class="tab-btn" onclick="switchTab('story',this)">인스타 스토리</button>
+  <button class="tab-btn" onclick="switchTab('photobooth',this)">포토부스</button>
+  <div class="top-right">
+    <button class="undo-btn" id="undoBtn" onclick="undo()" title="Ctrl+Z">↩ 되돌리기</button>
+    <button class="btn btn-primary" onclick="exportCurrent()" style="font-size:13px">💾 저장</button>
+    <button class="undo-btn" onclick="resetEditor()" title="새로 시작">🆕 새 편집</button>
+  </div>
+</div>
+
+<div class="main">
+  <!-- ===== 콜라주 ===== -->
+  <div class="tab-content active" id="tab-collage">
+    <div class="sidebar">
+      <h3>📐 비율</h3>
+      <div class="ratio-grid" id="colRatioGrid"></div>
+      <h3>🖼️ 레이아웃</h3>
+      <div class="layout-grid" id="layoutGrid"></div>
+      <div class="slider-row" style="margin-top:6px"><label>비율</label><input type="range" min="20" max="80" value="50" id="layoutRatioSlider" oninput="adjustLayoutRatio()"><span class="val" id="layoutRatioVal">50%</span></div>
+      <p style="font-size:11px;color:#aaa">2분할/3분할 레이아웃의 첫 번째 칸 크기를 조절해요</p>
+      <h3>⚙️ 설정</h3>
+      <div class="slider-row"><label>간격</label><input type="range" min="0" max="30" value="0" id="gapSlider" oninput="updateCollage()"><span class="val" id="gapVal">0</span></div>
+      <div class="slider-row"><label>둥글기</label><input type="range" min="0" max="30" value="0" id="roundSlider" oninput="updateCollage()"><span class="val" id="roundVal">0</span></div>
+      <div class="color-row"><label>배경색</label><input type="color" value="#ffffff" id="bgColor" oninput="updateCollage()"></div>
+
+      <!-- 콜라주 칸 개별 필터 -->
+      <div class="section-header" onclick="toggleSection(this)"><h3>🎨 칸별 필터</h3><span class="arrow">▶</span></div>
+      <div class="section-body collapsed" id="secColSlotFilter">
+        <p style="font-size:11px;color:#888;margin-bottom:4px">사진 칸 왼쪽 위 🎨 버튼을 눌러 개별 보정하세요</p>
+        <div id="colSlotFilterCtrl" style="display:none">
+          <p style="font-size:12px;color:#e91e8c;font-weight:700" id="colSlotFilterLabel">칸 1 필터</p>
+          <div class="filter-grid" id="colSlotFilterGrid">
+            <button class="filter-btn active" onclick="setColSlotFilter('none',this)">원본</button>
+            <button class="filter-btn" onclick="setColSlotFilter('foodie',this)">푸디</button>
+            <button class="filter-btn" onclick="setColSlotFilter('dazz',this)">다즈캠</button>
+            <button class="filter-btn" onclick="setColSlotFilter('vsco',this)">VSCO</button>
+            <button class="filter-btn" onclick="setColSlotFilter('bw',this)">흑백</button>
+            <button class="filter-btn" onclick="setColSlotFilter('cinematic',this)">시네마틱</button>
+          </div>
+          <div class="slider-row"><label>밝기</label><input type="range" min="-50" max="50" value="0" id="csFilterBright" oninput="applyColSlotFilter()"><span class="val" id="csFilterBrightV">0</span></div>
+          <div class="slider-row"><label>대비</label><input type="range" min="-50" max="50" value="0" id="csFilterContrast" oninput="applyColSlotFilter()"><span class="val" id="csFilterContrastV">0</span></div>
+          <div class="slider-row"><label>채도</label><input type="range" min="-50" max="50" value="0" id="csFilterSaturate" oninput="applyColSlotFilter()"><span class="val" id="csFilterSaturateV">0</span></div>
+        </div>
+      </div>
+
+      <h3>🖼️ 사진</h3>
+      <button class="btn btn-primary btn-full btn-sm" onclick="document.getElementById('colFileIn').click()">사진 추가</button>
+      <input type="file" id="colFileIn" accept="image/*" multiple style="display:none" onchange="addColPhotos(event)">
+      <div class="photo-list" id="photoList"></div>
+      <p style="font-size:12px;color:#aaa;margin-top:4px">PC: 드래그로 넣기 / 모바일: 사진 터치 → 칸 터치. 더블클릭=제거. 칸 클릭 시 여러 장 한번에 업로드 가능!</p>
+      <div style="margin-top:12px">
+        <button class="btn btn-secondary btn-full btn-sm" onclick="sendCollageToEdit()">✏️ 콜라주 완성 → 사진편집으로 보내기</button>
+      </div>
+    </div>
+    <div class="canvas-area" id="colArea"><div class="collage-workspace" id="colCanvas"></div></div>
+  </div>
+
+  <!-- ===== 사진 편집 ===== -->
+  <div class="tab-content" id="tab-edit">
+    <div class="sidebar" id="editSidebar">
+      <h3>📐 업로드 비율</h3>
+      <div class="ratio-grid" id="uploadRatioGrid">
+        <button class="ratio-btn active" onclick="setUploadRatio(null,this)">원본</button>
+        <button class="ratio-btn" onclick="setUploadRatio([1,1],this)">1:1</button>
+        <button class="ratio-btn" onclick="setUploadRatio([4,5],this)">4:5</button>
+        <button class="ratio-btn" onclick="setUploadRatio([9,16],this)">9:16</button>
+        <button class="ratio-btn" onclick="setUploadRatio([16,9],this)">16:9</button>
+        <button class="ratio-btn" onclick="setUploadRatio([3,4],this)">3:4</button>
+      </div>
+      <div class="color-row"><label>여백색</label><input type="color" value="#ffffff" id="ratioBgColor"></div>
+      <button class="btn btn-secondary btn-sm" onclick="applyRatioToCurrentPhoto()" style="margin-top:4px">현재 사진에 비율 적용</button>
+      <button class="btn btn-primary btn-full btn-sm" onclick="document.getElementById('editFileIn').click()" style="margin-top:6px">📷 사진 추가 (여러 장 가능)</button>
+      <input type="file" id="editFileIn" accept="image/*" multiple style="display:none" onchange="loadEditPhoto(event)">
+      <div id="batchPhotoList" style="margin-top:6px;display:none"></div>
+
+      <!-- 변환 버튼들 -->
+      <div class="section-header" onclick="toggleSection(this)"><h3>🔄 변환</h3><span class="arrow">▶</span></div>
+      <div class="section-body collapsed" id="secTransform">
+        <div style="display:flex;flex-wrap:wrap;gap:4px;margin:6px 0">
+          <button class="btn btn-secondary btn-sm" onclick="flipHorizontal()">↔ 좌우반전</button>
+          <button class="btn btn-secondary btn-sm" onclick="flipVertical()">↕ 상하반전</button>
+          <button class="btn btn-secondary btn-sm" onclick="rotatePhoto(-90)">↶ 반시계 90°</button>
+          <button class="btn btn-secondary btn-sm" onclick="rotatePhoto(90)">↷ 시계 90°</button>
+        </div>
+      </div>
+
+      <!-- 누끼 -->
+      <div class="section-header" onclick="toggleSection(this)"><h3>✨ 누끼 (배경 제거)</h3><span class="arrow">▶</span></div>
+      <div class="section-body collapsed" id="secBgRemove">
+        <button class="btn btn-primary btn-full btn-sm" onclick="removeBg()" id="bgRemoveBtn">배경 제거하기</button>
+        <p style="font-size:11px;color:#888;margin-top:4px">AI가 배경을 자동으로 제거해요. 처음엔 모델 로딩에 몇 초 걸려요!</p>
+        <div id="bgRemoveProgress" style="display:none;margin-top:6px">
+          <div style="background:#eee;border-radius:4px;height:6px;overflow:hidden"><div id="bgRemoveBar" style="background:#e91e8c;height:100%;width:0%;transition:width .3s"></div></div>
+          <p style="font-size:11px;color:#e91e8c;margin-top:4px" id="bgRemoveStatus">준비 중...</p>
+        </div>
+      </div>
+
+      <!-- 자르기 -->
+      <div class="section-header" onclick="toggleSection(this)"><h3>✂️ 자르기</h3><span class="arrow">▶</span></div>
+      <div class="section-body collapsed" id="secCrop">
+        <div class="ratio-grid" style="margin-top:6px">
+          <button class="ratio-btn" onclick="startCrop('free',this)">자유<small>비율</small></button>
+          <button class="ratio-btn" onclick="startCrop('1:1',this)">1:1<small>인스타/블로그</small></button>
+          <button class="ratio-btn" onclick="startCrop('4:5',this)">4:5<small>인스타 세로</small></button>
+          <button class="ratio-btn" onclick="startCrop('9:16',this)">9:16<small>릴스/스토리</small></button>
+          <button class="ratio-btn" onclick="startCrop('16:9',this)">16:9<small>유튜브</small></button>
+          <button class="ratio-btn" onclick="startCrop('3:4',this)">3:4<small>세로</small></button>
+        </div>
+        <div style="display:flex;gap:4px">
+          <button class="btn btn-primary btn-sm btn-full" onclick="applyCrop()">자르기 적용</button>
+          <button class="btn btn-secondary btn-sm" onclick="cancelCrop()">취소</button>
+        </div>
+      </div>
+
+      <!-- 필터 -->
+      <div class="section-header" onclick="toggleSection(this)"><h3>🎨 필터 / 보정</h3><span class="arrow">▶</span></div>
+      <div class="section-body collapsed" id="secFilter">
+        <div class="filter-grid">
+          <button class="filter-btn active" onclick="setFilter('none',this)">원본</button>
+          <button class="filter-btn" onclick="setFilter('foodie',this)">푸디 BR</button>
+          <button class="filter-btn" onclick="setFilter('dazz',this)">다즈캠</button>
+          <button class="filter-btn" onclick="setFilter('vsco',this)">VSCO A6</button>
+          <button class="filter-btn" onclick="setFilter('kontrast',this)">콘트라스트</button>
+          <button class="filter-btn" onclick="setFilter('milky',this)">밀키</button>
+          <button class="filter-btn" onclick="setFilter('cinematic',this)">시네마틱</button>
+          <button class="filter-btn" onclick="setFilter('dreamy',this)">뽀얀</button>
+          <button class="filter-btn" onclick="setFilter('y2k',this)">Y2K</button>
+          <button class="filter-btn" onclick="setFilter('oldmoney',this)">올드머니</button>
+          <button class="filter-btn" onclick="setFilter('bw',this)">흑백</button>
+        </div>
+        <div class="slider-row"><label>밝기</label><input type="range" min="-100" max="100" value="0" id="fBright" oninput="applyFilters()"><span class="val" id="fBrightV">0</span></div>
+        <div class="slider-row"><label>대비</label><input type="range" min="-100" max="100" value="0" id="fContrast" oninput="applyFilters()"><span class="val" id="fContrastV">0</span></div>
+        <div class="slider-row"><label>채도</label><input type="range" min="-100" max="100" value="0" id="fSaturate" oninput="applyFilters()"><span class="val" id="fSaturateV">0</span></div>
+        <div class="slider-row"><label>온도</label><input type="range" min="-100" max="100" value="0" id="fTemp" oninput="applyFilters()"><span class="val" id="fTempV">0</span></div>
+        <div class="slider-row"><label>틴트</label><input type="range" min="-50" max="50" value="0" id="fTint" oninput="applyFilters()"><span class="val" id="fTintV">0</span></div>
+        <div class="slider-row"><label>선명도</label><input type="range" min="0" max="100" value="0" id="fSharp" oninput="applyFilters()"><span class="val" id="fSharpV">0</span></div>
+        <div class="slider-row"><label>비네팅</label><input type="range" min="0" max="100" value="0" id="fVignette" oninput="applyFilters()"><span class="val" id="fVignetteV">0</span></div>
+        <div class="slider-row"><label>하이라이트</label><input type="range" min="-100" max="100" value="0" id="fHighlight" oninput="applyFilters()"><span class="val" id="fHighlightV">0</span></div>
+        <div class="slider-row"><label>섀도우</label><input type="range" min="-100" max="100" value="0" id="fShadow" oninput="applyFilters()"><span class="val" id="fShadowV">0</span></div>
+        <div class="slider-row"><label>스무딩</label><input type="range" min="0" max="50" value="0" id="fSmooth" oninput="applyFilters()"><span class="val" id="fSmoothV">0</span></div>
+
+        <!-- 필터 프리셋 저장/불러오기 -->
+        <div style="margin-top:8px;border-top:1px solid #eee;padding-top:8px">
+          <p style="font-size:12px;font-weight:700;color:#e91e8c;margin-bottom:4px">💾 필터 프리셋</p>
+          <div style="display:flex;gap:4px">
+            <input type="text" id="filterPresetName" placeholder="프리셋 이름" style="flex:1;padding:5px 8px;border:1px solid #ddd;border-radius:5px;font-size:12px;font-family:'Noto Sans KR'">
+            <button class="btn btn-primary btn-sm" onclick="saveFilterPreset()" style="font-size:11px;padding:4px 8px">저장</button>
+          </div>
+          <div class="preset-list" id="filterPresetList"></div>
+        </div>
+      </div>
+
+      <!-- 테두리/프레임 -->
+      <div class="section-header" onclick="toggleSection(this)"><h3>🔲 테두리 / 폴라로이드</h3><span class="arrow">▶</span></div>
+      <div class="section-body collapsed" id="secBorder">
+        <div class="slider-row"><label>두께</label><input type="range" min="0" max="50" value="0" id="borderWidth" oninput="applyFilters()"><span class="val" id="borderWidthV">0</span></div>
+        <div class="color-row"><label>색상</label><input type="color" value="#ffffff" id="borderColor" oninput="applyFilters()"></div>
+        <div style="margin-top:8px;border-top:1px solid #eee;padding-top:8px">
+          <p style="font-size:12px;font-weight:700;color:#e91e8c;margin-bottom:4px">📷 폴라로이드 프레임</p>
+          <p style="font-size:11px;color:#888;margin-bottom:6px">사진을 폴라로이드 스타일로 변환해요. 하단에 날짜가 적혀요!</p>
+          <div class="control-group"><label>하단 텍스트</label><input type="text" id="polaroidText" value="" placeholder="자동(오늘 날짜)" style="font-family:'Nanum Pen Script','Gaegu',cursive"></div>
+          <button class="btn btn-primary btn-full btn-sm" onclick="applyPolaroid()">📷 폴라로이드 적용</button>
+        </div>
+      </div>
+
+      <!-- 텍스트 -->
+      <div class="section-header" onclick="toggleSection(this)"><h3>✏️ 텍스트</h3><span class="arrow">▶</span></div>
+      <div class="section-body collapsed" id="secText">
+        <div style="display:flex;gap:4px;margin-bottom:6px">
+          <button class="btn btn-secondary btn-full btn-sm" onclick="addText()">+ 글씨 추가</button>
+          <button class="btn btn-secondary btn-sm" id="btnDupText" onclick="duplicateText()" style="display:none" title="선택 텍스트 복제">📋</button>
+        </div>
+        <div id="txtCtrl" class="hidden" style="margin-top:8px">
+          <div class="control-group"><label>내용</label><textarea id="tC" oninput="updTxt()" rows="2" style="resize:vertical;white-space:pre-wrap"></textarea></div>
+          <div class="control-group"><label>폰트</label>
+            <select id="tF" onchange="updTxt()">
+              <optgroup label="── 🔥 트렌디 고딕 ──">
+                <option value="Pretendard" selected>프리텐다드</option>
+                <option value="SUITE">SUITE</option>
+                <option value="Noto Sans KR">노토산스</option>
+                <option value="Nanum Gothic">나눔고딕</option>
+                <option value="NanumSquare">나눔스퀘어</option>
+                <option value="NanumSquareRound">나눔스퀘어라운드</option>
+                <option value="GmarketSansMedium">G마켓산스</option>
+                <option value="SBAggroB">어그로 Bold</option>
+                <option value="SBAggroM">어그로 Medium</option>
+                <option value="TmoneyRoundWindExtraBold">티머니 둥근바람</option>
+              </optgroup>
+              <optgroup label="── 💥 임팩트/쇼츠 ──">
+                <option value="Black Han Sans">블랙한산스</option>
+                <option value="Do Hyeon">도현</option>
+                <option value="JalnanGothic">잘난체</option>
+                <option value="Cafe24Ssurround">카페24 써라운드</option>
+                <option value="Cafe24Dangdanghae">카페24 당당해</option>
+                <option value="Cafe24Ohsquare">카페24 아네모네</option>
+                <option value="NBGothicB">나눔바른고딕 Bold</option>
+              </optgroup>
+              <optgroup label="── 🩷 귀여운/감성 ──">
+                <option value="Binggrae">빙그레체</option>
+                <option value="Binggrae-Bold">빙그레 Bold</option>
+                <option value="TmonMonsori">티몬 몬소리</option>
+                <option value="OmyuPretty">오뮤 다예쁘체</option>
+                <option value="Jua">주아</option>
+                <option value="Gowun Dodum">고운돋움</option>
+                <option value="Cafe24Supermagic">카페24 슈퍼매직</option>
+                <option value="Dongle">동글</option>
+                <option value="Cute Font">큐트</option>
+                <option value="Gamja Flower">감자꽃</option>
+              </optgroup>
+              <optgroup label="── ✍️ 손글씨/필기 ──">
+                <option value="Cafe24SsurroundAir">카페24 에어</option>
+                <option value="Cafe24Oneprettynight">카페24 고운밤</option>
+                <option value="Cafe24ClassicType">카페24 클래식</option>
+                <option value="EarlyFontDiary">어릴적 다이어리</option>
+                <option value="UhBeeSe_hyun">어비 세현체</option>
+                <option value="MapoGoldenPier">마포금빛나루</option>
+                <option value="Gaegu">개구</option>
+                <option value="Hi Melody">하이멜로디</option>
+                <option value="Nanum Pen Script">나눔손글씨</option>
+                <option value="Poor Story">푸어스토리</option>
+              </optgroup>
+              <optgroup label="── 📖 명조/세리프 ──">
+                <option value="Noto Serif KR">노토세리프</option>
+                <option value="RIDIBatang">리디바탕</option>
+                <option value="Nanum Myeongjo">나눔명조</option>
+                <option value="Gowun Batang">고운바탕</option>
+                <option value="Hahmlet">함렛</option>
+              </optgroup>
+              <optgroup label="── 🌍 영문 ──">
+                <option value="Montserrat">몬세라트</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="slider-row"><label>크기</label><input type="range" min="10" max="150" value="32" id="tS" oninput="updTxt()"><span class="val" id="tSV">32</span></div>
+          <div class="slider-row"><label>회전</label><input type="range" min="-180" max="180" value="0" id="tRotate" oninput="updTxt()"><span class="val" id="tRotateV">0°</span></div>
+          <div class="color-row"><label>글씨색</label><input type="color" value="#ffffff" id="tCol" oninput="updTxt()"><button class="eyedropper-btn" id="eyedropperBtn" onclick="toggleEyedropper()" title="스포이드 (사진에서 색상 추출)">🔍 스포이드</button></div>
+          <div class="eyedropper-preview" id="eyedropperPreview" style="display:none"><span class="eyedropper-swatch" id="eyedropperSwatch"></span><span id="eyedropperHex">#ffffff</span><button class="btn btn-secondary btn-sm" onclick="copyEyedropperColor()" style="font-size:11px;padding:3px 8px">복사</button></div>
+          <div style="margin:6px 0">
+            <span style="font-size:11px;color:#888;margin-right:4px">정렬:</span>
+            <button class="align-btn active" id="aLeft" onclick="setTextAlign('left')" title="좌측">≡←</button>
+            <button class="align-btn" id="aCenter" onclick="setTextAlign('center')" title="중앙">≡</button>
+            <button class="align-btn" id="aRight" onclick="setTextAlign('right')" title="우측">→≡</button>
+          </div>
+          <div style="margin:6px 0">
+            <button class="style-btn" id="sBold" onclick="togTxt('bold')" title="굵게"><b>B</b></button>
+            <button class="style-btn" id="sItalic" onclick="togTxt('italic')" title="기울임"><i>I</i></button>
+            <button class="style-btn" id="sShadow" onclick="togTxt('shadow')" title="그림자">S</button>
+            <button class="style-btn" id="sOutline" onclick="togTxt('outline')" title="테두리">O</button>
+            <button class="style-btn" id="sGlow" onclick="togTxt('glow')" title="글로우">✦</button>
+            <button class="style-btn" id="sBg" onclick="togTxt('bg')" title="배경">▮</button>
+          </div>
+          <div id="glowCtrl" class="hidden">
+            <div class="color-row"><label>글로우색</label><input type="color" value="#ffb0c8" id="tGlowCol" oninput="updTxt()"></div>
+            <div class="slider-row"><label>번짐</label><input type="range" min="5" max="60" value="25" id="tGlowSz" oninput="updTxt()"><span class="val" id="tGlowSzV">25</span></div>
+          </div>
+          <div id="bgCtrl" class="hidden">
+            <div class="color-row"><label>배경색</label><input type="color" value="#000000" id="tBgCol" oninput="updTxt()"></div>
+            <div class="slider-row"><label>투명도</label><input type="range" min="0" max="100" value="70" id="tBgOp" oninput="updTxt()"><span class="val" id="tBgOpV">70%</span></div>
+            <div class="slider-row"><label>둥글기</label><input type="range" min="0" max="30" value="6" id="tBgR" oninput="updTxt()"><span class="val" id="tBgRV">6</span></div>
+          </div>
+          <div class="color-row"><label>테두리/그림자색</label><input type="color" value="#000000" id="tStCol" oninput="updTxt()"></div>
+          <div class="slider-row"><label>두께</label><input type="range" min="1" max="10" value="3" id="tStW" oninput="updTxt()"><span class="val" id="tStWV">3</span></div>
+
+          <!-- 글씨 프리셋 저장/불러오기 -->
+          <div style="margin-top:8px;border-top:1px solid #eee;padding-top:8px">
+            <p style="font-size:12px;font-weight:700;color:#e91e8c;margin-bottom:4px">💾 글씨 프리셋</p>
+            <div style="display:flex;gap:4px">
+              <input type="text" id="textPresetName" placeholder="프리셋 이름" style="flex:1;padding:5px 8px;border:1px solid #ddd;border-radius:5px;font-size:12px;font-family:'Noto Sans KR'">
+              <button class="btn btn-primary btn-sm" onclick="saveTextPreset()" style="font-size:11px;padding:4px 8px">저장</button>
+            </div>
+            <div class="preset-list" id="textPresetList"></div>
+          </div>
+        </div>
+        <div id="txtList" style="margin-top:6px"></div>
+      </div>
+
+      <!-- 그리기 -->
+      <div class="section-header" onclick="toggleSection(this)"><h3>✏️ 그리기</h3><span class="arrow">▶</span></div>
+      <div class="section-body collapsed" id="secDraw">
+        <div style="display:flex;align-items:center;gap:8px;margin:6px 0">
+          <label style="font-size:13px;color:#666;cursor:pointer;display:flex;align-items:center;gap:4px">
+            <input type="checkbox" id="drawMode" onchange="toggleDrawMode()" style="accent-color:#e91e8c"> 그리기 모드
+          </label>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;margin:4px 0">
+          <label style="font-size:13px;color:#666;cursor:pointer;display:flex;align-items:center;gap:4px">
+            <input type="radio" name="drawTool" value="pen" checked onchange="setDrawTool('pen')" style="accent-color:#e91e8c"> 펜
+          </label>
+          <label style="font-size:13px;color:#666;cursor:pointer;display:flex;align-items:center;gap:4px">
+            <input type="radio" name="drawTool" value="mosaic" onchange="setDrawTool('mosaic')" style="accent-color:#e91e8c"> 모자이크
+          </label>
+          <label style="font-size:13px;color:#666;cursor:pointer;display:flex;align-items:center;gap:4px">
+            <input type="radio" name="drawTool" value="blur" onchange="setDrawTool('blur')" style="accent-color:#e91e8c"> 블러
+          </label>
+        </div>
+        <div class="color-row"><label>펜 색상</label><input type="color" value="#ff0000" id="drawColor"></div>
+        <div class="slider-row"><label>굵기</label><input type="range" min="1" max="30" value="3" id="drawWidth"><span class="val" id="drawWidthV">3</span></div>
+        <button class="btn btn-secondary btn-sm btn-full" onclick="clearDrawing()" style="margin-top:4px">그리기 지우기</button>
+      </div>
+
+      <!-- 모자이크/블러 -->
+      <div class="section-header" onclick="toggleSection(this)"><h3>🔲 모자이크/블러</h3><span class="arrow">▶</span></div>
+      <div class="section-body collapsed" id="secMosaic">
+        <p style="font-size:11px;color:#888;margin-bottom:4px">위 그리기 섹션에서 모자이크/블러 도구를 선택한 후 사진 위에 드래그하세요</p>
+        <div class="slider-row"><label>강도</label><input type="range" min="5" max="30" value="10" id="mosaicSize"><span class="val" id="mosaicSizeV">10</span></div>
+      </div>
+
+      <!-- 사진 레이어 -->
+      <div class="section-header" onclick="toggleSection(this)"><h3>🖼️ 사진 레이어</h3><span class="arrow">▶</span></div>
+      <div class="section-body collapsed" id="secLayer">
+        <button class="btn btn-secondary btn-full btn-sm" onclick="document.getElementById('layerFileIn').click()">+ 사진 레이어 추가</button>
+        <input type="file" id="layerFileIn" accept="image/*" multiple style="display:none" onchange="addPhotoLayers(event)">
+        <p style="font-size:11px;color:#888;margin-top:4px">사진 위에 다른 사진을 올려요. 드래그로 위치 이동, 스크롤로 크기 조절!</p>
+        <label style="font-size:12px;display:flex;align-items:center;gap:4px;margin-top:4px;cursor:pointer">
+          <input type="checkbox" id="layerBorderOn" onchange="renderEdit()" style="accent-color:#e91e8c"> 레이어 테두리
+        </label>
+        <div id="layerBorderCtrl" style="display:none">
+          <div class="slider-row"><label>두께</label><input type="range" min="1" max="20" value="3" id="layerBorderW" oninput="renderEdit()"><span class="val" id="layerBorderWV">3</span></div>
+          <div class="color-row"><label>색상</label><input type="color" value="#ffffff" id="layerBorderCol" oninput="renderEdit()"></div>
+        </div>
+        <div id="layerList" style="margin-top:6px"></div>
+      </div>
+
+      <!-- 스티커 -->
+      <div class="section-header" onclick="toggleSection(this)"><h3>⭐ 스티커</h3><span class="arrow">▶</span></div>
+      <div class="section-body collapsed" id="secShape">
+        <p style="font-size:11px;color:#888;margin-bottom:4px">클릭하면 사진 위에 추가돼요</p>
+        <div class="shape-palette">
+          <div class="shape-pick" onclick="addShape('heart')">❤️</div>
+          <div class="shape-pick" onclick="addShape('sparkle')">✨</div>
+          <div class="shape-pick" onclick="addShape('star')">⭐</div>
+          <div class="shape-pick" onclick="addShape('fire')">🔥</div>
+          <div class="shape-pick" onclick="addShape('ribbon')">🎀</div>
+          <div class="shape-pick" onclick="addShape('crown')">👑</div>
+          <div class="shape-pick" onclick="addShape('flower')">🌸</div>
+          <div class="shape-pick" onclick="addShape('butterfly')">🦋</div>
+          <div class="shape-pick" onclick="addShape('rainbow')">🌈</div>
+          <div class="shape-pick" onclick="addShape('cloud')">☁️</div>
+          <div class="shape-pick" onclick="addShape('moon')">🌙</div>
+          <div class="shape-pick" onclick="addShape('cherry2')">🍒</div>
+          <div class="shape-pick" onclick="addShape('cat')">🐱</div>
+          <div class="shape-pick" onclick="addShape('bear')">🧸</div>
+          <div class="shape-pick" onclick="addShape('bunny')">🐰</div>
+          <div class="shape-pick" onclick="addShape('paw')">🐾</div>
+          <div class="shape-pick" onclick="addShape('candy')">🍬</div>
+          <div class="shape-pick" onclick="addShape('cake')">🎂</div>
+          <div class="shape-pick" onclick="addShape('bubble')">💭</div>
+          <div class="shape-pick" onclick="addShape('music')">🎵</div>
+          <div class="shape-pick" onclick="addShape('arrowR')">→</div>
+          <div class="shape-pick" onclick="addShape('arrowRU')">↗</div>
+          <div class="shape-pick" onclick="addShape('arrowRD')">↘</div>
+          <div class="shape-pick" onclick="addShape('arrowD')">↓</div>
+          <div class="shape-pick" onclick="addShape('circle')">○</div>
+          <div class="shape-pick" onclick="addShape('speechL')">💬</div>
+          <div class="shape-pick" onclick="addShape('speechR')">🗨️</div>
+          <div class="shape-pick" onclick="addShape('check')">✓</div>
+          <div class="shape-pick" onclick="addShape('cross')">✗</div>
+          <div class="shape-pick" onclick="addShape('excl')">❗</div>
+          <div class="shape-pick" onclick="addShape('quest')">❓</div>
+          <div class="shape-pick" onclick="addShape('pointUp')">👆</div>
+        </div>
+        <p style="font-size:12px;font-weight:700;color:#e91e8c;margin:8px 0 4px">🖼️ 내 스티커</p>
+        <button class="btn btn-secondary btn-full btn-sm" onclick="document.getElementById('stickerFileIn').click()" style="margin-bottom:4px">+ 이미지 파일로 스티커 추가</button>
+        <input type="file" id="stickerFileIn" accept="image/*" multiple style="display:none" onchange="addImageStickers(event)">
+        <div id="shapeCtrl" class="hidden">
+          <div class="slider-row"><label>크기</label><input type="range" min="20" max="200" value="50" id="shSz" oninput="updShape()"><span class="val" id="shSzV">50</span></div>
+          <div class="slider-row"><label>투명도</label><input type="range" min="10" max="100" value="100" id="shOp" oninput="updShape()"><span class="val" id="shOpV">100%</span></div>
+          <button class="btn btn-secondary btn-sm" onclick="delShape()" style="margin-top:4px">🗑 선택 삭제</button>
+        </div>
+        <div id="shapeList" style="margin-top:6px"></div>
+      </div>
+
+      <!-- 워터마크 -->
+      <div class="section-header" onclick="toggleSection(this)"><h3>💧 워터마크</h3><span class="arrow">▶</span></div>
+      <div class="section-body collapsed" id="secWm">
+        <div class="control-group"><label>텍스트</label><input type="text" id="wmText" value="채리뷰티" oninput="applyFilters()"></div>
+        <div class="slider-row"><label>크기</label><input type="range" min="10" max="60" value="20" id="wmSize" oninput="applyFilters()"><span class="val" id="wmSzV">20</span></div>
+        <div class="slider-row"><label>투명도</label><input type="range" min="5" max="100" value="40" id="wmOp" oninput="applyFilters()"><span class="val" id="wmOpV">40%</span></div>
+        <div class="color-row"><label>색상</label><input type="color" value="#ffffff" id="wmCol" oninput="applyFilters()"></div>
+        <div class="ratio-grid" style="margin-top:4px">
+          <button class="ratio-btn active" onclick="setWmPos('br',this)">우하단</button>
+          <button class="ratio-btn" onclick="setWmPos('bc',this)">하단 중앙</button>
+          <button class="ratio-btn" onclick="setWmPos('bl',this)">좌하단</button>
+          <button class="ratio-btn" onclick="setWmPos('tr',this)">우상단</button>
+          <button class="ratio-btn" onclick="setWmPos('tl',this)">좌상단</button>
+          <button class="ratio-btn" onclick="setWmPos('center',this)">중앙</button>
+          <button class="ratio-btn" onclick="setWmPos('tile',this)">타일</button>
+        </div>
+        <label style="font-size:11px;display:flex;align-items:center;gap:4px;margin-top:4px;cursor:pointer">
+          <input type="checkbox" id="wmOn" onchange="applyFilters()"> 워터마크 켜기
+        </label>
+      </div>
+    </div>
+    <div class="canvas-area" id="editArea">
+      <div class="edit-workspace" id="editWS" style="display:none">
+        <canvas id="editCanvas" class="edit-canvas"></canvas>
+        <!-- 비네팅 오버레이 -->
+        <div class="vignette-overlay" id="vignetteOverlay"></div>
+        <!-- 테두리 오버레이 -->
+        <div class="border-overlay" id="borderOverlay"></div>
+        <!-- 그리기 캔버스 -->
+        <canvas id="drawCanvas" class="draw-canvas" style="display:none"></canvas>
+        <!-- 텍스트/도형 오버레이 -->
+      </div>
+      <div id="editPlaceholder" style="color:#aaa;font-size:14px">왼쪽에서 사진을 선택해주세요</div>
+    </div>
+  </div>
+
+  <!-- ===== 포토부스 ===== -->
+  <div class="tab-content" id="tab-photobooth">
+    <div class="sidebar">
+      <h3>📸 포토부스 모드</h3>
+      <div class="ratio-grid" id="pbModeGrid">
+        <button class="ratio-btn active" onclick="setPbMode(4,this)">4컷<small>인생네컷</small></button>
+        <button class="ratio-btn" onclick="setPbMode(8,this)">8컷<small>4x2 격자</small></button>
+      </div>
+      <h3>🎨 프레임</h3>
+      <div class="pb-frame-picker" id="pbFramePicker">
+        <button class="pb-frame-btn active" onclick="setPbFrame('#ffffff',this)" style="background:#fff;color:#333">흰색</button>
+        <button class="pb-frame-btn" onclick="setPbFrame('#000000',this)" style="background:#222;color:#fff">검정</button>
+        <button class="pb-frame-btn" onclick="setPbFrame('#ffc0cb',this)" style="background:#ffc0cb;color:#333">핑크</button>
+      </div>
+      <div class="color-row"><label>커스텀 색</label><input type="color" value="#ffffff" id="pbFrameColor" oninput="setPbFrameCustom(this.value)"></div>
+      <h3>📅 날짜</h3>
+      <label style="font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer">
+        <input type="checkbox" id="pbDateOn" checked onchange="renderPhotobooth()" style="accent-color:#e91e8c"> 날짜 표시
+      </label>
+      <div class="control-group" style="margin-top:4px"><label>날짜 텍스트</label><input type="text" id="pbDateText" value="" placeholder="자동(오늘 날짜)" oninput="renderPhotobooth()"></div>
+      <h3>🖼️ 사진</h3>
+      <button class="btn btn-primary btn-full btn-sm" onclick="document.getElementById('pbFileIn').click()">사진 추가</button>
+      <input type="file" id="pbFileIn" accept="image/*" multiple style="display:none" onchange="addPbPhotos(event)">
+      <div class="photo-list" id="pbPhotoList"></div>
+      <p style="font-size:12px;color:#aaa;margin-top:4px">사진을 클릭한 뒤 칸을 클릭하면 배치돼요. 더블클릭으로 제거!</p>
+      <div style="margin-top:12px">
+        <button class="btn btn-primary btn-full btn-sm" onclick="exportPhotobooth()">💾 포토부스 저장</button>
+      </div>
+    </div>
+    <div class="canvas-area" id="pbArea"><div class="photobooth-workspace" id="pbCanvas"></div></div>
+  </div>
+
+  <!-- ===== 인스타 스토리 ===== -->
+  <div class="tab-content" id="tab-story">
+    <div class="sidebar">
+      <h3>📱 인스타 스토리 템플릿</h3>
+      <p style="font-size:11px;color:#888;margin-bottom:8px">템플릿을 선택하고 사진을 넣으면 9:16 스토리가 만들어져요</p>
+      <div class="story-grid" id="storyTemplateGrid"></div>
+      <h3>⚙️ 설정</h3>
+      <div class="color-row"><label>배경색</label><input type="color" value="#f5f5f5" id="storyBg" oninput="renderStory()"></div>
+      <div class="slider-row"><label>둥글기</label><input type="range" min="0" max="30" value="10" id="storyRound" oninput="renderStory()"><span class="val" id="storyRoundV">10</span></div>
+      <h3>📝 텍스트</h3>
+      <div class="control-group"><label>상단 텍스트</label><input type="text" id="storyTextTop" value="" placeholder="상단 텍스트" oninput="renderStory()"></div>
+      <div class="control-group"><label>하단 텍스트</label><input type="text" id="storyTextBottom" value="" placeholder="하단 텍스트" oninput="renderStory()"></div>
+      <div class="slider-row"><label>글씨크기</label><input type="range" min="16" max="60" value="28" id="storyFontSize" oninput="renderStory()"><span class="val" id="storyFontSizeV">28</span></div>
+      <div class="color-row"><label>글씨색</label><input type="color" value="#333333" id="storyFontColor" oninput="renderStory()"></div>
+      <h3>🖼️ 사진</h3>
+      <button class="btn btn-primary btn-full btn-sm" onclick="document.getElementById('storyFileIn').click()">사진 추가</button>
+      <input type="file" id="storyFileIn" accept="image/*" multiple style="display:none" onchange="addStoryPhotos(event)">
+      <div class="photo-list" id="storyPhotoList"></div>
+      <div style="margin-top:8px">
+        <button class="btn btn-primary btn-full btn-sm" onclick="exportStory()">💾 스토리 저장</button>
+      </div>
+    </div>
+    <div class="canvas-area" id="storyArea">
+      <div id="storyCanvas" style="position:relative;background:#f5f5f5;box-shadow:0 4px 20px rgba(0,0,0,.1);overflow:hidden"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== 전역 =====
+let currentTab = 'collage';
+let undoStack = [];
+const MAX_UNDO = 30;
+
+function switchTab(tab, btn) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  if (tab === 'collage') updateCollage();
+  if (tab === 'edit' && editImg) renderEdit();
+  if (tab === 'story') renderStory();
+  if (tab === 'photobooth') renderPhotobooth();
+}
+
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.arrow');
+  body.classList.toggle('collapsed');
+  arrow.classList.toggle('open');
+  if (!body.classList.contains('collapsed')) body.style.maxHeight = body.scrollHeight + 200 + 'px';
+  // 레이어 테두리 컨트롤 토글
+  const lbc = document.getElementById('layerBorderCtrl');
+  if(lbc) lbc.style.display = document.getElementById('layerBorderOn')?.checked ? 'block' : 'none';
+}
+
+// ===== 되돌리기 =====
+function saveState() {
+  if (currentTab === 'edit' && editImg) {
+    const c = document.createElement('canvas');
+    c.width = editImg.width; c.height = editImg.height;
+    c.getContext('2d').drawImage(editImg, 0, 0);
+    undoStack.push({ img: c, texts: JSON.parse(JSON.stringify(texts)), shapes: JSON.parse(JSON.stringify(shapes)), filter: {...filterState}, drawData: drawDataURL });
+    if (undoStack.length > MAX_UNDO) undoStack.shift();
+    updateUndoBtn();
+  }
+}
+function undo() {
+  if (currentTab === 'edit' && undoStack.length > 0) {
+    const st = undoStack.pop();
+    const img = new Image();
+    img.onload = () => { editImg = img; texts = st.texts; shapes = st.shapes; Object.assign(filterState, st.filter); if(st.drawData){drawDataURL=st.drawData;restoreDrawCanvas()}else{drawDataURL=null;clearDrawCanvas()} renderEdit(); };
+    img.src = st.img.toDataURL();
+    updateUndoBtn();
+  }
+}
+function updateUndoBtn(){
+  const btn=document.getElementById('undoBtn');
+  if(btn) btn.textContent = undoStack.length > 0 ? `↩ 되돌리기 (${undoStack.length})` : '↩ 되돌리기';
+}
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); undo(); }});
+
+// ==========================================
+// 콜라주
+// ==========================================
+const layouts = [
+  {n:'2가로',c:[[0,0,50,100],[50,0,50,100]]},
+  {n:'2세로',c:[[0,0,100,50],[0,50,100,50]]},
+  {n:'3가로',c:[[0,0,33.33,100],[33.33,0,33.33,100],[66.66,0,33.34,100]]},
+  {n:'3세로',c:[[0,0,100,33.33],[0,33.33,100,33.33],[0,66.66,100,33.34]]},
+  {n:'1+2',c:[[0,0,100,50],[0,50,50,50],[50,50,50,50]]},
+  {n:'2+1',c:[[0,0,50,50],[50,0,50,50],[0,50,100,50]]},
+  {n:'4분할',c:[[0,0,50,50],[50,0,50,50],[0,50,50,50],[50,50,50,50]]},
+  {n:'1+3',c:[[0,0,100,50],[0,50,33.33,50],[33.33,50,33.33,50],[66.66,50,33.34,50]]},
+  {n:'3+1',c:[[0,0,33.33,50],[33.33,0,33.33,50],[66.66,0,33.34,50],[0,50,100,50]]},
+  {n:'L자',c:[[0,0,50,100],[50,0,50,50],[50,50,50,50]]},
+  {n:'6분할',c:[[0,0,33.33,50],[33.33,0,33.33,50],[66.66,0,33.34,50],[0,50,33.33,50],[33.33,50,33.33,50],[66.66,50,33.34,50]]},
+  {n:'4가로',c:[[0,0,25,100],[25,0,25,100],[50,0,25,100],[75,0,25,100]]},
+];
+const colRatios = [
+  {w:1,h:1,label:'1:1',sub:'인스타/블로그'},
+  {w:4,h:5,label:'4:5',sub:'인스타 세로'},
+  {w:9,h:16,label:'9:16',sub:'릴스/스토리'},
+  {w:3,h:4,label:'3:4',sub:'세로'},
+  {w:16,h:9,label:'16:9',sub:'유튜브/가로'},
+  {w:4,h:3,label:'4:3',sub:'블로그 가로'},
+  {w:2,h:3,label:'2:3',sub:'핀터레스트'},
+  {w:1,h:1.91,label:'1:1.91',sub:'블로그 상세'},
+];
+let curLayout=0, colRatio={w:1,h:1}, colPhotos=[], slotImgs={}, slotState={}, selectedColPhoto=-1;
+let colSlotFilters = {}; // {slotIdx: {preset:'none', bright:0, contrast:0}}
+let selectedColSlot = -1;
+
+function initColRatios() {
+  const g = document.getElementById('colRatioGrid');
+  colRatios.forEach((r,i) => {
+    const b = document.createElement('button');
+    b.className = 'ratio-btn' + (i===0?' active':'');
+    b.innerHTML = `${r.label}<small>${r.sub}</small>`;
+    b.onclick = () => { colRatio={w:r.w,h:r.h}; g.querySelectorAll('.ratio-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); updateCollage(); };
+    g.appendChild(b);
+  });
+}
+function initLayoutGrid() {
+  const g = document.getElementById('layoutGrid');
+  layouts.forEach((l,i) => {
+    const d = document.createElement('div');
+    d.className = 'layout-opt'+(i===0?' active':'');
+    d.title = l.n;
+    d.onclick = () => { curLayout=i; g.querySelectorAll('.layout-opt').forEach((x,j)=>x.classList.toggle('active',j===i)); updateCollage(); };
+    l.c.forEach(c => { const cell=document.createElement('div'); cell.className='layout-cell'; cell.style.cssText=`left:${c[0]}%;top:${c[1]}%;width:calc(${c[2]}% - 2px);height:calc(${c[3]}% - 2px)`; d.appendChild(cell); });
+    g.appendChild(d);
+  });
+}
+function addColPhotos(e) {
+  Array.from(e.target.files).forEach(f => {
+    const r = new FileReader();
+    r.onload = ev => { const img=new Image(); img.onload=()=>{colPhotos.push({src:ev.target.result,img}); renderPhotoList(); autoFill();}; img.src=ev.target.result; };
+    r.readAsDataURL(f);
+  }); e.target.value='';
+}
+function renderPhotoList() {
+  const l = document.getElementById('photoList'); l.innerHTML='';
+  colPhotos.forEach((p,i) => {
+    const t=document.createElement('img'); t.className='photo-thumb'; t.src=p.src; t.draggable=true;
+    t.ondragstart=e=>e.dataTransfer.setData('pi',i);
+    t.onclick=()=>{selectedColPhoto=i;document.querySelectorAll('.photo-thumb').forEach((x,j)=>x.style.borderColor=j===i?'#e91e8c':'transparent')};
+    l.appendChild(t);
+  });
+}
+function autoFill() { layouts[curLayout].c.forEach((_,i)=>{ if(!slotImgs[i]&&colPhotos[i]) slotImgs[i]=colPhotos[i]; }); updateCollage(); }
+
+function adjustLayoutRatio(){
+  const v=+document.getElementById('layoutRatioSlider').value;
+  document.getElementById('layoutRatioVal').textContent=v+'%';
+  const L=layouts[curLayout];if(!L)return;
+  const rest=100-v;
+  // 2가로: [0,0,v,100],[v,0,rest,100]
+  if(L.n==='2가로'){L.c=[[0,0,v,100],[v,0,rest,100]]}
+  // 2세로: [0,0,100,v],[0,v,100,rest]
+  else if(L.n==='2세로'){L.c=[[0,0,100,v],[0,v,100,rest]]}
+  // 1+2: top=v%, bottom split
+  else if(L.n==='1+2'){L.c=[[0,0,100,v],[0,v,50,rest],[50,v,50,rest]]}
+  // 2+1: top split, bottom=rest%
+  else if(L.n==='2+1'){L.c=[[0,0,50,v],[50,0,50,v],[0,v,100,rest]]}
+  // 3가로
+  else if(L.n==='3가로'){const mid=(100-v)/2;L.c=[[0,0,v,100],[v,0,mid,100],[v+mid,0,mid,100]]}
+  // L자
+  else if(L.n==='L자'){L.c=[[0,0,v,100],[v,0,rest,50],[v,50,rest,50]]}
+  updateCollage();
+}
+// 콜라주 칸 개별 필터
+function getColSlotFilterCSS(slotIdx){
+  const sf = colSlotFilters[slotIdx];
+  if(!sf || (sf.preset==='none' && sf.bright===0 && sf.contrast===0 && sf.saturate===0)) return '';
+  const b = 100 + (sf.bright||0), c = 100 + (sf.contrast||0), sat = 100 + (sf.saturate||0);
+  let fil = `brightness(${b}%) contrast(${c}%) saturate(${sat}%)`;
+  if(filterPresets[sf.preset]) fil += filterPresets[sf.preset];
+  return fil;
+}
+function setColSlotFilter(preset, btn){
+  if(selectedColSlot < 0) return;
+  if(!colSlotFilters[selectedColSlot]) colSlotFilters[selectedColSlot] = {preset:'none',bright:0,contrast:0};
+  colSlotFilters[selectedColSlot].preset = preset;
+  btn.closest('.filter-grid').querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  updateCollage();
+}
+function applyColSlotFilter(){
+  if(selectedColSlot < 0) return;
+  if(!colSlotFilters[selectedColSlot]) colSlotFilters[selectedColSlot] = {preset:'none',bright:0,contrast:0,saturate:0};
+  colSlotFilters[selectedColSlot].bright = +document.getElementById('csFilterBright').value;
+  colSlotFilters[selectedColSlot].contrast = +document.getElementById('csFilterContrast').value;
+  colSlotFilters[selectedColSlot].saturate = +document.getElementById('csFilterSaturate').value;
+  document.getElementById('csFilterBrightV').textContent = colSlotFilters[selectedColSlot].bright;
+  document.getElementById('csFilterContrastV').textContent = colSlotFilters[selectedColSlot].contrast;
+  document.getElementById('csFilterSaturateV').textContent = colSlotFilters[selectedColSlot].saturate;
+  updateCollage();
+}
+function showColSlotFilter(slotIdx){
+  selectedColSlot = slotIdx;
+  const ctrl = document.getElementById('colSlotFilterCtrl');
+  ctrl.style.display = 'block';
+  document.getElementById('colSlotFilterLabel').textContent = `📷 칸 ${slotIdx+1} 보정`;
+  const sf = colSlotFilters[slotIdx] || {preset:'none',bright:0,contrast:0,saturate:0};
+  document.getElementById('csFilterBright').value = sf.bright||0;
+  document.getElementById('csFilterContrast').value = sf.contrast||0;
+  document.getElementById('csFilterSaturate').value = sf.saturate||0;
+  document.getElementById('csFilterBrightV').textContent = sf.bright||0;
+  document.getElementById('csFilterContrastV').textContent = sf.contrast||0;
+  document.getElementById('csFilterSaturateV').textContent = sf.saturate||0;
+}
+
+// 콜라주 칸 비율 드래그 조절
+let colDividerDrag = null;
+
+function updateCollage() {
+  const area=document.getElementById('colArea'), cv=document.getElementById('colCanvas');
+  const gap=+document.getElementById('gapSlider').value, rd=+document.getElementById('roundSlider').value, bg=document.getElementById('bgColor').value;
+  document.getElementById('gapVal').textContent=gap; document.getElementById('roundVal').textContent=rd;
+  const mW=area.clientWidth-60, mH=area.clientHeight-60, ratio=colRatio.w/colRatio.h;
+  let cw,ch; if(mW/mH>ratio){ch=mH;cw=ch*ratio}else{cw=mW;ch=cw/ratio}
+  cv.style.width=cw+'px'; cv.style.height=ch+'px'; cv.style.background=bg; cv.style.borderRadius=rd+'px'; cv.innerHTML='';
+  layouts[curLayout].c.forEach((cell,i) => {
+    const s=document.createElement('div'); s.className='collage-slot';
+    const filterCSS = getColSlotFilterCSS(i);
+    s.style.cssText=`left:calc(${cell[0]}% + ${gap/2}px);top:calc(${cell[1]}% + ${gap/2}px);width:calc(${cell[2]}% - ${gap}px);height:calc(${cell[3]}% - ${gap}px);border-radius:${rd>0?rd/2:0}px`;
+    if(slotImgs[i]){
+      if(!slotState[i]) slotState[i]={ox:0,oy:0,scale:1};
+      const st=slotState[i];
+      const img=document.createElement('img');img.src=slotImgs[i].src;
+      img.style.cssText=`border-radius:${rd>0?rd/2:0}px;position:absolute;pointer-events:none;transform-origin:center;width:${100*st.scale}%;height:${100*st.scale}%;object-fit:cover;left:${st.ox}px;top:${st.oy}px`;
+      if(filterCSS) img.style.filter = filterCSS;
+      s.appendChild(img);s.classList.add('has-image');
+      s.ondblclick=()=>{delete slotImgs[i];delete slotState[i];updateCollage()};
+      // 클릭 → 개별 보정
+      s.oncontextmenu=e=>{e.preventDefault();showColSlotFilter(i)};
+      const editBtn=document.createElement('button');editBtn.textContent='🎨';editBtn.style.cssText='position:absolute;top:4px;left:4px;width:24px;height:24px;border:none;background:rgba(233,30,140,.8);color:#fff;border-radius:50%;cursor:pointer;font-size:12px;z-index:5;display:flex;align-items:center;justify-content:center;padding:0';
+      editBtn.onclick=e=>{e.stopPropagation();showColSlotFilter(i)};s.appendChild(editBtn);
+      // 드래그로 사진 위치 이동
+      let dragSlot=null;
+      s.onmousedown=e=>{if(!slotImgs[i])return;e.preventDefault();e.stopPropagation();dragSlot={sx:e.clientX-st.ox,sy:e.clientY-st.oy};
+        function mv(ev){st.ox=ev.clientX-dragSlot.sx;st.oy=ev.clientY-dragSlot.sy;img.style.left=st.ox+'px';img.style.top=st.oy+'px'}
+        function up(){document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up)}
+        document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up)};
+      s.ontouchstart=e=>{if(!slotImgs[i])return;e.preventDefault();e.stopPropagation();const t=e.touches[0];dragSlot={sx:t.clientX-st.ox,sy:t.clientY-st.oy};
+        // 길게 누르기 → 개별 필터
+        let longPress = setTimeout(()=>{showColSlotFilter(i)},600);
+        function mv(ev){ev.preventDefault();clearTimeout(longPress);const p=ev.touches[0];st.ox=p.clientX-dragSlot.sx;st.oy=p.clientY-dragSlot.sy;img.style.left=st.ox+'px';img.style.top=st.oy+'px'}
+        function up(){clearTimeout(longPress);document.removeEventListener('touchmove',mv);document.removeEventListener('touchend',up)}
+        document.addEventListener('touchmove',mv,{passive:false});document.addEventListener('touchend',up)};
+      // 스크롤로 확대/축소
+      s.onwheel=e=>{e.preventDefault();e.stopPropagation();st.scale=Math.max(0.5,Math.min(3,st.scale+(e.deltaY<0?0.1:-0.1)));img.style.width=(100*st.scale)+'%';img.style.height=(100*st.scale)+'%'};
+    }
+    else{const ph=document.createElement('div');ph.className='placeholder';ph.textContent='사진을\n넣어주세요';s.appendChild(ph)}
+    s.ondragover=e=>{e.preventDefault();s.classList.add('drag-over')};
+    s.ondragleave=()=>s.classList.remove('drag-over');
+    s.ondrop=e=>{e.preventDefault();s.classList.remove('drag-over');const idx=e.dataTransfer.getData('pi');if(idx!==''){slotImgs[i]=colPhotos[+idx];updateCollage()}};
+    s.onclick=e=>{
+      if(selectedColPhoto>=0&&colPhotos[selectedColPhoto]){slotImgs[i]=colPhotos[selectedColPhoto];selectedColPhoto=-1;document.querySelectorAll('.photo-thumb').forEach(x=>x.style.borderColor='transparent');updateCollage();return}
+      if(slotImgs[i])return;
+      const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.multiple=true;inp.onchange=ev=>{
+        const files=Array.from(ev.target.files);
+        let slotIdx=i;
+        files.forEach(f=>{const r=new FileReader();r.onload=re=>{const img=new Image();img.onload=()=>{
+          const p={src:re.target.result,img};colPhotos.push(p);
+          const cells=layouts[curLayout].c;
+          while(slotIdx<cells.length&&slotImgs[slotIdx])slotIdx++;
+          if(slotIdx<cells.length)slotImgs[slotIdx]=p;
+          slotIdx++;
+          renderPhotoList();updateCollage();
+        };img.src=re.target.result};r.readAsDataURL(f)});
+      };inp.click()
+    };
+    cv.appendChild(s);
+  });
+}
+
+// ==========================================
+// 사진 편집
+// ==========================================
+let editImg=null, editScale=1;
+let batchPhotos=[], currentBatchIdx=0;
+let filterState={bright:0,contrast:0,saturate:0,temp:0,tint:0,preset:'none',sharp:0,vignette:0,highlight:0,shadow:0,smooth:0};
+let texts=[], shapes=[], selTxt=-1, selShape=-1;
+let photoLayers=[], selLayer=-1;
+let editZoom=1;
+let wmPos='br';
+let uploadRatio=null;
+// 그리기
+let drawDataURL = null;
+let drawTool = 'pen';
+let isDrawing = false;
+// 테두리
+let borderState = {width:0, color:'#ffffff'};
+
+function setUploadRatio(r,btn){uploadRatio=r;btn.closest('.ratio-grid').querySelectorAll('.ratio-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function convertToRatio(img,ratio,bgColor){
+  if(!ratio)return Promise.resolve(img);
+  const[rw,rh]=ratio;const tr=rw/rh;const ir=img.width/img.height;
+  let cw,ch;if(ir>tr){cw=img.width;ch=img.width/tr}else{ch=img.height;cw=img.height*tr}
+  const cv=document.createElement('canvas');cv.width=Math.round(cw);cv.height=Math.round(ch);
+  const ctx=cv.getContext('2d');ctx.fillStyle=bgColor||'#ffffff';ctx.fillRect(0,0,cw,ch);
+  ctx.drawImage(img,Math.round((cw-img.width)/2),Math.round((ch-img.height)/2));
+  return new Promise(res=>{const ni=new Image();ni.onload=()=>res(ni);ni.src=cv.toDataURL()});
+}
+const filterPresets={
+  foodie:' brightness(118%) contrast(88%) saturate(90%) sepia(8%)',
+  dazz:' brightness(105%) contrast(115%) saturate(85%) sepia(18%)',
+  vsco:' brightness(105%) contrast(92%) saturate(88%) sepia(10%)',
+  kontrast:' brightness(98%) contrast(125%) saturate(95%) sepia(8%)',
+  milky:' brightness(115%) contrast(85%) saturate(85%) sepia(5%)',
+  cinematic:' brightness(95%) contrast(120%) saturate(110%) hue-rotate(5deg)',
+  dreamy:' brightness(120%) contrast(85%) saturate(80%) sepia(5%)',
+  y2k:' brightness(108%) contrast(110%) saturate(130%) sepia(5%)',
+  oldmoney:' brightness(100%) contrast(95%) saturate(75%) sepia(22%)',
+  bw:' grayscale(100%) contrast(110%) brightness(105%)'
+};
+function getFilterCSS(){
+  const b=100+(filterState.bright||0),c=100+(filterState.contrast||0),s=100+(filterState.saturate||0);
+  // 선명도: contrast 살짝 올리기 + 약간의 saturate
+  const sharpC = (filterState.sharp||0) * 0.3;
+  const smoothBlur = (filterState.smooth||0) / 10; // 0~5px
+  // 하이라이트/섀도우 근사: brightness 미세조정
+  const hlAdj = (filterState.highlight||0) * 0.15;
+  const shAdj = (filterState.shadow||0) * 0.1;
+  const finalB = b + hlAdj + shAdj;
+  const finalC = c + sharpC;
+  let fil=`brightness(${finalB}%) contrast(${finalC}%) saturate(${s}%)`;
+  if(smoothBlur > 0) fil += ` blur(${smoothBlur.toFixed(1)}px)`;
+  if(filterPresets[filterState.preset])fil+=filterPresets[filterState.preset];
+  return fil;
+}
+
+function loadEditPhoto(e) {
+  const files=Array.from(e.target.files); if(!files.length)return;
+  saveState();
+  const bgCol=document.getElementById('ratioBgColor').value;
+  files.forEach(f=>{
+    const r=new FileReader();
+    r.onload=ev=>{const img=new Image();img.onload=async()=>{
+      const finalImg=await convertToRatio(img,uploadRatio,bgCol);
+      batchPhotos.push({img:finalImg,src:finalImg.src||ev.target.result});
+      if(!editImg||batchPhotos.length===1){
+        currentBatchIdx=0;editImg=batchPhotos[0].img;
+        filterState={bright:0,contrast:0,saturate:0,temp:0,tint:0,preset:'none',sharp:0,vignette:0,highlight:0,shadow:0,smooth:0};resetFilterUI();
+      }
+      renderEdit();renderBatchList();
+      document.getElementById('editPlaceholder').style.display='none';document.getElementById('editWS').style.display='block';
+    };img.src=ev.target.result};
+    r.readAsDataURL(f);
+  });
+  e.target.value='';
+}
+
+function renderBatchList(){
+  const c=document.getElementById('batchPhotoList');c.innerHTML='';
+  if(batchPhotos.length<=1){c.style.display='none';return}
+  c.style.display='block';
+  const strip=document.createElement('div');strip.style.cssText='display:flex;flex-wrap:wrap;gap:4px;margin:4px 0';
+  batchPhotos.forEach((p,i)=>{
+    const wrap=document.createElement('div');wrap.style.cssText='position:relative;display:flex;flex-direction:column;align-items:center;gap:2px';
+    const t=document.createElement('div');t.style.cssText=`position:relative;width:48px;height:48px;border-radius:5px;overflow:hidden;cursor:pointer;border:2px solid ${i===currentBatchIdx?'#e91e8c':'transparent'}`;
+    const im=document.createElement('img');im.src=p.src;im.style.cssText='width:100%;height:100%;object-fit:cover';
+    t.appendChild(im);t.onclick=()=>selectBatchPhoto(i);
+    const del=document.createElement('button');del.style.cssText='position:absolute;top:1px;right:1px;width:16px;height:16px;border:none;background:rgba(255,0,0,.7);color:#fff;border-radius:50%;font-size:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0';
+    del.textContent='✕';del.onclick=ev=>{ev.stopPropagation();batchPhotos.splice(i,1);if(batchPhotos.length===0){editImg=null;currentBatchIdx=0;document.getElementById('editPlaceholder').style.display='';document.getElementById('editWS').style.display='none'}else{currentBatchIdx=Math.min(currentBatchIdx,batchPhotos.length-1);editImg=batchPhotos[currentBatchIdx].img;loadBatchState(currentBatchIdx);renderEdit()}renderBatchList()};
+    t.appendChild(del);
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!p.checked;cb.style.cssText='accent-color:#e91e8c;cursor:pointer';
+    cb.onchange=ev=>{ev.stopPropagation();p.checked=cb.checked;renderBatchList()};
+    wrap.appendChild(t);wrap.appendChild(cb);strip.appendChild(wrap);
+  });
+  c.appendChild(strip);
+  const checkedCount=batchPhotos.filter(p=>p.checked).length;
+  const info=document.createElement('p');info.style.cssText='font-size:11px;color:#888;margin:4px 0;text-align:center';
+  info.textContent=`${currentBatchIdx+1}/${batchPhotos.length} 사진 · ${checkedCount}장 선택됨`;
+  c.appendChild(info);
+  if(checkedCount>0){
+    const btnApply=document.createElement('button');btnApply.className='btn btn-primary btn-full btn-sm';btnApply.innerHTML=`✨ 현재 편집 → 선택한 ${checkedCount}장에 적용`;btnApply.style.marginTop='4px';btnApply.onclick=applyToChecked;
+    c.appendChild(btnApply);
+  }
+  const btnSave=document.createElement('button');btnSave.className='btn btn-primary btn-full btn-sm';btnSave.innerHTML='💾 전체 저장';btnSave.style.marginTop='4px';btnSave.onclick=exportBatchIndividual;
+  c.appendChild(btnSave);
+}
+function saveBatchState(){
+  if(batchPhotos.length>0&&batchPhotos[currentBatchIdx]){
+    batchPhotos[currentBatchIdx].state={texts:JSON.parse(JSON.stringify(texts)),shapes:JSON.parse(JSON.stringify(shapes.map(s=>({...s,imgEl:undefined})))),filter:{...filterState},photoLayers:photoLayers.map(p=>({x:p.x,y:p.y,w:p.w,h:p.h,opacity:p.opacity,src:p.src})),drawData:drawDataURL,borderState:{...borderState}};
+  }
+}
+function loadBatchState(i){
+  const st=batchPhotos[i]?.state;
+  if(st){
+    texts=JSON.parse(JSON.stringify(st.texts));
+    shapes=JSON.parse(JSON.stringify(st.shapes));
+    shapes.forEach(s=>{if(s.isImage&&s.imgSrc){const img=new Image();img.src=s.imgSrc;s.imgEl=img}});
+    filterState={...st.filter};
+    photoLayers=st.photoLayers.map(p=>{const img=new Image();img.src=p.src;return{...p,img}});
+    if(st.drawData){drawDataURL=st.drawData;restoreDrawCanvas()}else{drawDataURL=null;clearDrawCanvas()}
+    if(st.borderState) borderState={...st.borderState};
+    resetFilterUI();applyFilterUIValues();
+  }else{
+    texts=[];shapes=[];filterState={bright:0,contrast:0,saturate:0,temp:0,tint:0,preset:'none',sharp:0,vignette:0,highlight:0,shadow:0,smooth:0};photoLayers=[];drawDataURL=null;clearDrawCanvas();borderState={width:0,color:'#ffffff'};
+    resetFilterUI();
+  }
+  selTxt=-1;selShape=-1;selLayer=-1;
+}
+function applyFilterUIValues(){
+  document.getElementById('fBright').value=filterState.bright;document.getElementById('fBrightV').textContent=filterState.bright;
+  document.getElementById('fContrast').value=filterState.contrast;document.getElementById('fContrastV').textContent=filterState.contrast;
+  document.getElementById('fSaturate').value=filterState.saturate;document.getElementById('fSaturateV').textContent=filterState.saturate;
+  document.getElementById('fTemp').value=filterState.temp;document.getElementById('fTempV').textContent=filterState.temp;
+  document.getElementById('fTint').value=filterState.tint||0;document.getElementById('fTintV').textContent=filterState.tint||0;
+  document.getElementById('fSharp').value=filterState.sharp||0;document.getElementById('fSharpV').textContent=filterState.sharp||0;
+  document.getElementById('fVignette').value=filterState.vignette||0;document.getElementById('fVignetteV').textContent=filterState.vignette||0;
+  document.getElementById('fHighlight').value=filterState.highlight||0;document.getElementById('fHighlightV').textContent=filterState.highlight||0;
+  document.getElementById('fShadow').value=filterState.shadow||0;document.getElementById('fShadowV').textContent=filterState.shadow||0;
+  document.getElementById('fSmooth').value=filterState.smooth||0;document.getElementById('fSmoothV').textContent=filterState.smooth||0;
+  document.getElementById('borderWidth').value=borderState.width;document.getElementById('borderWidthV').textContent=borderState.width;
+  document.getElementById('borderColor').value=borderState.color;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b.textContent===(filterState.preset==='none'?'원본':'')));
+}
+async function applyRatioToCurrentPhoto(){
+  if(!editImg||!uploadRatio)return;
+  const bgCol=document.getElementById('ratioBgColor').value;
+  const newImg=await convertToRatio(editImg,uploadRatio,bgCol);
+  editImg=newImg;
+  if(batchPhotos[currentBatchIdx]){batchPhotos[currentBatchIdx].img=newImg;batchPhotos[currentBatchIdx].src=newImg.src}
+  editZoom=1;renderEdit();renderBatchList();
+}
+function applyToChecked(){
+  saveBatchState();
+  const cur=batchPhotos[currentBatchIdx]?.state;
+  if(!cur){alert('현재 사진에 편집 내용이 없어요!');return}
+  let cnt=0;
+  batchPhotos.forEach((p,i)=>{
+    if(p.checked&&i!==currentBatchIdx){
+      p.state=JSON.parse(JSON.stringify(cur));
+      cnt++;
+    }
+  });
+  if(cnt>0)alert(`${cnt}장에 적용했어요!`);
+  renderBatchList();
+}
+function selectBatchPhoto(i){saveBatchState();currentBatchIdx=i;editImg=batchPhotos[i].img;loadBatchState(i);renderEdit();renderBatchList();renderTxtList();renderShapeList();renderLayerList()}
+
+// ===== 사진 변환 (반전/회전) =====
+function flipHorizontal(){
+  if(!editImg)return;saveState();
+  const c=document.createElement('canvas');c.width=editImg.width;c.height=editImg.height;
+  const ctx=c.getContext('2d');ctx.translate(c.width,0);ctx.scale(-1,1);ctx.drawImage(editImg,0,0);
+  const ni=new Image();ni.onload=()=>{editImg=ni;if(batchPhotos[currentBatchIdx]){batchPhotos[currentBatchIdx].img=ni;batchPhotos[currentBatchIdx].src=ni.src}renderEdit()};ni.src=c.toDataURL();
+}
+function flipVertical(){
+  if(!editImg)return;saveState();
+  const c=document.createElement('canvas');c.width=editImg.width;c.height=editImg.height;
+  const ctx=c.getContext('2d');ctx.translate(0,c.height);ctx.scale(1,-1);ctx.drawImage(editImg,0,0);
+  const ni=new Image();ni.onload=()=>{editImg=ni;if(batchPhotos[currentBatchIdx]){batchPhotos[currentBatchIdx].img=ni;batchPhotos[currentBatchIdx].src=ni.src}renderEdit()};ni.src=c.toDataURL();
+}
+function rotatePhoto(deg){
+  if(!editImg)return;saveState();
+  const rad=deg*Math.PI/180;
+  const c=document.createElement('canvas');
+  if(Math.abs(deg)===90){c.width=editImg.height;c.height=editImg.width}else{c.width=editImg.width;c.height=editImg.height}
+  const ctx=c.getContext('2d');ctx.translate(c.width/2,c.height/2);ctx.rotate(rad);ctx.drawImage(editImg,-editImg.width/2,-editImg.height/2);
+  const ni=new Image();ni.onload=()=>{editImg=ni;if(batchPhotos[currentBatchIdx]){batchPhotos[currentBatchIdx].img=ni;batchPhotos[currentBatchIdx].src=ni.src}editZoom=1;renderEdit()};ni.src=c.toDataURL();
+}
+
+function renderEdit() {
+  if(!editImg) return;
+  const area=document.getElementById('editArea'), ws=document.getElementById('editWS'), cv=document.getElementById('editCanvas');
+  const mW=area.clientWidth-40, mH=area.clientHeight-40, ratio=editImg.width/editImg.height;
+  let cw,ch; if(mW/mH>ratio){ch=mH;cw=ch*ratio}else{cw=mW;ch=cw/ratio}
+  cw*=editZoom;ch*=editZoom;
+  editScale=cw/editImg.width;
+  ws.style.width=cw+'px'; ws.style.height=ch+'px';
+  cv.width=cw; cv.height=ch;
+  const ctx=cv.getContext('2d');
+  // 필터 적용
+  ctx.filter=getFilterCSS();
+  ctx.drawImage(editImg,0,0,cw,ch);
+  ctx.filter='none';
+  // 온도 오버레이
+  const t=filterState.temp||0;
+  if(t!==0){ctx.globalAlpha=Math.abs(t)/200;ctx.fillStyle=t>0?'#ff8800':'#0066ff';ctx.fillRect(0,0,cw,ch);ctx.globalAlpha=1}
+  // 틴트 오버레이
+  const tint=filterState.tint||0;
+  if(tint!==0){ctx.globalAlpha=Math.abs(tint)/300;ctx.fillStyle=tint>0?'#ff00ff':'#00ff00';ctx.fillRect(0,0,cw,ch);ctx.globalAlpha=1}
+  // 테두리
+  borderState.width = +document.getElementById('borderWidth').value;
+  borderState.color = document.getElementById('borderColor').value;
+  document.getElementById('borderWidthV').textContent = borderState.width;
+  const borderOv = document.getElementById('borderOverlay');
+  if(borderState.width > 0){
+    borderOv.style.border = `${borderState.width}px solid ${borderState.color}`;
+  } else {
+    borderOv.style.border = 'none';
+  }
+  // 비네팅
+  const vigOv = document.getElementById('vignetteOverlay');
+  const vig = filterState.vignette||0;
+  if(vig > 0){
+    const intensity = vig/100;
+    vigOv.style.background = `radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,${intensity*0.8}) 100%)`;
+  } else {
+    vigOv.style.background = 'none';
+  }
+  // 워터마크
+  if(document.getElementById('wmOn')?.checked) drawWatermark(ctx,cw,ch);
+  // 텍스트 DOM
+  ws.querySelectorAll('.text-item,.shape-item,.layer-item').forEach(el=>el.remove());
+  // 그리기 캔버스 크기 동기화
+  const drawCv = document.getElementById('drawCanvas');
+  if(drawCv){drawCv.width=cw;drawCv.height=ch;if(drawDataURL)restoreDrawCanvas()}
+  // 사진 레이어 DOM (드래그용)
+  const layerBorderOn = document.getElementById('layerBorderOn')?.checked;
+  const layerBW = layerBorderOn ? (+document.getElementById('layerBorderW').value||3) : 0;
+  const layerBCol = layerBorderOn ? (document.getElementById('layerBorderCol').value||'#fff') : '';
+  if(layerBorderOn){document.getElementById('layerBorderCtrl').style.display='block';document.getElementById('layerBorderWV').textContent=document.getElementById('layerBorderW').value}
+  photoLayers.forEach((pl,i)=>{
+    const d=document.createElement('div');d.className='shape-item layer-item'+(i===selLayer?' selected':'');
+    d.style.cssText=`left:${pl.x}px;top:${pl.y}px;width:${pl.w}px;height:${pl.h}px;padding:0;overflow:hidden;-webkit-user-drag:none`;
+    if(layerBorderOn) d.style.border = `${layerBW}px solid ${layerBCol}`;
+    const im=document.createElement('img');im.src=pl.src;im.draggable=false;
+    im.style.cssText=`width:100%;height:100%;object-fit:cover;pointer-events:none;display:block;opacity:${(pl.opacity||100)/100};-webkit-user-drag:none;user-select:none`;
+    d.appendChild(im);
+    d.ondragstart=e=>e.preventDefault();
+    d.onmousedown=e=>{if(drawModeActive())return;e.preventDefault();e.stopPropagation();selectLayer(i);startDrag(e,pl)};
+    d.ontouchstart=e=>{if(drawModeActive())return;e.preventDefault();e.stopPropagation();selectLayer(i);startDrag(e,pl)};
+    d.onwheel=e=>{e.preventDefault();const f=e.deltaY<0?1.05:0.95;pl.w*=f;pl.h*=f;renderEdit()};
+    ws.appendChild(d);
+  });
+  texts.forEach((item,i)=>{
+    const d=document.createElement('div');d.className='text-item'+(i===selTxt?' selected':'');
+    d.style.left=item.x+'px';d.style.top=item.y+'px';
+    d.style.fontFamily=`'${item.font}',sans-serif`;d.style.fontSize=item.size+'px';d.style.color=item.color;
+    d.style.fontWeight=item.bold?'700':'400';d.style.fontStyle=item.italic?'italic':'normal';
+    d.style.textAlign=item.textAlign||'left';
+    if(item.rotate) d.style.transform=`rotate(${item.rotate}deg)`;
+    if(item.outline){d.style.webkitTextStroke=item.strokeWidth+'px '+item.strokeColor;d.style.paintOrder='stroke fill'}
+    if(item.shadow&&!item.glow) d.style.textShadow=`2px 2px ${item.strokeWidth*2}px ${item.strokeColor}`;
+    if(item.glow){const gc=item.glowColor||'#ffb0c8',gs=item.glowSize||25;const ls=[`0 0 ${Math.round(gs*0.3)}px ${gc}`,`0 0 ${Math.round(gs*0.7)}px ${gc}`,`0 0 ${gs}px ${gc}`];if(item.shadow)ls.push(`2px 2px ${item.strokeWidth*2}px ${item.strokeColor}`);d.style.textShadow=ls.join(',')}
+    if(item.bg){const h=item.bgColor||'#000000',r2=parseInt(h.slice(1,3),16),g2=parseInt(h.slice(3,5),16),b2=parseInt(h.slice(5,7),16);d.style.backgroundColor=`rgba(${r2},${g2},${b2},${(item.bgOpacity||70)/100})`;d.style.borderRadius=(item.bgRound||6)+'px';d.style.padding=(item.bgPad||8)+'px '+(item.bgPad||8)*1.5+'px'}
+    d.textContent=item.text||'텍스트';
+    d.style.whiteSpace='pre-wrap';
+    d.onmousedown=e=>{if(drawModeActive()||e.target.classList.contains('txt-handle')||e.target.classList.contains('txt-rotate-handle'))return;e.preventDefault();selectTxt(i);startDrag(e,item)};
+    d.ontouchstart=e=>{if(drawModeActive()||e.target.classList.contains('txt-handle')||e.target.classList.contains('txt-rotate-handle'))return;e.preventDefault();selectTxt(i);startDrag(e,item)};
+    d.onclick=e=>{e.stopPropagation();selectTxt(i)};
+    d.ondblclick=e=>{e.stopPropagation();e.preventDefault();selectTxt(i);
+      d.contentEditable='true';d.focus();d.style.outline='2px solid #e91e8c';d.style.outlineOffset='2px';d.style.cursor='text';
+      // 텍스트 전체 선택
+      const range=document.createRange();range.selectNodeContents(d);const sel2=window.getSelection();sel2.removeAllRanges();sel2.addRange(range);
+      const finishEdit=()=>{d.contentEditable='false';d.style.cursor='move';item.text=d.textContent||'텍스트';
+        if(document.getElementById('tC'))document.getElementById('tC').value=item.text;
+        d.removeEventListener('blur',finishEdit);d.removeEventListener('keydown',onKey)};
+      const onKey=ev=>{if(ev.key==='Escape'){ev.preventDefault();finishEdit();renderEdit()}
+        if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();finishEdit();renderEdit()}};
+      d.addEventListener('blur',finishEdit);d.addEventListener('keydown',onKey);
+    };
+    // 선택된 텍스트에 핸들 추가
+    if(i===selTxt){
+      // 리사이즈 핸들 (우하단)
+      const rh=document.createElement('div');rh.className='txt-handle br';
+      rh.onmousedown=e=>{e.preventDefault();e.stopPropagation();startTxtResize(e,item)};
+      rh.ontouchstart=e=>{e.preventDefault();e.stopPropagation();startTxtResize(e,item)};
+      d.appendChild(rh);
+      // 회전 핸들 (상단)
+      const rl=document.createElement('div');rl.className='txt-rotate-line';d.appendChild(rl);
+      const ro=document.createElement('div');ro.className='txt-rotate-handle';ro.textContent='↻';
+      ro.onmousedown=e=>{e.preventDefault();e.stopPropagation();startTxtRotate(e,item,d)};
+      ro.ontouchstart=e=>{e.preventDefault();e.stopPropagation();startTxtRotate(e,item,d)};
+      d.appendChild(ro);
+    }
+    ws.appendChild(d);
+  });
+  shapes.forEach((sh,i)=>{
+    const d=document.createElement('div');d.className='shape-item'+(i===selShape?' selected':'');
+    d.style.left=sh.x+'px';d.style.top=sh.y+'px';d.style.opacity=sh.opacity/100;
+    if(sh.isImage){
+      d.style.width=sh.size+'px';d.style.height=sh.size+'px';d.style.padding='0';
+      const im=document.createElement('img');im.src=sh.imgSrc;im.style.cssText='width:100%;height:100%;object-fit:contain;pointer-events:none;display:block';
+      d.appendChild(im);
+    }else{d.style.fontSize=sh.size+'px';d.textContent=sh.char;d.style.lineHeight='1'}
+    d.onmousedown=e=>{if(drawModeActive())return;e.preventDefault();selectShape(i);startDrag(e,sh)};
+    d.ontouchstart=e=>{if(drawModeActive())return;e.preventDefault();selectShape(i);startDrag(e,sh)};
+    d.onclick=e=>{e.stopPropagation();selectShape(i)};
+    d.onwheel=e=>{e.preventDefault();sh.size=Math.max(20,sh.size+(e.deltaY<0?5:-5));renderEdit();showShapeCtrl()};
+    ws.appendChild(d);
+  });
+}
+
+function drawWatermark(ctx,w,h) {
+  const txt=document.getElementById('wmText').value||'채리뷰티';
+  const sz=+document.getElementById('wmSize').value;
+  const op=+document.getElementById('wmOp').value/100;
+  const col=document.getElementById('wmCol').value;
+  ctx.save();ctx.globalAlpha=op;ctx.fillStyle=col;
+  ctx.font=`500 ${sz*editScale}px 'Noto Sans KR',sans-serif`;ctx.textBaseline='middle';
+  const m=ctx.measureText(txt);const pad=15*editScale;
+  if(wmPos==='tile'){ctx.textAlign='center';for(let y=0;y<h;y+=sz*editScale*3)for(let x=0;x<w;x+=m.width*1.8)ctx.fillText(txt,x,y)}
+  else if(wmPos==='center'){ctx.textAlign='center';ctx.fillText(txt,w/2,h/2)}
+  else if(wmPos==='br'){ctx.textAlign='right';ctx.fillText(txt,w-pad,h-pad)}
+  else if(wmPos==='bc'){ctx.textAlign='center';ctx.fillText(txt,w/2,h-pad)}
+  else if(wmPos==='bl'){ctx.textAlign='left';ctx.fillText(txt,pad,h-pad)}
+  else if(wmPos==='tr'){ctx.textAlign='right';ctx.fillText(txt,w-pad,pad+sz*editScale/2)}
+  else if(wmPos==='tl'){ctx.textAlign='left';ctx.fillText(txt,pad,pad+sz*editScale/2)}
+  ctx.restore();
+}
+function setWmPos(p,btn){wmPos=p;btn.closest('.ratio-grid').querySelectorAll('.ratio-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');applyFilters()}
+
+// 필터
+function setFilter(p,btn){filterState.preset=p;btn.closest('.filter-grid').querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');applyFilters()}
+function applyFilters(){
+  filterState.bright=+document.getElementById('fBright').value;filterState.contrast=+document.getElementById('fContrast').value;
+  filterState.saturate=+document.getElementById('fSaturate').value;filterState.temp=+document.getElementById('fTemp').value;
+  filterState.tint=+document.getElementById('fTint').value;
+  filterState.sharp=+document.getElementById('fSharp').value;
+  filterState.vignette=+document.getElementById('fVignette').value;
+  filterState.highlight=+document.getElementById('fHighlight').value;
+  filterState.shadow=+document.getElementById('fShadow').value;
+  filterState.smooth=+document.getElementById('fSmooth').value;
+  document.getElementById('fBrightV').textContent=filterState.bright;document.getElementById('fContrastV').textContent=filterState.contrast;
+  document.getElementById('fSaturateV').textContent=filterState.saturate;document.getElementById('fTempV').textContent=filterState.temp;
+  document.getElementById('fTintV').textContent=filterState.tint;
+  document.getElementById('fSharpV').textContent=filterState.sharp;
+  document.getElementById('fVignetteV').textContent=filterState.vignette;
+  document.getElementById('fHighlightV').textContent=filterState.highlight;
+  document.getElementById('fShadowV').textContent=filterState.shadow;
+  document.getElementById('fSmoothV').textContent=filterState.smooth;
+  document.getElementById('wmSzV').textContent=document.getElementById('wmSize').value;
+  document.getElementById('wmOpV').textContent=document.getElementById('wmOp').value+'%';
+  renderEdit();
+}
+function resetFilterUI(){
+  document.getElementById('fBright').value=0;document.getElementById('fContrast').value=0;
+  document.getElementById('fSaturate').value=0;document.getElementById('fTemp').value=0;
+  document.getElementById('fTint').value=0;
+  document.getElementById('fSharp').value=0;document.getElementById('fVignette').value=0;
+  document.getElementById('fHighlight').value=0;document.getElementById('fShadow').value=0;
+  document.getElementById('fSmooth').value=0;
+  document.getElementById('fBrightV').textContent='0';document.getElementById('fContrastV').textContent='0';
+  document.getElementById('fSaturateV').textContent='0';document.getElementById('fTempV').textContent='0';
+  document.getElementById('fTintV').textContent='0';
+  document.getElementById('fSharpV').textContent='0';document.getElementById('fVignetteV').textContent='0';
+  document.getElementById('fHighlightV').textContent='0';document.getElementById('fShadowV').textContent='0';
+  document.getElementById('fSmoothV').textContent='0';
+  document.getElementById('borderWidth').value=0;document.getElementById('borderWidthV').textContent='0';
+  document.querySelectorAll('.filter-btn').forEach((b,i)=>b.classList.toggle('active',i===0));
+}
+
+// 자르기
+let cropActive=false,cropRatio=null,cropRect=null;
+function startCrop(r,btn){
+  if(!editImg){alert('먼저 사진을 선택해주세요!');return}
+  btn.closest('.ratio-grid').querySelectorAll('.ratio-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  cropActive=true;
+  if(r==='free')cropRatio=null;
+  else{const[a,b2]=r.split(':').map(Number);cropRatio=a/b2}
+  const ws=document.getElementById('editWS');
+  const w=parseFloat(ws.style.width),h=parseFloat(ws.style.height);
+  let cw=w*.8,ch=h*.8;
+  if(cropRatio){if(cw/ch>cropRatio)cw=ch*cropRatio;else ch=cw/cropRatio}
+  cropRect={x:(w-cw)/2,y:(h-ch)/2,w:cw,h:ch};
+  renderCropOverlay();
+}
+function renderCropOverlay(){
+  let ov=document.getElementById('cropOv');
+  if(!ov){ov=document.createElement('div');ov.id='cropOv';ov.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;z-index:50;cursor:crosshair';document.getElementById('editWS').appendChild(ov)}
+  ov.style.display='block';
+  const ws=document.getElementById('editWS');const W=parseFloat(ws.style.width),H=parseFloat(ws.style.height);
+  const r=cropRect;
+  ov.innerHTML=`<svg width="${W}" height="${H}" style="position:absolute;top:0;left:0">
+    <defs><mask id="cm"><rect width="100%" height="100%" fill="white"/><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="black"/></mask></defs>
+    <rect width="100%" height="100%" fill="rgba(0,0,0,.5)" mask="url(#cm)"/>
+    <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 3"/>
+    <line x1="${r.x+r.w/3}" y1="${r.y}" x2="${r.x+r.w/3}" y2="${r.y+r.h}" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+    <line x1="${r.x+r.w*2/3}" y1="${r.y}" x2="${r.x+r.w*2/3}" y2="${r.y+r.h}" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+    <line x1="${r.x}" y1="${r.y+r.h/3}" x2="${r.x+r.w}" y2="${r.y+r.h/3}" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+    <line x1="${r.x}" y1="${r.y+r.h*2/3}" x2="${r.x+r.w}" y2="${r.y+r.h*2/3}" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+  </svg>`;
+  let drag=null;
+  function getPos(e){if(e.touches){const rect=ov.getBoundingClientRect();return{x:e.touches[0].clientX-rect.left,y:e.touches[0].clientY-rect.top}}return{x:e.offsetX,y:e.offsetY}}
+  function onDown(e){e.preventDefault();const p=getPos(e);
+    if(p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h)drag={type:'move',sx:p.x-r.x,sy:p.y-r.y};
+    else drag={type:'new',sx:p.x,sy:p.y};
+  }
+  function onMove(e){if(!drag)return;e.preventDefault();const p=getPos(e);
+    if(drag.type==='move'){r.x=Math.max(0,Math.min(W-r.w,p.x-drag.sx));r.y=Math.max(0,Math.min(H-r.h,p.y-drag.sy))}
+    else{let nx=Math.min(drag.sx,p.x),ny=Math.min(drag.sy,p.y),nw=Math.abs(p.x-drag.sx),nh=Math.abs(p.y-drag.sy);
+      if(cropRatio){nh=nw/cropRatio}
+      r.x=nx;r.y=ny;r.w=nw;r.h=nh}
+    renderCropOverlay();
+  }
+  function onUp(){drag=null}
+  ov.onmousedown=onDown;ov.onmousemove=onMove;ov.onmouseup=onUp;
+  ov.ontouchstart=onDown;ov.ontouchmove=onMove;ov.ontouchend=onUp;
+}
+function applyCrop(){
+  if(!cropActive||!cropRect||!editImg)return;
+  saveState();
+  const r=cropRect;const sc=1/editScale;
+  const sx=r.x*sc,sy=r.y*sc,sw=r.w*sc,sh=r.h*sc;
+  const c=document.createElement('canvas');c.width=sw;c.height=sh;
+  const ctx=c.getContext('2d');ctx.drawImage(editImg,sx,sy,sw,sh,0,0,sw,sh);
+  const img=new Image();img.onload=()=>{editImg=img;cancelCrop();renderEdit()};img.src=c.toDataURL();
+}
+function cancelCrop(){cropActive=false;const ov=document.getElementById('cropOv');if(ov)ov.style.display='none'}
+
+// 텍스트
+function addText(){
+  if(!editImg){alert('먼저 사진을 선택해주세요!');return}
+  saveState();
+  texts.push({text:'텍스트',font:'Noto Sans KR',size:32,color:'#ffffff',bold:false,italic:false,shadow:true,outline:false,glow:false,glowColor:'#ffb0c8',glowSize:25,bg:false,bgColor:'#000000',bgOpacity:70,bgRound:6,bgPad:8,strokeColor:'#000000',strokeWidth:3,x:50,y:50,rotate:0,textAlign:'left'});
+  selTxt=texts.length-1;selShape=-1;renderEdit();renderTxtList();showTxtCtrl();
+}
+function duplicateText(){
+  if(selTxt<0||!texts[selTxt])return;
+  saveState();
+  const orig=texts[selTxt];
+  const dup=JSON.parse(JSON.stringify(orig));
+  dup.x+=20;dup.y+=20;
+  texts.push(dup);
+  selTxt=texts.length-1;renderEdit();renderTxtList();showTxtCtrl();
+}
+function selectTxt(i){selTxt=i;selShape=-1;renderEdit();renderTxtList();showTxtCtrl();document.getElementById('shapeCtrl').classList.add('hidden');document.getElementById('btnDupText').style.display='inline-flex'}
+function showTxtCtrl(){
+  const c=document.getElementById('txtCtrl');c.classList.remove('hidden');
+  const t=texts[selTxt];if(!t)return;
+  document.getElementById('tC').value=t.text;document.getElementById('tF').value=t.font;
+  document.getElementById('tS').value=t.size;document.getElementById('tSV').textContent=t.size;
+  document.getElementById('tRotate').value=t.rotate||0;document.getElementById('tRotateV').textContent=(t.rotate||0)+'°';
+  document.getElementById('tCol').value=t.color;document.getElementById('tStCol').value=t.strokeColor;
+  document.getElementById('tStW').value=t.strokeWidth;document.getElementById('tStWV').textContent=t.strokeWidth;
+  document.getElementById('sBold').classList.toggle('active',t.bold);
+  document.getElementById('sItalic').classList.toggle('active',t.italic);
+  document.getElementById('sShadow').classList.toggle('active',t.shadow);
+  document.getElementById('sOutline').classList.toggle('active',t.outline);
+  document.getElementById('sGlow').classList.toggle('active',t.glow);
+  document.getElementById('sBg').classList.toggle('active',t.bg);
+  document.getElementById('glowCtrl').classList.toggle('hidden',!t.glow);
+  document.getElementById('bgCtrl').classList.toggle('hidden',!t.bg);
+  if(t.glow){document.getElementById('tGlowCol').value=t.glowColor;document.getElementById('tGlowSz').value=t.glowSize;document.getElementById('tGlowSzV').textContent=t.glowSize}
+  if(t.bg){document.getElementById('tBgCol').value=t.bgColor;document.getElementById('tBgOp').value=t.bgOpacity;document.getElementById('tBgOpV').textContent=t.bgOpacity+'%';document.getElementById('tBgR').value=t.bgRound;document.getElementById('tBgRV').textContent=t.bgRound}
+  // 정렬 버튼
+  document.getElementById('aLeft').classList.toggle('active',(t.textAlign||'left')==='left');
+  document.getElementById('aCenter').classList.toggle('active',t.textAlign==='center');
+  document.getElementById('aRight').classList.toggle('active',t.textAlign==='right');
+  document.getElementById('btnDupText').style.display='inline-flex';
+}
+function setTextAlign(align){
+  if(selTxt<0||!texts[selTxt])return;
+  texts[selTxt].textAlign=align;
+  document.getElementById('aLeft').classList.toggle('active',align==='left');
+  document.getElementById('aCenter').classList.toggle('active',align==='center');
+  document.getElementById('aRight').classList.toggle('active',align==='right');
+  renderEdit();
+}
+function updTxt(){
+  if(selTxt<0||!texts[selTxt])return;const t=texts[selTxt];
+  t.text=document.getElementById('tC').value;t.font=document.getElementById('tF').value;
+  t.size=+document.getElementById('tS').value;t.color=document.getElementById('tCol').value;
+  t.rotate=+document.getElementById('tRotate').value;
+  t.strokeColor=document.getElementById('tStCol').value;t.strokeWidth=+document.getElementById('tStW').value;
+  t.glowColor=document.getElementById('tGlowCol').value;t.glowSize=+document.getElementById('tGlowSz').value;
+  t.bgColor=document.getElementById('tBgCol').value;t.bgOpacity=+document.getElementById('tBgOp').value;t.bgRound=+document.getElementById('tBgR').value;
+  document.getElementById('tSV').textContent=t.size;document.getElementById('tStWV').textContent=t.strokeWidth;
+  document.getElementById('tRotateV').textContent=t.rotate+'°';
+  document.getElementById('tGlowSzV').textContent=t.glowSize;
+  document.getElementById('tBgOpV').textContent=t.bgOpacity+'%';document.getElementById('tBgRV').textContent=t.bgRound;
+  renderEdit();renderTxtList();
+}
+function togTxt(s){if(selTxt<0)return;texts[selTxt][s]=!texts[selTxt][s];
+  if(s==='glow')document.getElementById('glowCtrl').classList.toggle('hidden',!texts[selTxt].glow);
+  if(s==='bg')document.getElementById('bgCtrl').classList.toggle('hidden',!texts[selTxt].bg);
+  showTxtCtrl();renderEdit();
+}
+function renderTxtList(){
+  const l=document.getElementById('txtList');l.innerHTML='';
+  texts.forEach((t,i)=>{const d=document.createElement('div');d.className='text-list-item'+(i===selTxt?' active':'');
+    d.innerHTML=`<span onclick="selectTxt(${i})" style="cursor:pointer;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.text||'(빈)'}</span><button class="del-btn" onclick="event.stopPropagation();saveState();texts.splice(${i},1);selTxt=Math.min(selTxt,texts.length-1);if(texts.length===0){selTxt=-1;document.getElementById('txtCtrl').classList.add('hidden');document.getElementById('btnDupText').style.display='none'}renderEdit();renderTxtList()">✕</button>`;
+    l.appendChild(d);
+  });
+}
+
+// 스티커
+const shapeChars={'heart':'❤️','sparkle':'✨','star':'⭐','fire':'🔥','ribbon':'🎀','crown':'👑','flower':'🌸','butterfly':'🦋','rainbow':'🌈','cloud':'☁️','moon':'🌙','cherry2':'🍒','cat':'🐱','bear':'🧸','bunny':'🐰','paw':'🐾','candy':'🍬','cake':'🎂','bubble':'💭','music':'🎵','arrowR':'→','arrowRU':'↗','arrowRD':'↘','arrowD':'↓','circle':'○','speechL':'💬','speechR':'🗨️','check':'✓','cross':'✗','excl':'❗','quest':'❓','pointUp':'👆'};
+function addShape(type){
+  if(!editImg){alert('먼저 사진을 선택해주세요!');return}
+  saveState();
+  shapes.push({type,char:shapeChars[type]||'⬤',size:50,opacity:100,x:80,y:80});
+  selShape=shapes.length-1;selTxt=-1;renderEdit();renderShapeList();showShapeCtrl();
+}
+function addImageStickers(e){
+  if(!editImg){alert('먼저 사진을 선택해주세요!');return}
+  Array.from(e.target.files).forEach((f,fi)=>{
+    const r=new FileReader();
+    r.onload=ev=>{const img=new Image();img.onload=()=>{
+      saveState();
+      shapes.push({type:'img',char:'🖼️',size:100,opacity:100,x:60+fi*20,y:60+fi*20,isImage:true,imgSrc:ev.target.result,imgEl:img});
+      selShape=shapes.length-1;selTxt=-1;renderEdit();renderShapeList();showShapeCtrl();
+    };img.src=ev.target.result};
+    r.readAsDataURL(f);
+  });
+  e.target.value='';
+}
+
+// 사진 레이어
+function addPhotoLayers(e){
+  if(!editImg){alert('먼저 배경 사진을 선택해주세요!');return}
+  Array.from(e.target.files).forEach((f,fi)=>{
+    const r=new FileReader();
+    r.onload=ev=>{const img=new Image();img.onload=()=>{
+      saveState();
+      const ws=document.getElementById('editWS');
+      const ww=parseFloat(ws.style.width)||500,wh=parseFloat(ws.style.height)||500;
+      const scale=Math.min(ww*0.4/img.width,wh*0.4/img.height,1);
+      photoLayers.push({img,src:ev.target.result,x:30+photoLayers.length*20,y:30+photoLayers.length*20,w:img.width*scale,h:img.height*scale,opacity:100});
+      selLayer=photoLayers.length-1;selTxt=-1;selShape=-1;renderEdit();renderLayerList();
+    };img.src=ev.target.result};
+    r.readAsDataURL(f);
+  });
+  e.target.value='';
+}
+function renderLayerList(){
+  const l=document.getElementById('layerList');l.innerHTML='';
+  if(photoLayers.length===0)return;
+  photoLayers.forEach((p,i)=>{
+    const d=document.createElement('div');d.className='text-list-item'+(i===selLayer?' active':'');
+    d.innerHTML=`<span onclick="selectLayer(${i})" style="cursor:pointer;flex:1">🖼️ 레이어 ${i+1}</span><div style="display:flex;gap:2px;align-items:center"><span style="font-size:11px;color:#888">${p.opacity}%</span><input type="range" min="10" max="100" value="${p.opacity}" oninput="photoLayers[${i}].opacity=+this.value;this.previousElementSibling.textContent=this.value+'%';renderEdit()" style="width:50px;accent-color:#e91e8c"><button class="del-btn" onclick="event.stopPropagation();saveState();photoLayers.splice(${i},1);selLayer=-1;renderEdit();renderLayerList()">✕</button></div>`;
+    l.appendChild(d);
+  });
+}
+function selectLayer(i){selLayer=i;selTxt=-1;selShape=-1;renderEdit();renderLayerList()}
+function selectShape(i){selShape=i;selTxt=-1;renderEdit();renderShapeList();showShapeCtrl();document.getElementById('txtCtrl').classList.add('hidden');document.getElementById('btnDupText').style.display='none'}
+function showShapeCtrl(){
+  const c=document.getElementById('shapeCtrl');c.classList.remove('hidden');const s=shapes[selShape];if(!s)return;
+  document.getElementById('shSz').value=s.size;document.getElementById('shSzV').textContent=s.size;
+  document.getElementById('shOp').value=s.opacity;document.getElementById('shOpV').textContent=s.opacity+'%';
+}
+function updShape(){
+  if(selShape<0||!shapes[selShape])return;const s=shapes[selShape];
+  s.size=+document.getElementById('shSz').value;s.opacity=+document.getElementById('shOp').value;
+  document.getElementById('shSzV').textContent=s.size;document.getElementById('shOpV').textContent=s.opacity+'%';
+  renderEdit();
+}
+function delShape(){if(selShape<0)return;saveState();shapes.splice(selShape,1);selShape=-1;document.getElementById('shapeCtrl').classList.add('hidden');renderEdit();renderShapeList()}
+function renderShapeList(){
+  const l=document.getElementById('shapeList');l.innerHTML='';
+  shapes.forEach((s,i)=>{const d=document.createElement('div');d.className='text-list-item'+(i===selShape?' active':'');
+    d.innerHTML=`<span onclick="selectShape(${i})" style="cursor:pointer">${s.isImage?'🖼️ 이미지 스티커':s.char+' '+s.type}</span><button class="del-btn" onclick="event.stopPropagation();saveState();shapes.splice(${i},1);selShape=-1;renderEdit();renderShapeList()">✕</button>`;
+    l.appendChild(d);
+  });
+}
+
+// ===== 그리기 기능 =====
+function drawModeActive(){return document.getElementById('drawMode')?.checked}
+function setDrawTool(tool){drawTool=tool}
+function toggleDrawMode(){
+  const cv=document.getElementById('drawCanvas');
+  const on=document.getElementById('drawMode').checked;
+  if(!editImg){document.getElementById('drawMode').checked=false;return}
+  cv.style.display=on?'block':'none';
+  cv.style.pointerEvents=on?'auto':'none';
+  if(on) initDrawCanvas();
+}
+function initDrawCanvas(){
+  const cv=document.getElementById('drawCanvas');
+  const ws=document.getElementById('editWS');
+  cv.width=parseFloat(ws.style.width);cv.height=parseFloat(ws.style.height);
+  if(drawDataURL) restoreDrawCanvas();
+  cv.onmousedown=drawStart;cv.onmousemove=drawMove;cv.onmouseup=drawEnd;cv.onmouseleave=drawEnd;
+  cv.ontouchstart=e=>{e.preventDefault();drawStart(e)};cv.ontouchmove=e=>{e.preventDefault();drawMove(e)};cv.ontouchend=drawEnd;
+}
+function getDrawPos(e){
+  const cv=document.getElementById('drawCanvas');
+  const rect=cv.getBoundingClientRect();
+  if(e.touches){return{x:e.touches[0].clientX-rect.left,y:e.touches[0].clientY-rect.top}}
+  return{x:e.clientX-rect.left,y:e.clientY-rect.top};
+}
+let lastDrawPos=null;
+function drawStart(e){
+  if(!drawModeActive())return;
+  isDrawing=true;
+  lastDrawPos=getDrawPos(e);
+  if(drawTool==='mosaic'||drawTool==='blur'){
+    // 모자이크/블러 시작점
+    drawMosaicAt(lastDrawPos.x,lastDrawPos.y);
+  }
+}
+function drawMove(e){
+  if(!isDrawing||!drawModeActive())return;
+  const pos=getDrawPos(e);
+  const cv=document.getElementById('drawCanvas');
+  const ctx=cv.getContext('2d');
+  if(drawTool==='pen'){
+    ctx.strokeStyle=document.getElementById('drawColor').value;
+    ctx.lineWidth=+document.getElementById('drawWidth').value;
+    ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.beginPath();ctx.moveTo(lastDrawPos.x,lastDrawPos.y);ctx.lineTo(pos.x,pos.y);ctx.stroke();
+    document.getElementById('drawWidthV').textContent=document.getElementById('drawWidth').value;
+  } else {
+    drawMosaicAt(pos.x,pos.y);
+  }
+  lastDrawPos=pos;
+}
+function drawEnd(){
+  if(isDrawing){
+    isDrawing=false;lastDrawPos=null;
+    saveDrawData();
+  }
+}
+function drawMosaicAt(x,y){
+  if(!editImg)return;
+  const cv=document.getElementById('drawCanvas');
+  const ctx=cv.getContext('2d');
+  const mSize=+document.getElementById('mosaicSize').value;
+  document.getElementById('mosaicSizeV').textContent=mSize;
+  const brushSize=+document.getElementById('drawWidth').value*3;
+  // 원본 이미지에서 해당 위치 읽기
+  const editCv=document.getElementById('editCanvas');
+  const editCtx=editCv.getContext('2d');
+  const r=brushSize;
+  for(let dy=-r;dy<r;dy+=mSize){
+    for(let dx=-r;dx<r;dx+=mSize){
+      const px=Math.round(x+dx),py=Math.round(y+dy);
+      if(px<0||py<0||px>=editCv.width||py>=editCv.height)continue;
+      if(dx*dx+dy*dy>r*r) continue;
+      if(drawTool==='mosaic'){
+        // 모자이크: 평균색
+        const imgData=editCtx.getImageData(px,py,Math.min(mSize,editCv.width-px),Math.min(mSize,editCv.height-py));
+        let rr=0,gg=0,bb=0,cnt=0;
+        for(let k=0;k<imgData.data.length;k+=4){rr+=imgData.data[k];gg+=imgData.data[k+1];bb+=imgData.data[k+2];cnt++}
+        if(cnt>0){ctx.fillStyle=`rgb(${Math.round(rr/cnt)},${Math.round(gg/cnt)},${Math.round(bb/cnt)})`;ctx.fillRect(px,py,mSize,mSize)}
+      } else {
+        // 블러: 약간 투명한 주변색 중첩
+        const imgData=editCtx.getImageData(Math.max(0,px-2),Math.max(0,py-2),Math.min(mSize+4,editCv.width),Math.min(mSize+4,editCv.height));
+        let rr=0,gg=0,bb=0,cnt=0;
+        for(let k=0;k<imgData.data.length;k+=4){rr+=imgData.data[k];gg+=imgData.data[k+1];bb+=imgData.data[k+2];cnt++}
+        if(cnt>0){ctx.fillStyle=`rgba(${Math.round(rr/cnt)},${Math.round(gg/cnt)},${Math.round(bb/cnt)},0.7)`;ctx.fillRect(px,py,mSize,mSize)}
+      }
+    }
+  }
+}
+function saveDrawData(){
+  const cv=document.getElementById('drawCanvas');
+  if(cv) drawDataURL=cv.toDataURL();
+}
+function restoreDrawCanvas(){
+  const cv=document.getElementById('drawCanvas');
+  if(!cv||!drawDataURL)return;
+  const ctx=cv.getContext('2d');
+  const img=new Image();
+  img.onload=()=>{ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0,cv.width,cv.height)};
+  img.src=drawDataURL;
+}
+function clearDrawCanvas(){
+  const cv=document.getElementById('drawCanvas');
+  if(cv){const ctx=cv.getContext('2d');ctx.clearRect(0,0,cv.width,cv.height)}
+}
+function clearDrawing(){
+  saveState();
+  drawDataURL=null;
+  clearDrawCanvas();
+}
+
+// 드래그 (텍스트/도형 공용)
+function startTxtResize(e,item){
+  const pt=e.touches?e.touches[0]:e;
+  const startSize=item.size,startX=pt.clientX,startY=pt.clientY;
+  function mv(ev){ev.preventDefault();const p=ev.touches?ev.touches[0]:ev;
+    const dx=p.clientX-startX,dy=p.clientY-startY;
+    item.size=Math.max(10,Math.round(startSize+Math.max(dx,dy)*0.5));
+    renderEdit();if(document.getElementById('tS')){document.getElementById('tS').value=item.size;document.getElementById('tSV').textContent=item.size}
+  }
+  function up(){document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);document.removeEventListener('touchmove',mv);document.removeEventListener('touchend',up)}
+  document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
+  document.addEventListener('touchmove',mv,{passive:false});document.addEventListener('touchend',up);
+}
+function startTxtRotate(e,item,el){
+  const pt=e.touches?e.touches[0]:e;
+  const rect=el.getBoundingClientRect();
+  const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+  function mv(ev){ev.preventDefault();const p=ev.touches?ev.touches[0]:ev;
+    const angle=Math.atan2(p.clientY-cy,p.clientX-cx)*180/Math.PI+90;
+    item.rotate=Math.round(angle);
+    renderEdit();if(document.getElementById('tRotate')){document.getElementById('tRotate').value=item.rotate;document.getElementById('tRotateV').textContent=item.rotate+'°'}
+  }
+  function up(){document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);document.removeEventListener('touchmove',mv);document.removeEventListener('touchend',up)}
+  document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
+  document.addEventListener('touchmove',mv,{passive:false});document.addEventListener('touchend',up);
+}
+function startDrag(e,item){
+  if(drawModeActive())return;
+  const isTouch=e.type==='touchstart';
+  const pt=isTouch?e.touches[0]:e;
+  const sx=pt.clientX-item.x,sy=pt.clientY-item.y;
+  const ws=document.getElementById('editWS');
+  const ww=parseFloat(ws.style.width),wh=parseFloat(ws.style.height);
+  const snap=8;
+  function mv(ev){
+    ev.preventDefault();const p=ev.touches?ev.touches[0]:ev;
+    let nx=p.clientX-sx,ny=p.clientY-sy;
+    const el=ws.querySelector('.text-item.selected,.shape-item.selected,.layer-item.selected');
+    const elW=el?el.offsetWidth:0,elH=el?el.offsetHeight:0;
+    const myL=nx,myR=nx+elW,myCX=nx+elW/2,myT=ny,myB=ny+elH,myCY=ny+elH/2;
+    const lines=[];
+    const cx=ww/2,cy=wh/2;
+    if(Math.abs(myCX-cx)<snap){nx=cx-elW/2;lines.push({type:'v',pos:cx})}
+    if(Math.abs(myCY-cy)<snap){ny=cy-elH/2;lines.push({type:'h',pos:cy})}
+    const others=ws.querySelectorAll('.text-item:not(.selected),.shape-item:not(.selected),.layer-item:not(.selected)');
+    others.forEach(oel=>{
+      const oL=oel.offsetLeft,oT=oel.offsetTop,oW=oel.offsetWidth,oH=oel.offsetHeight;
+      const oR=oL+oW,oCX=oL+oW/2,oB=oT+oH,oCY=oT+oH/2;
+      if(Math.abs(nx-oL)<snap){nx=oL;lines.push({type:'v',pos:oL})}
+      if(Math.abs((nx+elW)-oR)<snap){nx=oR-elW;lines.push({type:'v',pos:oR})}
+      if(Math.abs((nx+elW/2)-oCX)<snap){nx=oCX-elW/2;lines.push({type:'v',pos:oCX})}
+      if(Math.abs(ny-oT)<snap){ny=oT;lines.push({type:'h',pos:oT})}
+      if(Math.abs((ny+elH)-oB)<snap){ny=oB-elH;lines.push({type:'h',pos:oB})}
+      if(Math.abs((ny+elH/2)-oCY)<snap){ny=oCY-elH/2;lines.push({type:'h',pos:oCY})}
+    });
+    item.x=nx;item.y=ny;
+    renderEdit();
+    let gl=document.getElementById('guideLine');if(gl)gl.remove();
+    if(lines.length>0){
+      gl=document.createElement('div');gl.id='guideLine';gl.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:40';
+      let svg=`<svg width="${ww}" height="${wh}" style="position:absolute;top:0;left:0">`;
+      const seen={};
+      lines.forEach(l=>{const k=l.type+l.pos;if(seen[k])return;seen[k]=1;
+        if(l.type==='v')svg+=`<line x1="${l.pos}" y1="0" x2="${l.pos}" y2="${wh}" stroke="#e91e8c" stroke-width="1" stroke-dasharray="4 4" opacity="0.7"/>`;
+        else svg+=`<line x1="0" y1="${l.pos}" x2="${ww}" y2="${l.pos}" stroke="#e91e8c" stroke-width="1" stroke-dasharray="4 4" opacity="0.7"/>`;
+      });
+      svg+='</svg>';gl.innerHTML=svg;ws.appendChild(gl);
+    }
+  }
+  function up(){
+    document.removeEventListener('mousemove',mv);document.removeEventListener('mouseup',up);
+    document.removeEventListener('touchmove',mv);document.removeEventListener('touchend',up);
+    const gl=document.getElementById('guideLine');if(gl)gl.remove();
+  }
+  document.addEventListener('mousemove',mv);document.addEventListener('mouseup',up);
+  document.addEventListener('touchmove',mv,{passive:false});document.addEventListener('touchend',up);
+}
+
+// 클릭 빈 곳 → 선택 해제
+document.getElementById('editWS')?.addEventListener('click',e=>{
+  if(e.target===document.getElementById('editWS')||e.target===document.getElementById('editCanvas')){
+    selTxt=-1;selShape=-1;selLayer=-1;renderEdit();renderTxtList();renderShapeList();renderLayerList();
+    document.getElementById('txtCtrl').classList.add('hidden');document.getElementById('shapeCtrl').classList.add('hidden');
+    document.getElementById('btnDupText').style.display='none';
+  }
+});
+// 줌
+document.getElementById('editArea')?.addEventListener('wheel',e=>{
+  if(!editImg)return;
+  if(e.target.closest('.shape-item,.layer-item,.text-item'))return;
+  e.preventDefault();
+  editZoom=Math.max(0.2,Math.min(3,editZoom+(e.deltaY<0?0.1:-0.1)));
+  renderEdit();
+},{passive:false});
+
+// ===== 프리셋 저장/불러오기 (localStorage) =====
+function saveFilterPreset(){
+  const name=document.getElementById('filterPresetName').value.trim();
+  if(!name){alert('이름을 입력해주세요!');return}
+  const presets=JSON.parse(localStorage.getItem('cherry_filter_presets')||'[]');
+  presets.push({name,filter:{...filterState}});
+  localStorage.setItem('cherry_filter_presets',JSON.stringify(presets));
+  document.getElementById('filterPresetName').value='';
+  renderFilterPresets();
+}
+function loadFilterPreset(idx){
+  const presets=JSON.parse(localStorage.getItem('cherry_filter_presets')||'[]');
+  if(!presets[idx])return;
+  Object.assign(filterState,presets[idx].filter);
+  // 새 속성 없을 때 기본값
+  if(filterState.tint===undefined) filterState.tint=0;
+  if(filterState.sharp===undefined) filterState.sharp=0;
+  if(filterState.vignette===undefined) filterState.vignette=0;
+  if(filterState.highlight===undefined) filterState.highlight=0;
+  if(filterState.shadow===undefined) filterState.shadow=0;
+  if(filterState.smooth===undefined) filterState.smooth=0;
+  applyFilterUIValues();renderEdit();
+}
+function deleteFilterPreset(idx){
+  const presets=JSON.parse(localStorage.getItem('cherry_filter_presets')||'[]');
+  presets.splice(idx,1);
+  localStorage.setItem('cherry_filter_presets',JSON.stringify(presets));
+  renderFilterPresets();
+}
+function renderFilterPresets(){
+  const list=document.getElementById('filterPresetList');list.innerHTML='';
+  const presets=JSON.parse(localStorage.getItem('cherry_filter_presets')||'[]');
+  presets.forEach((p,i)=>{
+    const d=document.createElement('div');d.className='preset-item';
+    d.innerHTML=`<span onclick="loadFilterPreset(${i})" style="cursor:pointer;flex:1">${p.name}</span><button class="del-btn" onclick="event.stopPropagation();deleteFilterPreset(${i})" style="width:16px;height:16px;font-size:8px">✕</button>`;
+    list.appendChild(d);
+  });
+}
+function saveTextPreset(){
+  if(selTxt<0||!texts[selTxt])return;
+  const name=document.getElementById('textPresetName').value.trim();
+  if(!name){alert('이름을 입력해주세요!');return}
+  const t=texts[selTxt];
+  const style={font:t.font,size:t.size,color:t.color,bold:t.bold,italic:t.italic,shadow:t.shadow,outline:t.outline,glow:t.glow,glowColor:t.glowColor,glowSize:t.glowSize,bg:t.bg,bgColor:t.bgColor,bgOpacity:t.bgOpacity,bgRound:t.bgRound,bgPad:t.bgPad,strokeColor:t.strokeColor,strokeWidth:t.strokeWidth,textAlign:t.textAlign};
+  const presets=JSON.parse(localStorage.getItem('cherry_text_presets')||'[]');
+  presets.push({name,style});
+  localStorage.setItem('cherry_text_presets',JSON.stringify(presets));
+  document.getElementById('textPresetName').value='';
+  renderTextPresets();
+}
+function loadTextPreset(idx){
+  if(selTxt<0||!texts[selTxt])return;
+  const presets=JSON.parse(localStorage.getItem('cherry_text_presets')||'[]');
+  if(!presets[idx])return;
+  Object.assign(texts[selTxt],presets[idx].style);
+  showTxtCtrl();renderEdit();renderTxtList();
+}
+function deleteTextPreset(idx){
+  const presets=JSON.parse(localStorage.getItem('cherry_text_presets')||'[]');
+  presets.splice(idx,1);
+  localStorage.setItem('cherry_text_presets',JSON.stringify(presets));
+  renderTextPresets();
+}
+function renderTextPresets(){
+  const list=document.getElementById('textPresetList');list.innerHTML='';
+  const presets=JSON.parse(localStorage.getItem('cherry_text_presets')||'[]');
+  presets.forEach((p,i)=>{
+    const d=document.createElement('div');d.className='preset-item';
+    d.innerHTML=`<span onclick="loadTextPreset(${i})" style="cursor:pointer;flex:1">${p.name}</span><button class="del-btn" onclick="event.stopPropagation();deleteTextPreset(${i})" style="width:16px;height:16px;font-size:8px">✕</button>`;
+    list.appendChild(d);
+  });
+}
+
+// ===== 저장 =====
+function exportCurrent(){
+  if(currentTab==='collage') exportCollage();
+  else if(currentTab==='story') exportStory();
+  else if(currentTab==='photobooth') exportPhotobooth();
+  else exportEdit();
+}
+function sendCollageToEdit(){
+  const gap=+document.getElementById('gapSlider').value,rd=+document.getElementById('roundSlider').value,bg=document.getElementById('bgColor').value;
+  const base=1080,ratio=colRatio.w/colRatio.h;let ew,eh;if(ratio>=1){ew=base;eh=base/ratio}else{eh=base;ew=base*ratio}
+  const c=document.createElement('canvas');c.width=ew;c.height=eh;const ctx=c.getContext('2d');
+  ctx.fillStyle=bg;if(rd>0){roundRect(ctx,0,0,ew,eh,rd*(ew/parseFloat(document.getElementById('colCanvas').style.width)));ctx.fill()}else ctx.fillRect(0,0,ew,eh);
+  const cv=document.getElementById('colCanvas');const sc=ew/parseFloat(cv.style.width),gp=gap*sc,rp=(rd>0?rd/2:0)*sc;
+  layouts[curLayout].c.forEach((cell,i)=>{
+    const x=(cell[0]/100)*ew+gp/2,y=(cell[1]/100)*eh+gp/2,w=(cell[2]/100)*ew-gp,h=(cell[3]/100)*eh-gp;
+    if(slotImgs[i]){ctx.save();if(rp>0){roundRect(ctx,x,y,w,h,rp);ctx.clip()}
+      // 칸별 필터 적용
+      const sfCSS = getColSlotFilterCSS(i);
+      if(sfCSS) ctx.filter = sfCSS;
+      const img=slotImgs[i].img,ir=img.width/img.height,sr=w/h;let sx=0,sy=0,sw=img.width,sh=img.height;
+      if(ir>sr){sw=img.height*sr;sx=(img.width-sw)/2}else{sh=img.width/sr;sy=(img.height-sh)/2}
+      ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);ctx.filter='none';ctx.restore();
+    }
+  });
+  const img=new Image();img.onload=()=>{
+    editImg=img;filterState={bright:0,contrast:0,saturate:0,temp:0,tint:0,preset:'none',sharp:0,vignette:0,highlight:0,shadow:0,smooth:0};texts=[];shapes=[];selTxt=-1;selShape=-1;
+    batchPhotos=[{img,src:c.toDataURL()}];currentBatchIdx=0;photoLayers=[];selLayer=-1;drawDataURL=null;clearDrawCanvas();borderState={width:0,color:'#ffffff'};
+    resetFilterUI();renderEdit();renderBatchList();
+    document.getElementById('editPlaceholder').style.display='none';document.getElementById('editWS').style.display='block';
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-btn')[1].classList.add('active');
+    document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+    document.getElementById('tab-edit').classList.add('active');
+    currentTab='edit';
+  };img.src=c.toDataURL();
+}
+function exportCollage(){
+  const gap=+document.getElementById('gapSlider').value,rd=+document.getElementById('roundSlider').value,bg=document.getElementById('bgColor').value;
+  const base=1080,ratio=colRatio.w/colRatio.h;let ew,eh;if(ratio>=1){ew=base;eh=base/ratio}else{eh=base;ew=base*ratio}
+  const c=document.createElement('canvas');c.width=ew;c.height=eh;const ctx=c.getContext('2d');
+  ctx.fillStyle=bg;if(rd>0){roundRect(ctx,0,0,ew,eh,rd*(ew/parseFloat(document.getElementById('colCanvas').style.width)));ctx.fill()}else ctx.fillRect(0,0,ew,eh);
+  const cv=document.getElementById('colCanvas');const sc=ew/parseFloat(cv.style.width),gp=gap*sc,rp=(rd>0?rd/2:0)*sc;
+  layouts[curLayout].c.forEach((cell,i)=>{
+    const x=(cell[0]/100)*ew+gp/2,y=(cell[1]/100)*eh+gp/2,w=(cell[2]/100)*ew-gp,h=(cell[3]/100)*eh-gp;
+    if(slotImgs[i]){ctx.save();if(rp>0){roundRect(ctx,x,y,w,h,rp);ctx.clip()}
+      const sfCSS = getColSlotFilterCSS(i);
+      if(sfCSS) ctx.filter = sfCSS;
+      const img=slotImgs[i].img;
+      const st=slotState[i]||{ox:0,oy:0,scale:1};
+      const cvEl=document.getElementById('colCanvas');const dispSc=ew/parseFloat(cvEl.style.width);
+      const dw=w*st.scale, dh=h*st.scale;
+      const dx=x+st.ox*dispSc, dy=y+st.oy*dispSc;
+      const ir=img.width/img.height,sr=dw/dh;let ssx=0,ssy=0,ssw=img.width,ssh=img.height;
+      if(ir>sr){ssw=img.height*sr;ssx=(img.width-ssw)/2}else{ssh=img.width/sr;ssy=(img.height-ssh)/2}
+      ctx.drawImage(img,ssx,ssy,ssw,ssh,dx,dy,dw,dh);
+      ctx.filter='none';ctx.restore();
+    }else{ctx.fillStyle='#f0f0f0';if(rp>0){roundRect(ctx,x,y,w,h,rp);ctx.fill()}else ctx.fillRect(x,y,w,h)}
+  });
+  dl(c,'콜라주');
+}
+
+// canvas에 텍스트 그리기 헬퍼 (멀티라인 지원)
+function drawTextOnCanvas(ctx, item, x, y, sz, sw, sc) {
+  const lines = (item.text || '텍스트').split('\n');
+  const lineHeight = sz * 1.3;
+  const align = item.textAlign || 'left';
+
+  ctx.font = `${item.italic?'italic ':''} ${item.bold?'700':'400'} ${sz}px '${item.font}',sans-serif`;
+  ctx.textBaseline = 'top';
+  ctx.textAlign = align;
+
+  // 회전 처리
+  if (item.rotate) {
+    // 먼저 텍스트 전체 크기 계산
+    let maxW = 0;
+    lines.forEach(l => { const m = ctx.measureText(l); if(m.width > maxW) maxW = m.width; });
+    const totalH = lines.length * lineHeight;
+    const cx = x + maxW/2, cy = y + totalH/2;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(item.rotate * Math.PI / 180);
+    ctx.translate(-cx, -cy);
+  }
+
+  // 배경
+  if (item.bg) {
+    let maxW = 0;
+    lines.forEach(l => { const m = ctx.measureText(l); if(m.width > maxW) maxW = m.width; });
+    const px = (item.bgPad||8)*sc*1.5, py = (item.bgPad||8)*sc;
+    const bw = maxW + px*2, bh = lines.length * lineHeight + py*2;
+    const br = (item.bgRound||0)*sc;
+    const h2 = item.bgColor||'#000', r2=parseInt(h2.slice(1,3),16), g2=parseInt(h2.slice(3,5),16), b2=parseInt(h2.slice(5,7),16);
+    ctx.save();
+    ctx.fillStyle = `rgba(${r2},${g2},${b2},${(item.bgOpacity||70)/100})`;
+    let bgX = x - px;
+    if(align === 'center') bgX = x - maxW/2 - px;
+    else if(align === 'right') bgX = x - maxW - px;
+    if(br>0){roundRect(ctx, bgX, y-py, bw, bh, br);ctx.fill()}
+    else ctx.fillRect(bgX, y-py, bw, bh);
+    ctx.restore();
+  }
+
+  lines.forEach((line, li) => {
+    const ly = y + li * lineHeight;
+    let lx = x;
+    if(align === 'left') { ctx.textAlign = 'left'; lx = x; }
+    else if(align === 'center') { ctx.textAlign = 'center'; }
+    else if(align === 'right') { ctx.textAlign = 'right'; }
+
+    if(item.glow){
+      ctx.save();const gs=(item.glowSize||25)*sc;ctx.shadowColor=item.glowColor||'#ffb0c8';ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;
+      for(let j=0;j<4;j++){ctx.shadowBlur=gs;ctx.fillStyle=item.color;ctx.fillText(line,lx,ly)}ctx.restore();
+    }
+    if(item.outline){ctx.strokeStyle=item.strokeColor;ctx.lineWidth=sw*2;ctx.lineJoin='round';ctx.strokeText(line,lx,ly)}
+    if(item.shadow&&!item.glow){ctx.shadowColor=item.strokeColor;ctx.shadowBlur=sw*3;ctx.shadowOffsetX=sw;ctx.shadowOffsetY=sw}
+    ctx.fillStyle=item.color;ctx.fillText(line,lx,ly);ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;
+  });
+
+  ctx.textAlign = 'left'; // reset
+  if(item.rotate) ctx.restore();
+}
+
+function exportEdit(){
+  if(!editImg)return;
+  const sc=1/editScale,ow=editImg.width,oh=editImg.height;
+  const c=document.createElement('canvas');c.width=ow;c.height=oh;const ctx=c.getContext('2d');
+  // 필터
+  ctx.filter=getFilterCSS();ctx.drawImage(editImg,0,0);ctx.filter='none';
+  const t=filterState.temp||0;if(t!==0){ctx.globalAlpha=Math.abs(t)/200;ctx.fillStyle=t>0?'#ff8800':'#0066ff';ctx.fillRect(0,0,ow,oh);ctx.globalAlpha=1}
+  const tintE=filterState.tint||0;if(tintE!==0){ctx.globalAlpha=Math.abs(tintE)/300;ctx.fillStyle=tintE>0?'#ff00ff':'#00ff00';ctx.fillRect(0,0,ow,oh);ctx.globalAlpha=1}
+  // 비네팅
+  const vig=filterState.vignette||0;
+  if(vig>0){
+    const grd=ctx.createRadialGradient(ow/2,oh/2,Math.min(ow,oh)*0.3,ow/2,oh/2,Math.max(ow,oh)*0.7);
+    grd.addColorStop(0,'transparent');grd.addColorStop(1,`rgba(0,0,0,${vig/100*0.8})`);
+    ctx.fillStyle=grd;ctx.fillRect(0,0,ow,oh);
+  }
+  // 테두리
+  if(borderState.width>0){
+    const bw=borderState.width*sc;
+    ctx.strokeStyle=borderState.color;ctx.lineWidth=bw*2;
+    ctx.strokeRect(0,0,ow,oh);
+  }
+  // 사진 레이어
+  const layerBorderOn=document.getElementById('layerBorderOn')?.checked;
+  const layerBW=layerBorderOn?(+document.getElementById('layerBorderW').value||3):0;
+  const layerBCol=layerBorderOn?(document.getElementById('layerBorderCol').value||'#fff'):'';
+  photoLayers.forEach(pl=>{ctx.save();ctx.globalAlpha=(pl.opacity||100)/100;ctx.drawImage(pl.img,pl.x*sc,pl.y*sc,pl.w*sc,pl.h*sc);
+    if(layerBorderOn&&layerBW>0){ctx.strokeStyle=layerBCol;ctx.lineWidth=layerBW*sc;ctx.strokeRect(pl.x*sc,pl.y*sc,pl.w*sc,pl.h*sc)}
+    ctx.restore()});
+  if(document.getElementById('wmOn')?.checked){const oldS=editScale;editScale=1;drawWatermark(ctx,ow,oh);editScale=oldS}
+  // 그리기 레이어
+  if(drawDataURL){
+    const dImg=new Image();dImg.src=drawDataURL;
+    try{ctx.drawImage(dImg,0,0,ow,oh)}catch(e){}
+  }
+  // 텍스트
+  texts.forEach(item=>{
+    const x=item.x*sc,y=item.y*sc,sz=item.size*sc,sw=item.strokeWidth*sc;
+    drawTextOnCanvas(ctx, item, x, y, sz, sw, sc);
+  });
+  // 스티커
+  shapes.forEach(sh=>{
+    ctx.save();ctx.globalAlpha=sh.opacity/100;
+    if(sh.isImage&&sh.imgEl){ctx.drawImage(sh.imgEl,sh.x*sc,sh.y*sc,sh.size*sc,sh.size*sc)}
+    else{ctx.font=`${sh.size*sc}px sans-serif`;ctx.textBaseline='top';ctx.fillText(sh.char,sh.x*sc,sh.y*sc)}
+    ctx.restore();
+  });
+  dl(c,'편집');
+}
+
+function exportBatchIndividual(){
+  if(batchPhotos.length===0)return;
+  saveBatchState();
+  const savedIdx=currentBatchIdx;
+  batchPhotos.forEach((photo,idx)=>{
+    const st=photo.state;
+    if(!st){setTimeout(()=>{currentBatchIdx=idx;editImg=photo.img;loadBatchState(idx);exportEdit();},idx*300);return}
+    setTimeout(()=>{
+      currentBatchIdx=idx;editImg=photo.img;
+      texts=JSON.parse(JSON.stringify(st.texts));shapes=JSON.parse(JSON.stringify(st.shapes));shapes.forEach(s=>{if(s.isImage&&s.imgSrc){const im=new Image();im.src=s.imgSrc;s.imgEl=im}});
+      filterState={...st.filter};photoLayers=st.photoLayers.map(p=>{const im=new Image();im.src=p.src;return{...p,img:im}});
+      if(st.drawData) drawDataURL=st.drawData; else drawDataURL=null;
+      if(st.borderState) borderState={...st.borderState}; else borderState={width:0,color:'#ffffff'};
+      const ow=photo.img.width,oh=photo.img.height;
+      const c2=document.createElement('canvas');c2.width=ow;c2.height=oh;const ctx=c2.getContext('2d');
+      ctx.filter=getFilterCSS();ctx.drawImage(photo.img,0,0);ctx.filter='none';
+      const t=filterState.temp||0;if(t!==0){ctx.globalAlpha=Math.abs(t)/200;ctx.fillStyle=t>0?'#ff8800':'#0066ff';ctx.fillRect(0,0,ow,oh);ctx.globalAlpha=1}
+      const tintB=filterState.tint||0;if(tintB!==0){ctx.globalAlpha=Math.abs(tintB)/300;ctx.fillStyle=tintB>0?'#ff00ff':'#00ff00';ctx.fillRect(0,0,ow,oh);ctx.globalAlpha=1}
+      // 비네팅
+      const vig=filterState.vignette||0;
+      if(vig>0){const grd=ctx.createRadialGradient(ow/2,oh/2,Math.min(ow,oh)*0.3,ow/2,oh/2,Math.max(ow,oh)*0.7);grd.addColorStop(0,'transparent');grd.addColorStop(1,`rgba(0,0,0,${vig/100*0.8})`);ctx.fillStyle=grd;ctx.fillRect(0,0,ow,oh)}
+      // 테두리
+      if(borderState.width>0){const area2=document.getElementById('editArea');const mW2=area2.clientWidth-40,mH2=area2.clientHeight-40;const ratio2=photo.img.width/photo.img.height;let cw2,ch2;if(mW2/mH2>ratio2){ch2=mH2;cw2=ch2*ratio2}else{cw2=mW2;ch2=cw2/ratio2};const sc2b=ow/cw2;ctx.strokeStyle=borderState.color;ctx.lineWidth=borderState.width*sc2b*2;ctx.strokeRect(0,0,ow,oh)}
+      const area2=document.getElementById('editArea');const mW2=area2.clientWidth-40,mH2=area2.clientHeight-40;const ratio2=photo.img.width/photo.img.height;
+      let cw2,ch2;if(mW2/mH2>ratio2){ch2=mH2;cw2=ch2*ratio2}else{cw2=mW2;ch2=cw2/ratio2}
+      const sc2=ow/cw2;
+      const layerBorderOn=document.getElementById('layerBorderOn')?.checked;
+      const layerBW=layerBorderOn?(+document.getElementById('layerBorderW').value||3):0;
+      const layerBCol=layerBorderOn?(document.getElementById('layerBorderCol').value||'#fff'):'';
+      photoLayers.forEach(pl=>{ctx.save();ctx.globalAlpha=(pl.opacity||100)/100;ctx.drawImage(pl.img,pl.x*sc2,pl.y*sc2,pl.w*sc2,pl.h*sc2);
+        if(layerBorderOn&&layerBW>0){ctx.strokeStyle=layerBCol;ctx.lineWidth=layerBW*sc2;ctx.strokeRect(pl.x*sc2,pl.y*sc2,pl.w*sc2,pl.h*sc2)}
+        ctx.restore()});
+      if(document.getElementById('wmOn')?.checked){const oldS=editScale;editScale=1;drawWatermark(ctx,ow,oh);editScale=oldS}
+      // 그리기 레이어
+      if(drawDataURL){const dImg=new Image();dImg.src=drawDataURL;try{ctx.drawImage(dImg,0,0,ow,oh)}catch(e){}}
+      texts.forEach(item=>{
+        const x=item.x*sc2,y=item.y*sc2,sz=item.size*sc2,sw=item.strokeWidth*sc2;
+        drawTextOnCanvas(ctx, item, x, y, sz, sw, sc2);
+      });
+      shapes.forEach(sh=>{ctx.save();ctx.globalAlpha=sh.opacity/100;
+        if(sh.isImage&&sh.imgEl){ctx.drawImage(sh.imgEl,sh.x*sc2,sh.y*sc2,sh.size*sc2,sh.size*sc2)}
+        else{ctx.font=`${sh.size*sc2}px sans-serif`;ctx.textBaseline='top';ctx.fillText(sh.char,sh.x*sc2,sh.y*sc2)}
+        ctx.restore()});
+      dl(c2,`편집_${idx+1}`);
+    },idx*300);
+  });
+  setTimeout(()=>{currentBatchIdx=savedIdx;editImg=batchPhotos[savedIdx].img;loadBatchState(savedIdx);renderEdit()},batchPhotos.length*300+100);
+}
+function exportBatch(){
+  if(batchPhotos.length<=1){exportEdit();return}
+  const previewW=editImg.width*editScale,previewH=editImg.height*editScale;
+  batchPhotos.forEach((photo,idx)=>{
+    const ow=photo.img.width,oh=photo.img.height;
+    const c=document.createElement('canvas');c.width=ow;c.height=oh;const ctx=c.getContext('2d');
+    ctx.filter=getFilterCSS();ctx.drawImage(photo.img,0,0);ctx.filter='none';
+    const t=filterState.temp||0;if(t!==0){ctx.globalAlpha=Math.abs(t)/200;ctx.fillStyle=t>0?'#ff8800':'#0066ff';ctx.fillRect(0,0,ow,oh);ctx.globalAlpha=1}
+    const tintC=filterState.tint||0;if(tintC!==0){ctx.globalAlpha=Math.abs(tintC)/300;ctx.fillStyle=tintC>0?'#ff00ff':'#00ff00';ctx.fillRect(0,0,ow,oh);ctx.globalAlpha=1}
+    // 비네팅
+    const vig=filterState.vignette||0;
+    if(vig>0){const grd=ctx.createRadialGradient(ow/2,oh/2,Math.min(ow,oh)*0.3,ow/2,oh/2,Math.max(ow,oh)*0.7);grd.addColorStop(0,'transparent');grd.addColorStop(1,`rgba(0,0,0,${vig/100*0.8})`);ctx.fillStyle=grd;ctx.fillRect(0,0,ow,oh)}
+    // 테두리
+    if(borderState.width>0){const scB=ow/previewW;ctx.strokeStyle=borderState.color;ctx.lineWidth=borderState.width*scB*2;ctx.strokeRect(0,0,ow,oh)}
+    const layerBorderOn=document.getElementById('layerBorderOn')?.checked;
+    const layerBW=layerBorderOn?(+document.getElementById('layerBorderW').value||3):0;
+    const layerBCol=layerBorderOn?(document.getElementById('layerBorderCol').value||'#fff'):'';
+    photoLayers.forEach(pl=>{const plScX=ow/previewW,plScY=oh/previewH;ctx.save();ctx.globalAlpha=(pl.opacity||100)/100;ctx.drawImage(pl.img,pl.x*plScX,pl.y*plScY,pl.w*plScX,pl.h*plScY);
+      if(layerBorderOn&&layerBW>0){ctx.strokeStyle=layerBCol;ctx.lineWidth=layerBW*Math.max(plScX,plScY);ctx.strokeRect(pl.x*plScX,pl.y*plScY,pl.w*plScX,pl.h*plScY)}
+      ctx.restore()});
+    if(document.getElementById('wmOn')?.checked){const oldS=editScale;editScale=1;drawWatermark(ctx,ow,oh);editScale=oldS}
+    // 그리기 레이어
+    if(drawDataURL){const dImg=new Image();dImg.src=drawDataURL;try{ctx.drawImage(dImg,0,0,ow,oh)}catch(e){}}
+    const scX=ow/previewW,scY=oh/previewH,sc2=Math.max(scX,scY);
+    texts.forEach(item=>{
+      const x=item.x*scX,y=item.y*scY,sz=item.size*sc2,sw=item.strokeWidth*sc2;
+      drawTextOnCanvas(ctx, item, x, y, sz, sw, sc2);
+    });
+    shapes.forEach(sh=>{ctx.save();ctx.globalAlpha=sh.opacity/100;
+      if(sh.isImage&&sh.imgEl){ctx.drawImage(sh.imgEl,sh.x*scX,sh.y*scY,sh.size*sc2,sh.size*sc2)}
+      else{ctx.font=`${sh.size*sc2}px sans-serif`;ctx.textBaseline='top';ctx.fillText(sh.char,sh.x*scX,sh.y*scY)}
+      ctx.restore()});
+    setTimeout(()=>dl(c,`편집_${idx+1}`),idx*300);
+  });
+}
+
+// ==========================================
+// 인스타 스토리
+// ==========================================
+const storyTemplates = [
+  {name:'중앙 1장',desc:'사진 1장 중앙 배치',layout:[{x:5,y:15,w:90,h:50}]},
+  {name:'2장 세로',desc:'위아래 2장',layout:[{x:5,y:5,w:90,h:42},{x:5,y:53,w:90,h:42}]},
+  {name:'3장 세로',desc:'3장 세로 나열',layout:[{x:5,y:3,w:90,h:28},{x:5,y:35,w:90,h:28},{x:5,y:67,w:90,h:28}]},
+  {name:'1+2 믹스',desc:'위 1장 + 아래 2장',layout:[{x:5,y:5,w:90,h:42},{x:5,y:53,w:43,h:42},{x:52,y:53,w:43,h:42}]},
+  {name:'전면 1장',desc:'화면 가득',layout:[{x:0,y:0,w:100,h:100}]},
+  {name:'4분할',desc:'4장 격자',layout:[{x:3,y:5,w:46,h:42},{x:51,y:5,w:46,h:42},{x:3,y:53,w:46,h:42},{x:51,y:53,w:46,h:42}]},
+];
+let curStoryTemplate = 0;
+let storyPhotos = [];
+let storySlotImgs = {};
+
+function initStoryTemplates(){
+  const g=document.getElementById('storyTemplateGrid');
+  storyTemplates.forEach((t,i)=>{
+    const d=document.createElement('div');d.className='story-opt'+(i===0?' active':'');
+    d.innerHTML=`<b>${t.name}</b><br><small>${t.desc}</small>`;
+    d.onclick=()=>{curStoryTemplate=i;g.querySelectorAll('.story-opt').forEach((x,j)=>x.classList.toggle('active',j===i));storySlotImgs={};renderStory()};
+    g.appendChild(d);
+  });
+}
+function addStoryPhotos(e){
+  Array.from(e.target.files).forEach((f,fi)=>{
+    const r=new FileReader();
+    r.onload=ev=>{const img=new Image();img.onload=()=>{
+      storyPhotos.push({src:ev.target.result,img});
+      // 자동 채우기
+      const tmpl=storyTemplates[curStoryTemplate];
+      tmpl.layout.forEach((_,si)=>{if(!storySlotImgs[si]&&storyPhotos[si])storySlotImgs[si]=storyPhotos[si]});
+      renderStoryPhotoList();renderStory();
+    };img.src=ev.target.result};
+    r.readAsDataURL(f);
+  });e.target.value='';
+}
+function renderStoryPhotoList(){
+  const l=document.getElementById('storyPhotoList');l.innerHTML='';
+  storyPhotos.forEach((p,i)=>{
+    const t=document.createElement('img');t.className='photo-thumb';t.src=p.src;t.draggable=true;
+    t.ondragstart=e=>e.dataTransfer.setData('spi',i);
+    l.appendChild(t);
+  });
+}
+function renderStory(){
+  const area=document.getElementById('storyArea'),cv=document.getElementById('storyCanvas');
+  const bg=document.getElementById('storyBg').value;
+  const rd=+document.getElementById('storyRound').value;
+  document.getElementById('storyRoundV').textContent=rd;
+  document.getElementById('storyFontSizeV').textContent=document.getElementById('storyFontSize').value;
+  // 9:16 비율
+  const mW=area.clientWidth-60,mH=area.clientHeight-60;
+  const ratio=9/16;let cw,ch;
+  if(mW/mH>ratio){ch=mH;cw=ch*ratio}else{cw=mW;ch=cw/ratio}
+  cv.style.width=cw+'px';cv.style.height=ch+'px';cv.style.background=bg;cv.style.borderRadius='12px';cv.innerHTML='';
+  const tmpl=storyTemplates[curStoryTemplate];
+  // 텍스트
+  const topTxt=document.getElementById('storyTextTop').value;
+  const btmTxt=document.getElementById('storyTextBottom').value;
+  const fontSize=+document.getElementById('storyFontSize').value;
+  const fontColor=document.getElementById('storyFontColor').value;
+  if(topTxt){
+    const d=document.createElement('div');d.style.cssText=`position:absolute;top:3%;left:5%;right:5%;text-align:center;font-size:${fontSize*(cw/400)}px;font-weight:700;color:${fontColor};font-family:'Noto Sans KR',sans-serif;z-index:2`;
+    d.textContent=topTxt;cv.appendChild(d);
+  }
+  if(btmTxt){
+    const d=document.createElement('div');d.style.cssText=`position:absolute;bottom:3%;left:5%;right:5%;text-align:center;font-size:${fontSize*(cw/400)}px;font-weight:700;color:${fontColor};font-family:'Noto Sans KR',sans-serif;z-index:2`;
+    d.textContent=btmTxt;cv.appendChild(d);
+  }
+  // 사진 칸들
+  tmpl.layout.forEach((slot,i)=>{
+    const s=document.createElement('div');
+    s.style.cssText=`position:absolute;left:${slot.x}%;top:${slot.y}%;width:${slot.w}%;height:${slot.h}%;border-radius:${rd}px;overflow:hidden;background:#e0e0e0;display:flex;align-items:center;justify-content:center`;
+    if(storySlotImgs[i]){
+      const img=document.createElement('img');img.src=storySlotImgs[i].src;
+      img.style.cssText='width:100%;height:100%;object-fit:cover';
+      s.appendChild(img);
+    }else{
+      const ph=document.createElement('div');ph.style.cssText='color:#bbb;font-size:12px;text-align:center';ph.textContent='사진을\n넣어주세요';
+      s.appendChild(ph);
+    }
+    s.ondragover=e=>{e.preventDefault()};
+    s.ondrop=e=>{e.preventDefault();const idx=e.dataTransfer.getData('spi');if(idx!==''){storySlotImgs[i]=storyPhotos[+idx];renderStory()}};
+    s.onclick=()=>{
+      if(storySlotImgs[i])return;
+      const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=ev=>{
+        const f=ev.target.files[0];if(!f)return;
+        const r=new FileReader();r.onload=re=>{const img=new Image();img.onload=()=>{
+          const p={src:re.target.result,img};storyPhotos.push(p);storySlotImgs[i]=p;renderStoryPhotoList();renderStory();
+        };img.src=re.target.result};r.readAsDataURL(f);
+      };inp.click();
+    };
+    cv.appendChild(s);
+  });
+}
+function exportStory(){
+  const bg=document.getElementById('storyBg').value;
+  const rd=+document.getElementById('storyRound').value;
+  const tmpl=storyTemplates[curStoryTemplate];
+  const ew=1080,eh=1920;
+  const c=document.createElement('canvas');c.width=ew;c.height=eh;const ctx=c.getContext('2d');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,ew,eh);
+  // 텍스트
+  const topTxt=document.getElementById('storyTextTop').value;
+  const btmTxt=document.getElementById('storyTextBottom').value;
+  const fontSize=+document.getElementById('storyFontSize').value;
+  const fontColor=document.getElementById('storyFontColor').value;
+  const fSz=fontSize*(ew/400);
+  ctx.font=`700 ${fSz}px 'Noto Sans KR',sans-serif`;ctx.textAlign='center';ctx.fillStyle=fontColor;
+  if(topTxt) ctx.fillText(topTxt,ew/2,fSz*1.5);
+  if(btmTxt) ctx.fillText(btmTxt,ew/2,eh-fSz*0.5);
+  // 사진 칸들
+  tmpl.layout.forEach((slot,i)=>{
+    const x=slot.x/100*ew,y=slot.y/100*eh,w=slot.w/100*ew,h=slot.h/100*eh;
+    const rp=rd*(ew/400);
+    if(storySlotImgs[i]){
+      ctx.save();
+      if(rp>0){roundRect(ctx,x,y,w,h,rp);ctx.clip()}
+      const img=storySlotImgs[i].img;
+      const ir=img.width/img.height,sr=w/h;
+      let sx=0,sy=0,sw=img.width,sh=img.height;
+      if(ir>sr){sw=img.height*sr;sx=(img.width-sw)/2}else{sh=img.width/sr;sy=(img.height-sh)/2}
+      ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
+      ctx.restore();
+    }else{
+      ctx.fillStyle='#e0e0e0';
+      if(rp>0){roundRect(ctx,x,y,w,h,rp);ctx.fill()}else ctx.fillRect(x,y,w,h);
+    }
+  });
+  dl(c,'인스타스토리');
+}
+
+// 유틸
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath()}
+function dl(canvas,prefix){const now=new Date();const ts=`${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}_${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}`;const a=document.createElement('a');a.download=`${prefix}_${ts}.png`;a.href=canvas.toDataURL('image/png');a.click()}
+
+window.addEventListener('resize',()=>{if(currentTab==='collage')updateCollage();if(currentTab==='edit'&&editImg)renderEdit();if(currentTab==='story')renderStory();if(currentTab==='photobooth')renderPhotobooth()});
+
+async function removeBg(){
+  if(!editImg){alert('먼저 사진을 선택해주세요!');return}
+  const btn=document.getElementById('bgRemoveBtn');
+  const prog=document.getElementById('bgRemoveProgress');
+  const bar=document.getElementById('bgRemoveBar');
+  const status=document.getElementById('bgRemoveStatus');
+  btn.disabled=true;btn.textContent='처리 중...';prog.style.display='block';bar.style.width='10%';status.textContent='AI 모델 로딩 중...';
+  try{
+    // editImg를 blob으로 변환
+    const c=document.createElement('canvas');c.width=editImg.width;c.height=editImg.height;
+    c.getContext('2d').drawImage(editImg,0,0);
+    const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+    bar.style.width='30%';status.textContent='배경 분석 중...';
+    const result=await imglyRemoveBackground(blob,{progress:(k,c2,t)=>{
+      const pct=30+Math.round((c2/t)*60);bar.style.width=pct+'%';
+      if(k==='compute:inference')status.textContent='AI 처리 중...';
+    }});
+    bar.style.width='95%';status.textContent='완료 중...';
+    const url=URL.createObjectURL(result);
+    const newImg=new Image();
+    newImg.onload=()=>{
+      saveState();editImg=newImg;
+      if(batchPhotos[currentBatchIdx]){batchPhotos[currentBatchIdx].img=newImg;batchPhotos[currentBatchIdx].src=url}
+      bar.style.width='100%';status.textContent='완료!';
+      renderEdit();renderBatchList();
+      setTimeout(()=>{prog.style.display='none';btn.disabled=false;btn.textContent='배경 제거하기'},1500);
+    };newImg.src=url;
+  }catch(err){
+    status.textContent='오류가 발생했어요: '+err.message;btn.disabled=false;btn.textContent='다시 시도';
+    bar.style.width='0%';
+  }
+}
+function resetEditor(){
+  if(currentTab==='edit'){
+    if(editImg&&!confirm('현재 편집 내용이 사라져요. 새로 시작할까요?'))return;
+    editImg=null;editZoom=1;batchPhotos=[];currentBatchIdx=0;texts=[];shapes=[];photoLayers=[];
+    filterState={bright:0,contrast:0,saturate:0,temp:0,tint:0,preset:'none',sharp:0,vignette:0,highlight:0,shadow:0,smooth:0};
+    selTxt=-1;selShape=-1;selLayer=-1;undoStack=[];
+    resetFilterUI();
+    document.getElementById('editPlaceholder').style.display='';document.getElementById('editWS').style.display='none';
+    document.getElementById('batchPhotoList').innerHTML='';document.getElementById('batchPhotoList').style.display='none';
+    if(typeof clearDrawCanvas==='function')clearDrawCanvas();
+    renderTxtList();renderShapeList();renderLayerList();updateUndoBtn();
+  } else if(currentTab==='collage'){
+    if(!confirm('콜라주를 새로 시작할까요?'))return;
+    colPhotos=[];slotImgs={};slotState={};colSlotFilters={};selectedColPhoto=-1;
+    renderPhotoList();updateCollage();
+  }
+}
+
+// ==========================================
+// 포토부스
+// ==========================================
+let pbMode = 4; // 4 또는 8
+let pbFrameColor = '#ffffff';
+let pbPhotos = [];
+let pbSlotImgs = {};
+let selectedPbPhoto = -1;
+
+function setPbMode(mode, btn) {
+  pbMode = mode;
+  pbSlotImgs = {};
+  btn.closest('.ratio-grid').querySelectorAll('.ratio-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPhotobooth();
+}
+function setPbFrame(color, btn) {
+  pbFrameColor = color;
+  document.getElementById('pbFrameColor').value = color;
+  document.querySelectorAll('.pb-frame-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPhotobooth();
+}
+function setPbFrameCustom(color) {
+  pbFrameColor = color;
+  document.querySelectorAll('.pb-frame-btn').forEach(b => b.classList.remove('active'));
+  renderPhotobooth();
+}
+function addPbPhotos(e) {
+  Array.from(e.target.files).forEach(f => {
+    const r = new FileReader();
+    r.onload = ev => {
+      const img = new Image();
+      img.onload = () => { pbPhotos.push({src:ev.target.result,img}); renderPbPhotoList(); autoFillPb(); };
+      img.src = ev.target.result;
+    };
+    r.readAsDataURL(f);
+  });
+  e.target.value = '';
+}
+function renderPbPhotoList() {
+  const l = document.getElementById('pbPhotoList');
+  l.innerHTML = '';
+  pbPhotos.forEach((p, i) => {
+    const t = document.createElement('img');
+    t.className = 'photo-thumb';
+    t.src = p.src;
+    t.onclick = () => {
+      selectedPbPhoto = i;
+      document.querySelectorAll('#pbPhotoList .photo-thumb').forEach((x, j) => x.style.borderColor = j === i ? '#e91e8c' : 'transparent');
+    };
+    l.appendChild(t);
+  });
+}
+function autoFillPb() {
+  for (let i = 0; i < pbMode; i++) {
+    if (!pbSlotImgs[i] && pbPhotos[i]) pbSlotImgs[i] = pbPhotos[i];
+  }
+  renderPhotobooth();
+}
+function getPbDateText() {
+  const custom = document.getElementById('pbDateText')?.value;
+  if (custom) return custom;
+  const now = new Date();
+  return `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
+}
+function renderPhotobooth() {
+  const area = document.getElementById('pbArea');
+  const cv = document.getElementById('pbCanvas');
+  if (!area || !cv) return;
+  const showDate = document.getElementById('pbDateOn')?.checked !== false;
+  // 비율: 4컷=2x2 세로형(3:4 느낌), 8컷=4x2 가로형
+  let cols, rows, aspectW, aspectH;
+  if (pbMode === 4) { cols = 2; rows = 2; aspectW = 2; aspectH = 3; }
+  else { cols = 2; rows = 4; aspectW = 2; aspectH = 5; }
+  const dateAreaRatio = showDate ? 0.08 : 0;
+  const totalRatio = aspectW / (aspectH * (1 + dateAreaRatio));
+  const mW = area.clientWidth - 60, mH = area.clientHeight - 60;
+  let cw, ch;
+  if (mW / mH > totalRatio) { ch = mH; cw = ch * totalRatio; } else { cw = mW; ch = cw / totalRatio; }
+  cv.style.width = cw + 'px';
+  cv.style.height = ch + 'px';
+  cv.style.background = pbFrameColor;
+  cv.style.borderRadius = '8px';
+  cv.innerHTML = '';
+  const padding = cw * 0.04;
+  const gap = cw * 0.025;
+  const photoAreaH = ch * (1 - dateAreaRatio);
+  const slotW = (cw - padding * 2 - gap * (cols - 1)) / cols;
+  const slotH = (photoAreaH - padding * 2 - gap * (rows - 1)) / rows;
+  for (let r = 0; r < rows; r++) {
+    for (let c2 = 0; c2 < cols; c2++) {
+      const idx = r * cols + c2;
+      const x = padding + c2 * (slotW + gap);
+      const y = padding + r * (slotH + gap);
+      const s = document.createElement('div');
+      s.className = 'pb-slot';
+      s.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${slotW}px;height:${slotH}px;border-radius:${cw*0.01}px`;
+      if (pbSlotImgs[idx]) {
+        const img = document.createElement('img');
+        img.src = pbSlotImgs[idx].src;
+        img.style.borderRadius = cw * 0.01 + 'px';
+        s.appendChild(img);
+        s.classList.add('has-image');
+        s.ondblclick = () => { delete pbSlotImgs[idx]; renderPhotobooth(); };
+      } else {
+        const ph = document.createElement('div');
+        ph.className = 'placeholder';
+        ph.textContent = (idx + 1);
+        s.appendChild(ph);
+      }
+      s.onclick = () => {
+        if (selectedPbPhoto >= 0 && pbPhotos[selectedPbPhoto]) {
+          pbSlotImgs[idx] = pbPhotos[selectedPbPhoto];
+          selectedPbPhoto = -1;
+          document.querySelectorAll('#pbPhotoList .photo-thumb').forEach(x => x.style.borderColor = 'transparent');
+          renderPhotobooth();
+          return;
+        }
+        if (pbSlotImgs[idx]) return;
+        const inp = document.createElement('input');
+        inp.type = 'file'; inp.accept = 'image/*';
+        inp.onchange = ev => {
+          const f = ev.target.files[0]; if (!f) return;
+          const rd = new FileReader();
+          rd.onload = re => {
+            const im = new Image();
+            im.onload = () => { const p = {src:re.target.result,img:im}; pbPhotos.push(p); pbSlotImgs[idx] = p; renderPbPhotoList(); renderPhotobooth(); };
+            im.src = re.target.result;
+          };
+          rd.readAsDataURL(f);
+        };
+        inp.click();
+      };
+      cv.appendChild(s);
+    }
+  }
+  // 날짜 영역
+  if (showDate) {
+    const dateDiv = document.createElement('div');
+    const dateText = getPbDateText();
+    const isDark = isColorDark(pbFrameColor);
+    dateDiv.style.cssText = `position:absolute;bottom:${ch*0.01}px;left:0;right:0;text-align:center;font-family:'Nanum Pen Script','Gaegu',cursive;font-size:${cw*0.045}px;color:${isDark?'#ffffff':'#666'};letter-spacing:2px`;
+    dateDiv.textContent = dateText;
+    cv.appendChild(dateDiv);
+  }
+}
+function isColorDark(hex) {
+  const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+  return (r*0.299 + g*0.587 + b*0.114) < 128;
+}
+function exportPhotobooth() {
+  const showDate = document.getElementById('pbDateOn')?.checked !== false;
+  let cols, rows;
+  if (pbMode === 4) { cols = 2; rows = 2; } else { cols = 2; rows = 4; }
+  const dateAreaRatio = showDate ? 0.08 : 0;
+  // 고해상도 출력
+  const baseW = 1200;
+  const aspectW = 2, aspectH = (pbMode === 4 ? 3 : 5);
+  const ew = baseW;
+  const eh = Math.round(ew / aspectW * aspectH * (1 + dateAreaRatio));
+  const c = document.createElement('canvas');
+  c.width = ew; c.height = eh;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = pbFrameColor;
+  ctx.fillRect(0, 0, ew, eh);
+  const padding = ew * 0.04;
+  const gap = ew * 0.025;
+  const photoAreaH = eh * (1 - dateAreaRatio);
+  const slotW = (ew - padding * 2 - gap * (cols - 1)) / cols;
+  const slotH = (photoAreaH - padding * 2 - gap * (rows - 1)) / rows;
+  for (let r = 0; r < rows; r++) {
+    for (let c2 = 0; c2 < cols; c2++) {
+      const idx = r * cols + c2;
+      const x = padding + c2 * (slotW + gap);
+      const y = padding + r * (slotH + gap);
+      const rd = ew * 0.01;
+      if (pbSlotImgs[idx]) {
+        ctx.save();
+        roundRect(ctx, x, y, slotW, slotH, rd);
+        ctx.clip();
+        const img = pbSlotImgs[idx].img;
+        const ir = img.width / img.height, sr = slotW / slotH;
+        let sx = 0, sy = 0, sw = img.width, sh = img.height;
+        if (ir > sr) { sw = img.height * sr; sx = (img.width - sw) / 2; }
+        else { sh = img.width / sr; sy = (img.height - sh) / 2; }
+        ctx.drawImage(img, sx, sy, sw, sh, x, y, slotW, slotH);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = '#e8e8e8';
+        roundRect(ctx, x, y, slotW, slotH, rd);
+        ctx.fill();
+      }
+    }
+  }
+  if (showDate) {
+    const dateText = getPbDateText();
+    const isDark = isColorDark(pbFrameColor);
+    ctx.font = `400 ${ew * 0.04}px 'Nanum Pen Script','Gaegu',cursive`;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = isDark ? '#ffffff' : '#666666';
+    ctx.fillText(dateText, ew / 2, eh - eh * 0.02);
+  }
+  dl(c, '포토부스');
+}
+
+// ==========================================
+// 폴라로이드 프레임
+// ==========================================
+function applyPolaroid() {
+  if (!editImg) { alert('먼저 사진을 선택해주세요!'); return; }
+  saveState();
+  const img = editImg;
+  const padPct = 0.05; // 상/좌/우 여백 5%
+  const bottomPct = 0.15; // 하단 여백 15%
+  const iw = img.width, ih = img.height;
+  const padLR = Math.round(Math.max(iw, ih) * padPct);
+  const padTop = padLR;
+  const padBottom = Math.round(Math.max(iw, ih) * bottomPct);
+  const cw = iw + padLR * 2;
+  const ch = ih + padTop + padBottom;
+  const c = document.createElement('canvas');
+  c.width = cw; c.height = ch;
+  const ctx = c.getContext('2d');
+  // 배경 (흰색 + 살짝 따뜻한 톤)
+  ctx.fillStyle = '#fefefe';
+  ctx.fillRect(0, 0, cw, ch);
+  // 가장자리 그림자 효과
+  ctx.shadowColor = 'rgba(0,0,0,0.15)';
+  ctx.shadowBlur = cw * 0.02;
+  ctx.shadowOffsetX = cw * 0.005;
+  ctx.shadowOffsetY = cw * 0.005;
+  ctx.fillStyle = '#fefefe';
+  ctx.fillRect(0, 0, cw, ch);
+  ctx.shadowColor = 'transparent';
+  ctx.shadowBlur = 0;
+  // 사진 영역에 약간의 테두리
+  ctx.strokeStyle = '#f0f0f0';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(padLR - 1, padTop - 1, iw + 2, ih + 2);
+  // 사진 그리기
+  ctx.drawImage(img, padLR, padTop, iw, ih);
+  // 하단에 날짜 텍스트
+  const dateInput = document.getElementById('polaroidText')?.value;
+  const dateText = dateInput || (() => {
+    const now = new Date();
+    return `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
+  })();
+  const fontSize = Math.round(cw * 0.04);
+  ctx.font = `400 ${fontSize}px 'Nanum Pen Script','Gaegu',cursive`;
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#555';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(dateText, cw / 2, padTop + ih + padBottom / 2);
+  // 결과를 editImg에 적용
+  const newImg = new Image();
+  newImg.onload = () => {
+    editImg = newImg;
+    if (batchPhotos[currentBatchIdx]) {
+      batchPhotos[currentBatchIdx].img = newImg;
+      batchPhotos[currentBatchIdx].src = newImg.src;
+    }
+    editZoom = 1;
+    renderEdit();
+    renderBatchList();
+  };
+  newImg.src = c.toDataURL();
+}
+
+// ==========================================
+// 스포이드 (색상 피커)
+// ==========================================
+let eyedropperActive = false;
+
+function toggleEyedropper() {
+  eyedropperActive = !eyedropperActive;
+  const btn = document.getElementById('eyedropperBtn');
+  const cv = document.getElementById('editCanvas');
+  const ws = document.getElementById('editWS');
+  if (eyedropperActive) {
+    btn.classList.add('active');
+    ws.style.cursor = 'crosshair';
+    cv.style.cursor = 'crosshair';
+    // 그리기 캔버스도 crosshair
+    const drawCv = document.getElementById('drawCanvas');
+    if (drawCv) drawCv.style.cursor = 'crosshair';
+  } else {
+    btn.classList.remove('active');
+    ws.style.cursor = '';
+    cv.style.cursor = '';
+    const drawCv = document.getElementById('drawCanvas');
+    if (drawCv) drawCv.style.cursor = '';
+  }
+}
+
+function pickColorFromCanvas(e) {
+  if (!eyedropperActive || !editImg) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const cv = document.getElementById('editCanvas');
+  const rect = cv.getBoundingClientRect();
+  const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+  const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+  const x = clientX - rect.left;
+  const y = clientY - rect.top;
+  const ctx = cv.getContext('2d');
+  const pixel = ctx.getImageData(Math.round(x), Math.round(y), 1, 1).data;
+  const hex = '#' + [pixel[0], pixel[1], pixel[2]].map(v => v.toString(16).padStart(2, '0')).join('');
+  // 글씨색에 적용
+  if (selTxt >= 0 && texts[selTxt]) {
+    texts[selTxt].color = hex;
+    document.getElementById('tCol').value = hex;
+    renderEdit();
+    renderTxtList();
+  }
+  // 프리뷰 표시
+  const preview = document.getElementById('eyedropperPreview');
+  const swatch = document.getElementById('eyedropperSwatch');
+  const hexSpan = document.getElementById('eyedropperHex');
+  preview.style.display = 'flex';
+  swatch.style.backgroundColor = hex;
+  hexSpan.textContent = hex;
+  // 스포이드 해제
+  toggleEyedropper();
+}
+
+function copyEyedropperColor() {
+  const hex = document.getElementById('eyedropperHex').textContent;
+  navigator.clipboard.writeText(hex).then(() => {
+    const btn = document.getElementById('eyedropperHex');
+    const old = btn.textContent;
+    btn.textContent = '복사됨!';
+    setTimeout(() => { btn.textContent = old; }, 1000);
+  });
+}
+
+// 캔버스에 스포이드 이벤트 등록
+document.addEventListener('click', function(e) {
+  if (!eyedropperActive) return;
+  const cv = document.getElementById('editCanvas');
+  if (!cv) return;
+  const rect = cv.getBoundingClientRect();
+  if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+    pickColorFromCanvas(e);
+  }
+}, true);
+
+// ==========================================
+// resize에 photobooth 추가
+// ==========================================
+
+initColRatios();
+initLayoutGrid();
+initStoryTemplates();
+updateCollage();
+renderFilterPresets();
+renderTextPresets();
+</script>
+</body>
+</html>
