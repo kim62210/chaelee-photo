@@ -17,6 +17,26 @@ async function request<TData>(
 }
 
 export const apiClient = {
+  get<TData>(path: string) {
+    return request<TData>(path);
+  },
+  post<TData>(path: string, body: unknown) {
+    return request<TData>(path, {
+      method: 'POST',
+      body: JSON.stringify(body),
+    });
+  },
+  patch<TData>(path: string, body: unknown) {
+    return request<TData>(path, {
+      method: 'PATCH',
+      body: JSON.stringify(body),
+    });
+  },
+  delete<TData>(path: string) {
+    return request<TData>(path, {
+      method: 'DELETE',
+    });
+  },
   signup(input: SignupRequest) {
     return request<AuthResponse>('/api/v1/auth/signup', {
       method: 'POST',
