@@ -1,6 +1,7 @@
 import type { ChangeEvent } from 'react';
 import type { EditorStoreApi } from '../../stores/editor/editorStore';
 import { editorStore } from '../../stores/editor/editorStore';
+import { BgRemovePanel } from './BgRemovePanel';
 
 export interface EditorPanelsProps {
   store?: EditorStoreApi;
@@ -39,7 +40,7 @@ export function EditorPanels({
   };
 
   return (
-    <aside className="grid gap-4 rounded-[1.5rem] border border-pink-100 bg-pink-50/60 p-4">
+    <aside className="sticky bottom-4 grid max-h-[48dvh] gap-4 overflow-auto rounded-[1.5rem] border border-pink-100 bg-pink-50/90 p-4 shadow-lg backdrop-blur md:static md:max-h-none md:overflow-visible md:bg-pink-50/60 md:shadow-none">
       <section className="grid gap-3">
         <h3 className="font-bold text-base">필터</h3>
         <div className="flex flex-wrap gap-2">
@@ -141,6 +142,8 @@ export function EditorPanels({
           </button>
         </div>
       </section>
+
+      <BgRemovePanel image={null} />
 
       <section className="grid gap-2">
         <label className="grid gap-1 font-semibold text-sm">
