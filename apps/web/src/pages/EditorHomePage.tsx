@@ -5,7 +5,7 @@ import { editorStore } from '../stores/editor/editorStore';
 
 export function EditorHomePage() {
   return (
-    <section className="grid gap-6 rounded-[2rem] bg-white p-8 shadow-sm">
+    <section className="grid min-h-[100dvh] gap-6 rounded-[2rem] bg-white p-4 shadow-sm md:p-8">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="grid gap-1">
           <p className="font-semibold text-[var(--color-primary)] text-sm">
@@ -28,7 +28,7 @@ export function EditorHomePage() {
           텍스트 추가
         </button>
       </div>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid gap-6 md:items-start lg:grid-cols-[minmax(0,1fr)_320px]">
         <EditorCanvas />
         <EditorPanels />
       </div>

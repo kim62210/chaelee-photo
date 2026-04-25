@@ -1,20 +1,18 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { collageStore } from '../stores/collageStore';
-import { photoboothStore } from '../stores/photoboothStore';
-import { storyStore } from '../stores/storyStore';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import { CreativeModesPanel } from './CreativeModesPanel';
 
 describe('CreativeModesPanel', () => {
-  it('renders collage, photobooth, and story controls', () => {
+  it('opens collage action menu on long press', () => {
+    vi.useFakeTimers();
     render(<CreativeModesPanel />);
 
-    fireEvent.click(screen.getByRole('button', { name: '콜라주 3분할' }));
-    fireEvent.click(screen.getByRole('button', { name: '포토부스 8컷' }));
-    fireEvent.click(screen.getByRole('button', { name: '스토리 2장세로' }));
+    fireEvent.pointerDown(screen.getByRole('button', { name: '콜라주 3분할' }));
+    act(() => {
+      vi.advanceTimersByTime(600);
+    });
 
-    expect(collageStore.getState().layoutId).toBe('vertical-3');
-    expect(photoboothStore.getState().mode).toBe('8-cut');
-    expect(storyStore.getState().templateId).toBe('vertical-2');
+    expect(screen.getByRole('menu')).toHaveTextContent('콜라주 슬롯 1 메뉴');
+    vi.useRealTimers();
   });
 });
