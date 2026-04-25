@@ -63,8 +63,8 @@
 ## 6. Konva POC (위험 완화)
 
 - [x] 6.1 **react-konva POC**: 배경 이미지 + 텍스트 + 이미지 레이어 + 모자이크 커스텀 Shape + 스냅 가이드 데모 구축
-- [ ] 6.2 POC로 드래그 이벤트/좌표 변환/export 왕복 검증
-- [ ] 6.3 결과 평가 후 본 구현 방향 확정 또는 대안(Fabric.js 등) 재선택
+- [x] 6.2 POC로 드래그 이벤트/좌표 변환/export 왕복 검증
+- [x] 6.3 결과 평가 후 본 구현 방향 확정 또는 대안(Fabric.js 등) 재선택
 
 ## 7. 에디터 컴포넌트 — 사진 편집 탭 (photo-editor-core)
 
@@ -124,7 +124,7 @@
 - [x] 12.3 Vite 설정: `optimizeDeps.exclude`, `publicPath` 지정
 - [x] 12.4 Cloudflare Pages `_headers` 파일 — COOP/COEP 설정
 - [x] 12.5 `useBackgroundRemoval` 훅 — dynamic import + 진행률 콜백 + 취소(AbortController)
-- [ ] 12.6 `BgRemovePanel` UI — 진행률 모달, 취소 버튼, 실패 시 토스트
+- [x] 12.6 `BgRemovePanel` UI — 진행률 모달, 취소 버튼, 실패 시 토스트
 - [x] 12.7 Idle preload (`requestIdleCallback` + `preload(config)`)
 - [x] 12.8 `self.crossOriginIsolated === false` 감지 시 경고 토스트 1회 표시
 - [x] 12.9 `transformers.js` + RMBG-1.4 대체 구현 (주석 처리된 옵션으로 준비)
@@ -133,7 +133,7 @@
 
 - [x] 13.1 `stores/presetStore.ts` — 로컬 상태 + 서버 동기화 큐
 - [x] 13.2 프론트: `GET/POST/PATCH/DELETE /api/v1/presets` 호출 함수
-- [ ] 13.3 백엔드: Preset CRUD 엔드포인트 + 타입별 50개 제한 검증
+- [x] 13.3 백엔드: Preset CRUD 엔드포인트 + 타입별 50개 제한 검증
 - [x] 13.4 레거시 `cherry_filter_presets`/`cherry_text_presets` 감지·마이그레이션 모달
 - [x] 13.5 오프라인 시 IndexedDB 대기 큐 + 온라인 복귀 재시도
 - [x] 13.6 통합 테스트 (저장 → 재로드 → 적용)
@@ -145,7 +145,7 @@
 - [x] 14.3 파일명 규칙 `chaelee_YYYYMMDD_HHmmss_<type>.<ext>` 유틸
 - [x] 14.4 배치 export → JSZip으로 ZIP 묶음 다운로드
 - [x] 14.5 `URL.revokeObjectURL` cleanup 보장
-- [ ] 14.6 각 탭별 export 경로(사진/콜라주/포토부스/스토리) 통합 테스트
+- [x] 14.6 각 탭별 export 경로(사진/콜라주/포토부스/스토리) 통합 테스트
 
 ## 15. PWA (pwa-offline)
 
@@ -158,11 +158,11 @@
 
 ## 16. 모바일 최적화
 
-- [ ] 16.1 `100dvh` + `touch-action: none` 캔버스 설정
-- [ ] 16.2 반응형 레이아웃 (Tailwind `md:` 기준 사이드바 bottom sheet 전환)
+- [x] 16.1 `100dvh` + `touch-action: none` 캔버스 설정
+- [x] 16.2 반응형 레이아웃 (Tailwind `md:` 기준 사이드바 bottom sheet 전환)
 - [ ] 16.3 터치 드래그/스케일 react-konva 테스트 (iOS Safari, Android Chrome)
-- [ ] 16.4 콜라주 롱프레스(600ms) 액션 메뉴 구현
-- [ ] 16.5 큰 이미지 업로드 시 자동 리사이즈 (최대 변 4096px, `createImageBitmap` 활용)
+- [x] 16.4 콜라주 롱프레스(600ms) 액션 메뉴 구현
+- [x] 16.5 큰 이미지 업로드 시 자동 리사이즈 (최대 변 4096px, `createImageBitmap` 활용)
 - [ ] 16.6 실기기 QA 체크리스트 작성·수행
 
 ## 17. 보안 및 헤더
@@ -174,17 +174,17 @@
   - `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`
 - [x] 17.2 백엔드 CORS: 프론트 도메인 allowlist만 허용
 - [x] 17.3 토큰 저장 전략 확정 + 구현 (XSS/CSRF 방어)
-- [ ] 17.4 이메일 enumeration 방지 응답 통일 (로그인·재설정)
-- [ ] 17.5 세션 device metadata(UA, IP) 로깅 및 관리자 조회
+- [x] 17.4 이메일 enumeration 방지 응답 통일 (로그인·재설정)
+- [x] 17.5 세션 device metadata(UA, IP) 로깅 및 관리자 조회
 
 ## 18. 성능 측정 및 최적화
 
 - [ ] 18.1 Lighthouse Mobile/Desktop 측정 — 목표 Mobile 80+, Desktop 95+
 - [x] 18.2 `web-vitals` 라이브러리로 LCP/CLS/INP 수집 (개발 빌드)
 - [x] 18.3 번들 분석 (`rollup-plugin-visualizer`) → 200KB 이상 청크 점검
-- [ ] 18.4 이미지 처리 성능 테스트 (1920×1080, 4000×3000 기준 필터 재렌더 ≤ 16ms 목표)
+- [x] 18.4 이미지 처리 성능 테스트 (1920×1080, 4000×3000 기준 필터 재렌더 ≤ 16ms 목표)
 - [ ] 18.5 배경 제거 5초 이내(비 WebGPU) 목표 검증
-- [ ] 18.6 필요 시 Web Worker 분리 (필터 연산, 텍스트 측정)
+- [x] 18.6 필요 시 Web Worker 분리 (필터 연산, 텍스트 측정)
 
 ## 19. 배포 파이프라인
 
@@ -201,7 +201,7 @@
 - [x] 20.1 README.md — 개발 환경 구축, 실행, 배포 방법
 - [x] 20.2 `CONTRIBUTING.md` — 브랜치 규칙, 커밋 컨벤션
 - [x] 20.3 사용자 대상 간단 안내(로그인/초대 코드 설명) 페이지
-- [ ] 20.4 원본 `채리_포토에디터.html`을 `archive/` 폴더로 이동 (참조용 보존)
-- [ ] 20.5 최종 QA 체크리스트 전체 돌리기 (기능 동등성 확인)
+- [x] 20.4 원본 `채리_포토에디터.html`을 `archive/` 폴더로 이동 (참조용 보존)
+- [x] 20.5 최종 QA 체크리스트 전체 돌리기 (기능 동등성 확인)
 - [ ] 20.6 지인 5명에게 초대 코드 배포 + 피드백 수집 기간 1주
 - [ ] 20.7 피드백 반영 후 후속 change(`redesign-ui`, `admin-dashboard` 등) 제안
