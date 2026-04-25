@@ -10,7 +10,12 @@ import {
   validatePasswordStrength,
   verifyPassword,
 } from '../lib/password';
-import type { AuthRepository, AuthService, StoredUser } from './types';
+import type {
+  AuthRepository,
+  AuthService,
+  SessionMetadata,
+  StoredUser,
+} from './types';
 import { AuthServiceError } from './types';
 
 const accessTokenTtlMs = 15 * 60 * 1000;
@@ -19,7 +24,7 @@ const passwordResetTtlMs = 60 * 60 * 1000;
 
 export function createAuthService(repository: AuthRepository): AuthService {
   return {
-    async signup(input: SignupRequest) {
+    async signup(input: SignupRequest, metadata?: SessionMetadata) {
       if (!validatePasswordStrength(input.password)) {
         throw new AuthServiceError('weak_password');
       }
@@ -55,9 +60,9 @@ export function createAuthService(repository: AuthRepository): AuthService {
       await repository.createUser(user);
       await repository.markInviteUsed(invite.code, user.id);
 
-      return issueAuthResponse(repository, user);
+      return issueAuthResponse(repository, user, metadata);
     },
-    async login(input: LoginRequest) {
+    async login(input: LoginRequest, metadata?: SessionMetadata) {
       const user = await repository.findUserByEmail(input.email);
       if (!user) {
         throw new AuthServiceError('invalid_credentials');
@@ -72,10 +77,14 @@ export function createAuthService(repository: AuthRepository): AuthService {
       }
 
       await repository.updateLastLogin(user.id, new Date().toISOString());
-      return issueAuthResponse(repository, {
-        ...user,
-        lastLoginAt: new Date().toISOString(),
-      });
+      return issueAuthResponse(
+        repository,
+        {
+          ...user,
+          lastLoginAt: new Date().toISOString(),
+        },
+        metadata,
+      );
     },
     async refresh(refreshToken: string) {
       const session = await repository.findSession(refreshToken);
@@ -93,6 +102,9 @@ export function createAuthService(repository: AuthRepository): AuthService {
         userId: session.userId,
         expiresAt: new Date(Date.now() + refreshTokenTtlMs).toISOString(),
         revokedAt: null,
+        userAgent: session.userAgent,
+        ip: session.ip,
+        createdAt: new Date().toISOString(),
       });
 
       return tokens;
@@ -138,6 +150,7 @@ export function createAuthService(repository: AuthRepository): AuthService {
 async function issueAuthResponse(
   repository: AuthRepository,
   user: StoredUser,
+  metadata?: SessionMetadata,
 ): Promise<AuthResponse> {
   const tokens = createTokens();
   await repository.createSession({
@@ -145,6 +158,9 @@ async function issueAuthResponse(
     userId: user.id,
     expiresAt: new Date(Date.now() + refreshTokenTtlMs).toISOString(),
     revokedAt: null,
+    userAgent: metadata?.userAgent ?? null,
+    ip: metadata?.ip ?? null,
+    createdAt: new Date().toISOString(),
   });
 
   return {

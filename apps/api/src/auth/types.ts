@@ -2,7 +2,9 @@ import type {
   AuthResponse,
   AuthTokens,
   AuthUser,
+  CreatePresetRequest,
   LoginRequest,
+  PresetRecord,
   SignupRequest,
 } from '@chaelee/shared-types';
 
@@ -42,6 +44,14 @@ export type StoredSession = {
   userId: string;
   expiresAt: string;
   revokedAt: string | null;
+  userAgent: string | null;
+  ip: string | null;
+  createdAt: string;
+};
+
+export type SessionMetadata = {
+  userAgent: string | null;
+  ip: string | null;
 };
 
 export type StoredPasswordReset = {
@@ -71,16 +81,35 @@ export type AuthRepository = {
   updatePassword(userId: string, passwordHash: string): Promise<void>;
   createSession(session: StoredSession): Promise<void>;
   findSession(refreshToken: string): Promise<StoredSession | null>;
+  listSessions(): Promise<StoredSession[]>;
   revokeSession(refreshToken: string): Promise<void>;
   revokeUserSessions(userId: string): Promise<void>;
   createPasswordReset(reset: StoredPasswordReset): Promise<void>;
   findPasswordReset(token: string): Promise<StoredPasswordReset | null>;
   consumePasswordReset(token: string): Promise<void>;
+  listPresets(
+    userId: string,
+    type?: PresetRecord['type'],
+  ): Promise<PresetRecord[]>;
+  createPreset(input: PresetRecord): Promise<PresetRecord>;
+  updatePreset(
+    userId: string,
+    id: string,
+    input: Partial<CreatePresetRequest>,
+  ): Promise<PresetRecord | null>;
+  deletePreset(userId: string, id: string): Promise<void>;
+  countPresetsByType(
+    userId: string,
+    type: PresetRecord['type'],
+  ): Promise<number>;
 };
 
 export type AuthService = {
-  signup(input: SignupRequest): Promise<AuthResponse>;
-  login(input: LoginRequest): Promise<AuthResponse>;
+  signup(
+    input: SignupRequest,
+    metadata?: SessionMetadata,
+  ): Promise<AuthResponse>;
+  login(input: LoginRequest, metadata?: SessionMetadata): Promise<AuthResponse>;
   refresh(refreshToken: string): Promise<AuthTokens>;
   logout(refreshToken: string): Promise<void>;
   requestPasswordReset(

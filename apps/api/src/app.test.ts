@@ -6,6 +6,7 @@ import type {
 import { describe, expect, it } from 'vitest';
 import { createApiApp } from './app';
 import { createMemoryAuthRepository } from './auth/memoryAuthRepository';
+import { hashPassword } from './lib/password';
 
 describe('auth routes', () => {
   it('allows only configured frontend origins through CORS', async () => {
@@ -323,6 +324,148 @@ describe('auth routes', () => {
 
     expect(blocked.status).toBe(429);
     expect(blockedBody.error.code).toBe('too_many_attempts');
+  });
+
+  it('keeps password reset responses uniform to prevent email enumeration', async () => {
+    const repository = createMemoryAuthRepository();
+    const app = createApiApp(repository);
+
+    const response = await app.request('/api/v1/auth/password/reset', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: 'missing@example.com' }),
+    });
+    const body = (await response.json()) as ApiEnvelope<{ accepted: true }>;
+
+    expect(response.status).toBe(202);
+    expect(body.data).toEqual({ accepted: true });
+    expect(body.error).toBeNull();
+  });
+
+  it('supports preset CRUD with type limit enforcement', async () => {
+    const repository = createMemoryAuthRepository();
+    const app = createApiApp(repository);
+    const user = await repository.createUser({
+      id: 'preset-user',
+      email: 'preset@example.com',
+      nickname: '프리셋유저',
+      passwordHash: 'hash',
+      role: 'user',
+      status: 'active',
+      createdAt: futureDate(),
+      lastLoginAt: null,
+    });
+
+    const create = await app.request('/api/v1/presets', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-user-id': user.id },
+      body: JSON.stringify({
+        type: 'filter',
+        name: '내 기본',
+        data: { bright: 110 },
+      }),
+    });
+    const createBody = (await create.json()) as ApiEnvelope<{ id: string }>;
+    if (!createBody.data) {
+      throw new Error('Expected created preset');
+    }
+
+    expect(create.status).toBe(201);
+
+    const list = await app.request('/api/v1/presets?type=filter', {
+      headers: { 'x-user-id': user.id },
+    });
+    const listBody = (await list.json()) as ApiEnvelope<
+      Array<{ name: string }>
+    >;
+
+    expect(list.status).toBe(200);
+    expect(listBody.data?.[0].name).toBe('내 기본');
+
+    const update = await app.request(`/api/v1/presets/${createBody.data.id}`, {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json', 'x-user-id': user.id },
+      body: JSON.stringify({ name: '수정', data: { bright: 90 } }),
+    });
+    const updateBody = (await update.json()) as ApiEnvelope<{ name: string }>;
+
+    expect(update.status).toBe(200);
+    expect(updateBody.data?.name).toBe('수정');
+
+    const deleteResponse = await app.request(
+      `/api/v1/presets/${createBody.data.id}`,
+      { method: 'DELETE', headers: { 'x-user-id': user.id } },
+    );
+
+    expect(deleteResponse.status).toBe(204);
+
+    for (let index = 0; index < 50; index += 1) {
+      const response = await app.request('/api/v1/presets', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-user-id': user.id },
+        body: JSON.stringify({
+          type: 'text',
+          name: `텍스트${index}`,
+          data: { font: 'Pretendard' },
+        }),
+      });
+      expect(response.status).toBe(201);
+    }
+
+    const limit = await app.request('/api/v1/presets', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-user-id': user.id },
+      body: JSON.stringify({
+        type: 'text',
+        name: '초과',
+        data: { font: 'Pretendard' },
+      }),
+    });
+    const limitBody = (await limit.json()) as ApiEnvelope<never>;
+
+    expect(limit.status).toBe(409);
+    expect(limitBody.error?.code).toBe('preset_limit_reached');
+  });
+
+  it('logs session device metadata and exposes it to admins', async () => {
+    const repository = createMemoryAuthRepository();
+    const app = createApiApp(repository);
+    const admin = await repository.createUser({
+      id: 'admin-session-user',
+      email: 'admin-session@example.com',
+      nickname: '관리자',
+      passwordHash: await hashPassword('Password123!'),
+      role: 'admin',
+      status: 'active',
+      createdAt: futureDate(),
+      lastLoginAt: null,
+    });
+
+    await app.request('/api/v1/auth/login', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'user-agent': 'Vitest Browser',
+        'x-forwarded-for': '203.0.113.7',
+      },
+      body: JSON.stringify({
+        email: 'admin-session@example.com',
+        password: 'Password123!',
+      }),
+    });
+
+    const response = await app.request('/api/v1/admin/sessions', {
+      headers: { 'x-user-id': admin.id },
+    });
+    const body = (await response.json()) as ApiEnvelope<
+      Array<{ userAgent: string | null; ip: string | null }>
+    >;
+
+    expect(response.status).toBe(200);
+    expect(body.data?.[0]).toMatchObject({
+      userAgent: 'Vitest Browser',
+      ip: '203.0.113.7',
+    });
   });
 });
 

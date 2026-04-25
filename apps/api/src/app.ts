@@ -1,4 +1,8 @@
-import type { UserProfile } from '@chaelee/shared-types';
+import type {
+  CreatePresetRequest,
+  PresetRecord,
+  UserProfile,
+} from '@chaelee/shared-types';
 import { type Context, Hono } from 'hono';
 import { createAuthService } from './auth/authService';
 import { createMemoryAuthRepository } from './auth/memoryAuthRepository';
@@ -84,7 +88,7 @@ export function createApiApp(
     enforceRateLimit(context, inviteRateLimits, 5, 60 * 60 * 1000);
     const body = await context.req.json();
     const result = await mapAuthError(
-      () => authService.signup(body),
+      () => authService.signup(body, sessionMetadata(context)),
       (error) => {
         if (error.code === 'invite_invalid') {
           recordRateLimit(context, inviteRateLimits, 5, 60 * 60 * 1000);
@@ -98,7 +102,7 @@ export function createApiApp(
     enforceRateLimit(context, loginRateLimits, 10, 15 * 60 * 1000);
     const body = await context.req.json();
     const result = await mapAuthError(
-      () => authService.login(body),
+      () => authService.login(body, sessionMetadata(context)),
       (error) => {
         if (error.code === 'invalid_credentials') {
           recordRateLimit(context, loginRateLimits, 10, 60 * 1000);
@@ -192,7 +196,72 @@ export function createApiApp(
     return context.json(successEnvelope(invite), 201);
   });
 
+  app.get('/api/v1/admin/sessions', async (context) => {
+    await requireAdmin(context, repository);
+    return context.json(successEnvelope(await repository.listSessions()));
+  });
+
+  app.get('/api/v1/presets', async (context) => {
+    const user = await requireUser(context, repository);
+    const type = context.req.query('type') as PresetRecord['type'] | undefined;
+
+    return context.json(
+      successEnvelope(await repository.listPresets(user.id, type)),
+    );
+  });
+
+  app.post('/api/v1/presets', async (context) => {
+    const user = await requireUser(context, repository);
+    const body = await context.req.json<CreatePresetRequest>();
+    validatePresetInput(body);
+
+    if ((await repository.countPresetsByType(user.id, body.type)) >= 50) {
+      throw new ApiError(409, 'preset_limit_reached', 'preset_limit_reached');
+    }
+
+    const now = new Date().toISOString();
+    const preset = await repository.createPreset({
+      id: crypto.randomUUID(),
+      userId: user.id,
+      type: body.type,
+      name: body.name,
+      data: body.data,
+      createdAt: now,
+      updatedAt: now,
+    });
+
+    return context.json(successEnvelope(preset), 201);
+  });
+
+  app.patch('/api/v1/presets/:id', async (context) => {
+    const user = await requireUser(context, repository);
+    const body = await context.req.json<Partial<CreatePresetRequest>>();
+    const updated = await repository.updatePreset(
+      user.id,
+      context.req.param('id'),
+      body,
+    );
+
+    if (!updated) {
+      throw new ApiError(404, 'preset_not_found', 'preset_not_found');
+    }
+
+    return context.json(successEnvelope(updated));
+  });
+
+  app.delete('/api/v1/presets/:id', async (context) => {
+    const user = await requireUser(context, repository);
+    await repository.deletePreset(user.id, context.req.param('id'));
+    return context.body(null, 204);
+  });
+
   return app;
+}
+
+function validatePresetInput(input: CreatePresetRequest) {
+  if (!['filter', 'text'].includes(input.type) || !input.name || !input.data) {
+    throw new ApiError(400, 'invalid_preset', 'invalid_preset');
+  }
 }
 
 async function mapAuthError<T>(
@@ -250,6 +319,13 @@ function recordRateLimit(
 
 function rateLimitKey(context: Context<ApiEnv>) {
   return context.req.header('x-forwarded-for') ?? 'unknown';
+}
+
+function sessionMetadata(context: Context<ApiEnv>) {
+  return {
+    userAgent: context.req.header('user-agent') ?? null,
+    ip: context.req.header('x-forwarded-for') ?? null,
+  };
 }
 
 async function requireUser(

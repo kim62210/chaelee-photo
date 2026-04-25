@@ -1,3 +1,4 @@
+import type { PresetRecord } from '@chaelee/shared-types';
 import type {
   AuthRepository,
   CreateInviteInput,
@@ -12,6 +13,7 @@ export function createMemoryAuthRepository(): AuthRepository {
   const invites = new Map<string, StoredInvite>();
   const sessions = new Map<string, StoredSession>();
   const passwordResets = new Map<string, StoredPasswordReset>();
+  const presets = new Map<string, PresetRecord>();
 
   return {
     async createInvite(input: CreateInviteInput) {
@@ -80,6 +82,9 @@ export function createMemoryAuthRepository(): AuthRepository {
     async findSession(refreshToken: string) {
       return sessions.get(refreshToken) ?? null;
     },
+    async listSessions() {
+      return [...sessions.values()];
+    },
     async revokeSession(refreshToken: string) {
       const session = sessions.get(refreshToken);
       if (session) {
@@ -107,6 +112,40 @@ export function createMemoryAuthRepository(): AuthRepository {
     },
     async consumePasswordReset(token: string) {
       passwordResets.delete(token);
+    },
+    async listPresets(userId, type) {
+      return [...presets.values()].filter(
+        (preset) => preset.userId === userId && (!type || preset.type === type),
+      );
+    },
+    async createPreset(input) {
+      presets.set(input.id, input);
+      return input;
+    },
+    async updatePreset(userId, id, input) {
+      const preset = presets.get(id);
+      if (!preset || preset.userId !== userId) {
+        return null;
+      }
+
+      const updated = {
+        ...preset,
+        ...input,
+        updatedAt: new Date().toISOString(),
+      };
+      presets.set(id, updated);
+      return updated;
+    },
+    async deletePreset(userId, id) {
+      const preset = presets.get(id);
+      if (preset?.userId === userId) {
+        presets.delete(id);
+      }
+    },
+    async countPresetsByType(userId, type) {
+      return [...presets.values()].filter(
+        (preset) => preset.userId === userId && preset.type === type,
+      ).length;
     },
   };
 }
