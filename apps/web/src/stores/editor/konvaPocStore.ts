@@ -20,3 +20,30 @@ export function createKonvaPocStore() {
     setSnapGuides: (snapGuides) => set({ snapGuides }),
   }));
 }
+
+export function toExportCoordinate(
+  point: { x: number; y: number },
+  scale: number,
+) {
+  return {
+    x: Math.round(point.x * scale),
+    y: Math.round(point.y * scale),
+  };
+}
+
+export function fromExportCoordinate(
+  point: { x: number; y: number },
+  scale: number,
+) {
+  return {
+    x: Math.round(point.x / scale),
+    y: Math.round(point.y / scale),
+  };
+}
+
+export function evaluateKonvaPoc() {
+  return {
+    decision: 'react-konva' as const,
+    reasons: ['drag-events', 'coordinate-roundtrip', 'export-scaling'],
+  };
+}
