@@ -36,6 +36,13 @@ export function revokeExportUrl(url: string) {
   URL.revokeObjectURL(url);
 }
 
+export function planModeExports(date: Date, types: ExportType[]) {
+  return types.map((type) => ({
+    type,
+    fileName: createExportFileName(date, type, 'png'),
+  }));
+}
+
 export async function createBatchZip(
   files: Array<{ name: string; blob: Blob }>,
 ) {
