@@ -15,6 +15,9 @@ export default defineConfig({
       filename: 'sw.js',
       manifest: false,
       injectRegister: false,
+      injectManifest: {
+        globIgnores: ['**/ort-*.wasm', '**/*.wasm'],
+      },
     }),
     visualizer({ filename: 'dist/bundle-stats.html', gzipSize: true }),
   ],
